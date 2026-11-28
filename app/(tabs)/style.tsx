@@ -1,7 +1,70 @@
 import React from 'react';
-import {Pressable,ScrollView,StyleSheet,Text,View} from 'react-native';
-import {useRouter} from 'expo-router';
-import {Ionicons} from '@expo/vector-icons';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { useAppTheme } from '../../src/theme/ThemeProvider';
 
-export default function Style(){const r=useRouter();return <ScrollView style={s.page} contentContainerStyle={s.content}><Text style={s.eyebrow}>THE OFF GRID / DISCOVER</Text><Text style={s.title}>STYLE</Text><Text style={s.sub}>Make your wardrobe more personal. Discover looks built around your taste, fit and occasion.</Text><Pressable accessibilityRole="button" style={s.hero} onPress={()=>r.push('/style-quiz' as any)}><View><Text style={[s.heroKicker,{color:'#FFFFFF'}]}>PERSONAL STYLE</Text><Text style={[s.heroTitle,{color:'#FFFFFF'}]}>FIND YOUR{`\n`}OFF GRID STYLE</Text><Text style={[s.heroCopy,{color:'#FFFFFF'}]}>Take the 60-second style quiz.</Text></View><Ionicons name="arrow-forward" size={24} color="#FFFFFF"/></Pressable><Pressable accessibilityRole="button" style={s.card} onPress={()=>r.push('/stylist' as any)}><View style={s.icon}><Ionicons name="sparkles-outline" size={21} color="#F2F0EA"/></View><View style={s.cardBody}><Text style={[s.cardTitle,{color:'#FFFFFF'}]}>AI STYLIST</Text><Text style={s.cardCopy}>Get product picks for your occasion, colour mood and budget.</Text></View><Text style={s.arrow}>→</Text></Pressable><Pressable accessibilityRole="button" style={s.card} onPress={()=>r.push('/community' as any)}><View style={s.icon}><Ionicons name="people-outline" size={21} color="#F2F0EA"/></View><View style={s.cardBody}><Text style={[s.cardTitle,{color:'#FFFFFF'}]}>COMMUNITY</Text><Text style={s.cardCopy}>See how members wear The Off Grid, and share your own outfit.</Text></View><Text style={s.arrow}>→</Text></Pressable><Pressable accessibilityRole="button" style={s.card} onPress={()=>r.push('/gift-ideas' as any)}><View style={s.icon}><Ionicons name="gift-outline" size={21} color="#F2F0EA"/></View><View style={s.cardBody}><Text style={[s.cardTitle,{color:'#FFFFFF'}]}>GIFT IDEAS</Text><Text style={s.cardCopy}>Pieces picked for your budget, with premium packaging at checkout.</Text></View><Text style={s.arrow}>→</Text></Pressable><Pressable accessibilityRole="button" style={s.card} onPress={()=>r.push('/looks' as any)}><View style={s.icon}><Ionicons name="images-outline" size={21} color="#F2F0EA"/></View><View style={s.cardBody}><Text style={[s.cardTitle,{color:'#FFFFFF'}]}>SHOP THE LOOK</Text><Text style={s.cardCopy}>Complete outfits styled by our team. Shop every piece in one place.</Text></View><Text style={s.arrow}>→</Text></Pressable><Pressable accessibilityRole="button" style={s.card} onPress={()=>r.push('/complete-the-look' as any)}><View style={s.icon}><Ionicons name="shirt-outline" size={21} color="#F2F0EA"/></View><View style={s.cardBody}><Text style={[s.cardTitle,{color:'#FFFFFF'}]}>COMPLETE THE LOOK</Text><Text style={s.cardCopy}>Build an outfit around a piece you love using products from our online catalogue.</Text></View><Text style={s.arrow}>→</Text></Pressable><Pressable accessibilityRole="button" style={s.card} onPress={()=>r.push('/deals' as any)}><View style={s.icon}><Ionicons name="flash-outline" size={21} color="#F2F0EA"/></View><View style={s.cardBody}><Text style={[s.cardTitle,{color:'#FFFFFF'}]}>DROPS & DEALS</Text><Text style={s.cardCopy}>See limited offers and the latest pieces before they disappear.</Text></View><Text style={s.arrow}>→</Text></Pressable><View style={s.note}><Text style={[s.noteTitle,{color:'#FFFFFF'}]}>COMING NEXT</Text><Text style={s.noteText}>Wishlist Alerts · Abandoned Cart Recovery · Creator Looks</Text></View></ScrollView>}
-const s=StyleSheet.create({page:{flex:1,backgroundColor:'#0A0A0A'},content:{padding:20,paddingTop:55,paddingBottom:50},eyebrow:{fontSize:9,fontFamily:'DMSans-Regular',letterSpacing:1.5,color:'#9A978F'},title:{fontSize:40,fontFamily:'SpaceGrotesk-Bold',letterSpacing:-2,color:'#F2F0EA',marginTop:4},sub:{fontSize:12,fontFamily:'DMSans-Regular',lineHeight:19,color:'#9A978F',marginTop:8,marginBottom:22},hero:{backgroundColor:'#141414',padding:22,minHeight:190,flexDirection:'row',justifyContent:'space-between',alignItems:'flex-end',borderWidth:1,borderColor:'#2A2A2A'},heroKicker:{fontSize:8,fontFamily:'SpaceGrotesk-Bold',letterSpacing:1.4,color:'#77746E'},heroTitle:{fontSize:28,fontFamily:'SpaceGrotesk-Bold',letterSpacing:-1,color:'#0A0A0A',marginTop:8},heroCopy:{fontSize:11,fontFamily:'DMSans-Regular',color:'#66635E',marginTop:12},card:{borderWidth:1,borderColor:'#2A2A2A',padding:16,marginTop:12,flexDirection:'row',alignItems:'center'},icon:{width:42,height:42,borderRadius:21,backgroundColor:'#141414',alignItems:'center',justifyContent:'center'},cardBody:{flex:1,paddingHorizontal:13},cardTitle:{fontSize:10,fontFamily:'SpaceGrotesk-Bold',letterSpacing:1},cardCopy:{fontSize:11,fontFamily:'DMSans-Regular',color:'#9A978F',lineHeight:17,marginTop:4},arrow:{fontSize:18,fontFamily:'DMSans-Regular',color:'#B5B2AA'},note:{marginTop:28,padding:16,backgroundColor:'#141414'},noteTitle:{fontSize:9,fontFamily:'SpaceGrotesk-Bold',letterSpacing:1.2},noteText:{fontSize:11,fontFamily:'DMSans-Regular',color:'#9A978F',lineHeight:18,marginTop:7}});
+const links = [
+  { title: 'AI STYLIST', copy: 'Get product picks for your occasion, colour mood and budget.', icon: 'sparkles-outline' as const, route: '/stylist' },
+  { title: 'COMMUNITY', copy: 'See how members wear The Off Grid, and share your own outfit.', icon: 'people-outline' as const, route: '/community' },
+  { title: 'GIFT IDEAS', copy: 'Pieces picked for your budget, with premium packaging at checkout.', icon: 'gift-outline' as const, route: '/gift-ideas' },
+  { title: 'SHOP THE LOOK', copy: 'Complete outfits styled by our team. Shop every piece in one place.', icon: 'images-outline' as const, route: '/looks' },
+  { title: 'COMPLETE THE LOOK', copy: 'Build an outfit around a piece you love using our catalogue.', icon: 'shirt-outline' as const, route: '/complete-the-look' },
+  { title: 'DROPS & DEALS', copy: 'See limited offers and the latest pieces before they disappear.', icon: 'flash-outline' as const, route: '/deals' },
+];
+
+export default function Style() {
+  const router = useRouter();
+  const { colors } = useAppTheme();
+  return (
+    <ScrollView style={[s.page, { backgroundColor: colors.background }]} contentContainerStyle={s.content}>
+      <Text style={[s.eyebrow, { color: colors.muted }]}>THE OFF GRID / DISCOVER</Text>
+      <Text style={[s.title, { color: colors.text }]}>STYLE</Text>
+      <Text style={[s.sub, { color: colors.muted }]}>Make your wardrobe more personal. Discover looks built around your taste, fit and occasion.</Text>
+      <Pressable accessibilityRole="button" style={({ pressed }) => [s.hero, { backgroundColor: colors.ink || colors.primary, opacity: pressed ? 0.92 : 1 }]} onPress={() => router.push('/style-quiz' as any)}>
+        <View style={s.heroCopy}>
+          <Text style={s.heroKicker}>PERSONAL STYLE</Text>
+          <Text style={s.heroTitle}>FIND YOUR{'\n'}OFF GRID STYLE</Text>
+          <Text style={s.heroSub}>Take the 60-second style quiz.</Text>
+        </View>
+        <View style={s.heroArrow}><Ionicons name="arrow-forward" size={20} color="#0D0D0D" /></View>
+      </Pressable>
+      {links.map((item, index) => (
+        <Pressable key={item.title} accessibilityRole="button" onPress={() => router.push(item.route as any)} style={({ pressed }) => [s.card, { backgroundColor: colors.card, borderColor: colors.border, opacity: pressed ? 0.72 : 1, transform: [{ translateY: pressed ? 1 : 0 }] }]}>
+          <View style={[s.icon, { backgroundColor: colors.surface }]}><Ionicons name={item.icon} size={20} color={colors.text} /></View>
+          <View style={s.cardBody}>
+            <Text style={[s.cardTitle, { color: colors.text }]}>{item.title}</Text>
+            <Text style={[s.cardCopy, { color: colors.muted }]}>{item.copy}</Text>
+          </View>
+          <Ionicons name="arrow-forward" size={17} color={colors.muted} />
+        </Pressable>
+      ))}
+      <View style={[s.note, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <Text style={[s.noteTitle, { color: colors.text }]}>COMING NEXT</Text>
+        <Text style={[s.noteText, { color: colors.muted }]}>Wishlist Alerts · Abandoned Cart Recovery · Creator Looks</Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+const s = StyleSheet.create({
+  page: { flex: 1 },
+  content: { padding: 20, paddingTop: 24, paddingBottom: 48 },
+  eyebrow: { fontSize: 9, fontFamily: 'DMSans-Regular', letterSpacing: 1.5 },
+  title: { fontSize: 42, fontFamily: 'SpaceGrotesk-Bold', letterSpacing: -2, marginTop: 5 },
+  sub: { fontSize: 12, fontFamily: 'DMSans-Regular', lineHeight: 19, marginTop: 8, marginBottom: 22, maxWidth: 340 },
+  hero: { minHeight: 190, borderRadius: 22, padding: 22, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', overflow: 'hidden' },
+  heroCopy: { flex: 1 },
+  heroKicker: { color: '#D5D9DC', fontSize: 8, fontFamily: 'SpaceGrotesk-Bold', letterSpacing: 1.5 },
+  heroTitle: { color: '#FFFFFF', fontSize: 29, lineHeight: 31, fontFamily: 'SpaceGrotesk-Bold', letterSpacing: -1.2, marginTop: 10 },
+  heroSub: { color: '#D5D9DC', fontSize: 11, fontFamily: 'DMSans-Regular', marginTop: 12 },
+  heroArrow: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#E9EBED', alignItems: 'center', justifyContent: 'center', marginLeft: 10 },
+  card: { borderWidth: 1, borderRadius: 17, padding: 15, marginTop: 11, flexDirection: 'row', alignItems: 'center' },
+  icon: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  cardBody: { flex: 1, paddingHorizontal: 13 },
+  cardTitle: { fontSize: 10, fontFamily: 'SpaceGrotesk-Bold', letterSpacing: 1 },
+  cardCopy: { fontSize: 11, fontFamily: 'DMSans-Regular', lineHeight: 17, marginTop: 4 },
+  note: { marginTop: 26, padding: 16, borderWidth: 1, borderRadius: 16 },
+  noteTitle: { fontSize: 9, fontFamily: 'SpaceGrotesk-Bold', letterSpacing: 1.2 },
+  noteText: { fontSize: 11, fontFamily: 'DMSans-Regular', lineHeight: 18, marginTop: 7 },
+});
