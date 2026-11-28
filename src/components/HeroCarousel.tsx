@@ -11,7 +11,8 @@ export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: 
   const {width} = useWindowDimensions();
   const ref = useRef<ScrollView>(null);
   const [page, setPage] = useState(0);
-  const touching = useRef(false);\n  const reveal = useRef(new Animated.Value(0)).current;\n  useEffect(() => { reveal.setValue(0); Animated.timing(reveal, {toValue:1,duration:900,easing:Easing.out(Easing.cubic),useNativeDriver:true}).start(); }, [page, reveal]);
+  const touching = useRef(false);
+  const reveal = useRef(new Animated.Value(0)).current;\n  useEffect(() => { reveal.setValue(0); Animated.timing(reveal, {toValue:1,duration:900,easing:Easing.out(Easing.cubic),useNativeDriver:true}).start(); }, [page, reveal]);
   const count = slides.length;
 
   useEffect(() => {
