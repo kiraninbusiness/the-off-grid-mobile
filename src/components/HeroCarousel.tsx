@@ -1,4 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
+import {Animated, Easing} from 'react-native';
 import {View, Text, Pressable, ScrollView, StyleSheet, useWindowDimensions, NativeScrollEvent, NativeSyntheticEvent} from 'react-native';
 
 import {Image} from 'expo-image';
@@ -11,6 +12,8 @@ export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: 
   const ref = useRef<ScrollView>(null);
   const [page, setPage] = useState(0);
   const touching = useRef(false);
+  const reveal = useRef(new Animated.Value(0)).current;
+  useEffect(() => { reveal.setValue(0); Animated.timing(reveal, {toValue:1,duration:900,easing:Easing.out(Easing.cubic),useNativeDriver:true}).start(); }, [page, reveal]);
   const count = slides.length;
 
   useEffect(() => {
@@ -33,17 +36,17 @@ export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: 
 
   if (!count) return null;
   return (
-    <View style={{height, backgroundColor: '#171717'}}>
+    <View style={{height, backgroundColor: '#E9EBED', marginHorizontal:12, borderRadius:24, overflow:'hidden'}}>
       <ScrollView ref={ref} horizontal pagingEnabled showsHorizontalScrollIndicator={false} onScrollBeginDrag={() => { touching.current = true; }} onMomentumScrollEnd={onEnd} decelerationRate="fast">
         {slides.map(sl => (
           <Pressable key={sl.key} accessibilityRole="button" accessibilityLabel={`${sl.title.replace(/\n/g, ' ')}. ${sl.cta}`} onPress={sl.onPress} style={{width, height}}>
             <Image source={{uri: sl.image}} style={s.img} contentFit="cover" transition={200} cachePolicy="memory-disk" />
-            <View style={s.overlay}>
+            <Animated.View style={[s.overlay,{opacity:reveal,transform:[{translateY:reveal.interpolate({inputRange:[0,1],outputRange:[24,0]})}]}]}>
               <Text style={s.kicker}>{sl.kicker}</Text>
               <Text style={s.title} numberOfLines={3}>{sl.title}</Text>
               <Text style={s.copy}>{sl.copy}</Text>
               <View style={s.btn}><Text style={s.btnText}>{sl.cta}</Text></View>
-            </View>
+            </Animated.View>
           </Pressable>
         ))}
       </ScrollView>
@@ -57,14 +60,14 @@ export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: 
 }
 
 const s = StyleSheet.create({
-  img: {width: '100%', height: '100%', opacity: 0.68},
-  overlay: {position: 'absolute', left: 24, right: 24, bottom: 52},
-  kicker: {color: '#ddd', fontSize: 9, letterSpacing: 1.6, fontFamily:'SpaceGrotesk-Bold'},
-  title: {color: '#fff', fontSize: 44, lineHeight: 44, fontFamily:'SpaceGrotesk-Bold', letterSpacing: -2, marginTop: 10},
-  copy: {color: '#eee', fontSize: 12, marginTop: 10, marginBottom: 18},
-  btn: {backgroundColor: '#fff', paddingVertical: 15, paddingHorizontal: 20, alignSelf: 'flex-start', borderRadius: 2},
-  btnText: {fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
+  img: {width: '100%', height: '100%', opacity: 0.82},
+  overlay: {position: 'absolute', left: 24, right: 24, bottom: 52, backgroundColor:'rgba(233,235,237,0.20)', padding:12, borderRadius:18},
+  kicker: {color: '#111', fontSize: 9, letterSpacing: 1.6, fontFamily:'SpaceGrotesk-Bold'},
+  title: {color: '#0d0d0d', fontSize: 44, lineHeight: 44, fontFamily:'SpaceGrotesk-Bold', letterSpacing: -2, marginTop: 10},
+  copy: {color: '#252b2e', fontSize: 12, marginTop: 10, marginBottom: 18},
+  btn: {backgroundColor: '#0d0d0d', paddingVertical: 15, paddingHorizontal: 20, alignSelf: 'flex-start', borderRadius: 999},
+  btnText: {color:'#fff',fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
   dots: {position: 'absolute', left: 0, right: 0, bottom: 20, flexDirection: 'row', justifyContent: 'center', gap: 6},
-  dot: {width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,.4)'},
-  dotOn: {width: 18, backgroundColor: '#fff'},
+  dot: {width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(13,13,13,.25)'},
+  dotOn: {width: 18, backgroundColor: '#0d0d0d'},
 });
