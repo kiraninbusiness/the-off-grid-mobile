@@ -21,7 +21,7 @@ export default function Style() {
       <Text style={[s.eyebrow, { color: colors.muted }]}>THE OFF GRID / DISCOVER</Text>
       <Text style={[s.title, { color: colors.text }]}>STYLE</Text>
       <Text style={[s.sub, { color: colors.muted }]}>Make your wardrobe more personal. Discover looks built around your taste, fit and occasion.</Text>
-      <Pressable accessibilityRole="button" style={({ pressed }) => [s.hero, { backgroundColor: colors.ink || colors.primary, opacity: pressed ? 0.92 : 1 }]} onPress={() => router.push('/style-quiz' as any)}>
+      <Pressable accessibilityRole="button" style={({ pressed }) => [s.hero, { backgroundColor: colors.primary, opacity: pressed ? 0.92 : 1 }]} onPress={() => router.push('/style-quiz' as any)}>
         <View style={s.heroCopy}>
           <Text style={s.heroKicker}>PERSONAL STYLE</Text>
           <Text style={s.heroTitle}>FIND YOUR{'\n'}OFF GRID STYLE</Text>
