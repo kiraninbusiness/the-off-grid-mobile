@@ -12,7 +12,8 @@ export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: 
   const ref = useRef<ScrollView>(null);
   const [page, setPage] = useState(0);
   const touching = useRef(false);
-  const reveal = useRef(new Animated.Value(0)).current;\n  useEffect(() => { reveal.setValue(0); Animated.timing(reveal, {toValue:1,duration:900,easing:Easing.out(Easing.cubic),useNativeDriver:true}).start(); }, [page, reveal]);
+  const reveal = useRef(new Animated.Value(0)).current;
+  useEffect(() => { reveal.setValue(0); Animated.timing(reveal, {toValue:1,duration:900,easing:Easing.out(Easing.cubic),useNativeDriver:true}).start(); }, [page, reveal]);
   const count = slides.length;
 
   useEffect(() => {
@@ -45,7 +46,7 @@ export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: 
               <Text style={s.title} numberOfLines={3}>{sl.title}</Text>
               <Text style={s.copy}>{sl.copy}</Text>
               <View style={s.btn}><Text style={s.btnText}>{sl.cta}</Text></View>
-            </View>
+            </Animated.View>
           </Pressable>
         ))}
       </ScrollView>
