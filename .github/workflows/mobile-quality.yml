@@ -47,4 +47,5 @@ jobs:
       - name: Validate release configuration
         run: npm run release:check
       - name: Expo environment diagnostics (advisory until SDK patch alignment)
-        run: npx expo-doctor || echo 'WARNING: expo-doctor reports SDK patch-version mismatches; see output above.'
+        continue-on-error: true
+        run: npx expo-doctor
