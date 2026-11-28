@@ -9,7 +9,7 @@ export default function ProductShelf({title, hint, items, onSeeAll}: {title: str
     <View style={s.wrap}>
       <View style={s.head}>
         <View style={{flex: 1}}>
-          <Text style={[s.title,{color:'#FFFFFF'}]}>{title}</Text>
+          <Text style={[s.title,{color:'#0D0D0D'}]}>{title}</Text>
           {!!hint && <Text style={s.hint}>{hint}</Text>}
         </View>
         {onSeeAll ? (
@@ -39,7 +39,7 @@ const s = StyleSheet.create({
   wrap: {marginBottom: 6},
   head: {flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: 22, marginBottom: 14},
   title: {fontSize: 18, fontFamily:'SpaceGrotesk-Bold', letterSpacing: -0.4},
-  hint: {fontSize: 10,fontFamily:'DMSans-Regular', color: '#9A978F', letterSpacing: 1, marginTop: 3},
+  hint: {fontSize: 10,fontFamily:'DMSans-Regular', color: '#59626A', letterSpacing: 1, marginTop: 3},
   all: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.1, textDecorationLine: 'underline'},
   list: {paddingHorizontal: 22},
 });
