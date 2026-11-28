@@ -38,8 +38,8 @@ export default function ForgotPassword() {
   return (
     <ScrollView style={s.page} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
       <Pressable accessibilityRole="button" accessibilityLabel="Go back" hitSlop={10} onPress={() => router.back()} style={s.back}>
-        <Ionicons color="#FFFFFF" name="arrow-back" size={19} />
-        <Text style={[s.backText,{color:'#FFFFFF'}]}>BACK</Text>
+        <Ionicons color="#0D0D0D" name="arrow-back" size={19} />
+        <Text style={[s.backText,{color:'#0D0D0D'}]}>BACK</Text>
       </Pressable>
 
       <Text style={s.eyebrow}>THE OFF GRID / ACCOUNT</Text>
@@ -47,8 +47,8 @@ export default function ForgotPassword() {
 
       {sent ? (
         <View style={s.card} accessibilityLiveRegion="polite">
-          <Ionicons name="mail-outline" size={30} color="#F2F0EA" />
-          <Text style={[s.cardTitle,{color:'#FFFFFF'}]}>CHECK YOUR EMAIL</Text>
+          <Ionicons name="mail-outline" size={30} color="#0D0D0D" />
+          <Text style={[s.cardTitle,{color:'#0D0D0D'}]}>CHECK YOUR EMAIL</Text>
           <Text style={s.cardCopy}>
             If an account exists for {email.trim().toLowerCase()}, we have sent a link to reset your password. Open the link in the email to choose a new
             password. The link is only valid for a short time.
@@ -81,13 +81,13 @@ export default function ForgotPassword() {
             keyboardType="email-address"
             textContentType="emailAddress"
             placeholder="Email"
-            placeholderTextColor="#8A877F"
+            placeholderTextColor="#5A6368"
             maxLength={254}
             editable={!busy}
             returnKeyType="send"
           />
           <Pressable accessibilityRole="button" disabled={busy} style={[s.primary, busy && {opacity: 0.65}]} onPress={submit}>
-            {busy ? <ActivityIndicator color="#0A0A0A" /> : <Text style={s.primaryText}>SEND RESET LINK</Text>}
+            {busy ? <ActivityIndicator color="#F4F6F7" /> : <Text style={s.primaryText}>SEND RESET LINK</Text>}
           </Pressable>
         </>
       )}
@@ -96,20 +96,20 @@ export default function ForgotPassword() {
 }
 
 const s = StyleSheet.create({
-  page: {flex: 1, backgroundColor: '#0A0A0A'},
+  page: {flex: 1, backgroundColor: '#E9EBED'},
   content: {padding: 24, paddingTop: 58, paddingBottom: 45},
   back: {flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 26},
   backText: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
-  eyebrow: {fontSize: 9,fontFamily:'DMSans-Regular', letterSpacing: 1.5, color: '#9A978F'},
-  title: {fontSize: 38, fontFamily:'SpaceGrotesk-Bold', letterSpacing: -2, marginTop: 5, color: '#F2F0EA'},
-  sub: {color: '#9A978F', marginTop: 8, marginBottom: 20, lineHeight: 19, fontSize: 12,fontFamily:'DMSans-Regular'},
-  label: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.2, color: '#D6D3CB', marginTop: 12},
-  input: {borderBottomWidth: 1, borderBottomColor: '#F2F0EA', paddingVertical: 13, marginBottom: 10, fontSize: 15,fontFamily:'DMSans-Regular', color: '#F2F0EA'},
-  primary: {backgroundColor: '#F2F0EA', padding: 16, minHeight: 50, alignItems: 'center', justifyContent: 'center', marginTop: 18},
-  primaryText: {color: '#0A0A0A', fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1, fontSize: 10},
-  error: {backgroundColor: '#2A1210', borderWidth: 1, borderColor: '#5A2420', padding: 12, marginBottom: 8},
-  errorText: {color: '#FF6B62', fontSize: 12,fontFamily:'DMSans-Regular', lineHeight: 17},
+  eyebrow: {fontSize: 9,fontFamily:'DMSans-Regular', letterSpacing: 1.5, color: '#59626A'},
+  title: {fontSize: 38, fontFamily:'SpaceGrotesk-Bold', letterSpacing: -2, marginTop: 5, color: '#0D0D0D'},
+  sub: {color: '#59626A', marginTop: 8, marginBottom: 20, lineHeight: 19, fontSize: 12,fontFamily:'DMSans-Regular'},
+  label: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.2, color: '#2A3135', marginTop: 12},
+  input: {borderBottomWidth: 1, borderBottomColor: '#0D0D0D', paddingVertical: 13, marginBottom: 10, fontSize: 15,fontFamily:'DMSans-Regular', color: '#0D0D0D'},
+  primary: {backgroundColor: '#0D0D0D', padding: 16, minHeight: 50, alignItems: 'center', justifyContent: 'center', marginTop: 18},
+  primaryText: {color: '#F4F6F7', fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1, fontSize: 10},
+  error: {backgroundColor: '#FBEAE8', borderWidth: 1, borderColor: '#EFC1BC', padding: 12, marginBottom: 8},
+  errorText: {color: '#C0362C', fontSize: 12,fontFamily:'DMSans-Regular', lineHeight: 17},
   card: {alignItems: 'center', paddingVertical: 34, gap: 12},
   cardTitle: {fontSize: 13, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.2},
-  cardCopy: {fontSize: 12,fontFamily:'DMSans-Regular', color: '#A8A59D', lineHeight: 19, textAlign: 'center'},
+  cardCopy: {fontSize: 12,fontFamily:'DMSans-Regular', color: '#4A5156', lineHeight: 19, textAlign: 'center'},
 });

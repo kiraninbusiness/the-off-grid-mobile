@@ -91,7 +91,7 @@ const s = StyleSheet.create({
   col: {},
   img: { width: '100%', height: 170 },
   name: { fontSize: 12, fontFamily: 'SpaceGrotesk-Bold', marginTop: 8, minHeight: 32 },
-  remove: { fontSize: 9, fontFamily: 'DMSans-Bold', color: '#FF6B62', letterSpacing: 1, marginVertical: 8 },
+  remove: { fontSize: 9, fontFamily: 'DMSans-Bold', color: '#C0362C', letterSpacing: 1, marginVertical: 8 },
   cell: { borderTopWidth: 1, paddingVertical: 10 },
   cellLabel: { fontSize: 8, fontFamily: 'DMSans-Bold', letterSpacing: 1.5, marginBottom: 4 },
   cellValue: { fontSize: 12, fontFamily: 'DMSans-Regular', lineHeight: 17 },

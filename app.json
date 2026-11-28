@@ -5,7 +5,7 @@
     "version": "4.0.0",
     "orientation": "portrait",
     "scheme": "theoffgrid",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "in.theoffgrid.app"
@@ -43,7 +43,7 @@
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#0A0A0A"
+          "color": "#0D0D0D"
         }
       ],
       "expo-image",
@@ -56,7 +56,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0A0A0A",
+          "backgroundColor": "#E9EBED",
           "image": "./assets/splash-icon.png",
           "imageWidth": 220
         }

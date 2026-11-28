@@ -92,11 +92,11 @@ function Gate() {
     router.replace('/onboarding');
   }, [ready, configError, onboarded, pathname]);
 
-  return <View style={{ flex: 1, backgroundColor: '#0A0A0A' }}>
-    <StatusBar barStyle="light-content" backgroundColor="#0A0A0A" />
-    <Stack screenOptions={{ headerShown: false, animation: 'fade_from_bottom', animationDuration: 240, contentStyle: { backgroundColor: '#0A0A0A' } }} />
-    {insets.top > 0 ? <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: insets.top, backgroundColor: '#0A0A0A' }} /> : null}
-    {configError ? <View style={styles.root}><BrandMark size={26} color="#0A0A0A"/><Text style={[styles.title,{color:'#FFFFFF'}]}>SETUP REQUIRED</Text><Text style={[styles.body,{color:'#FFFFFF'}]}>{configError}</Text><Text style={styles.hint}>Set the production environment variables and rebuild the app.</Text></View> : null}
+  return <View style={{ flex: 1, backgroundColor: '#E9EBED' }}>
+    <StatusBar barStyle="dark-content" backgroundColor="#E9EBED" />
+    <Stack screenOptions={{ headerShown: false, animation: 'fade_from_bottom', animationDuration: 240, contentStyle: { backgroundColor: '#E9EBED' } }} />
+    {insets.top > 0 ? <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: insets.top, backgroundColor: '#E9EBED' }} /> : null}
+    {configError ? <View style={styles.root}><BrandMark size={26} color="#0D0D0D"/><Text style={[styles.title,{color:'#0D0D0D'}]}>SETUP REQUIRED</Text><Text style={[styles.body,{color:'#0D0D0D'}]}>{configError}</Text><Text style={styles.hint}>Set the production environment variables and rebuild the app.</Text></View> : null}
   </View>;
 }
 
@@ -112,4 +112,4 @@ export default function Layout() {
   return <ThemeProvider><StoreProvider><Gate /></StoreProvider></ThemeProvider>;
 }
 
-const styles = StyleSheet.create({ root:{flex:1,backgroundColor:'#0a0a0a',padding:28,justifyContent:'center'}, logo:{color:'#0A0A0A',fontSize:14,fontFamily:'SpaceGrotesk-Bold',letterSpacing:2,marginBottom:42}, title:{color:'#0A0A0A',fontSize:30,fontFamily:'SpaceGrotesk-Bold',letterSpacing:-.5}, body:{color:'#55524D',fontSize:15,fontFamily:'DMSans-Regular',lineHeight:23,marginTop:18}, hint:{color:'#9A978F',fontSize:13,fontFamily:'DMSans-Regular',lineHeight:20,marginTop:14} });
+const styles = StyleSheet.create({ root:{flex:1,backgroundColor:'#E9EBED',padding:28,justifyContent:'center'}, logo:{color:'#F4F6F7',fontSize:14,fontFamily:'SpaceGrotesk-Bold',letterSpacing:2,marginBottom:42}, title:{color:'#F4F6F7',fontSize:30,fontFamily:'SpaceGrotesk-Bold',letterSpacing:-.5}, body:{color:'#AEB4B8',fontSize:15,fontFamily:'DMSans-Regular',lineHeight:23,marginTop:18}, hint:{color:'#59626A',fontSize:13,fontFamily:'DMSans-Regular',lineHeight:20,marginTop:14} });
