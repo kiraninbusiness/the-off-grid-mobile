@@ -5,14 +5,14 @@ import {Ionicons} from '@expo/vector-icons';
 import {api,listFrom} from '../src/lib/api';
 import {useStore} from '../src/store/store';
 
-const stages=['pending','processing','shipped','delivered'];
-const progressIndex=(status:string)=>{const aliases:Record<string,string>={placed:'pending',confirmed:'pending',paid:'pending',awaiting_payment:'pending',accepted:'processing',packed:'processing',ready_to_ship:'processing',in_transit:'shipped',out_for_delivery:'shipped',complete:'delivered',completed:'delivered'};const index=stages.indexOf(aliases[status]||status);return index<0?0:index;};
+const stages=['placed','confirmed','packed','shipped','out_for_delivery','delivered'];
+const progressIndex=(status:string)=>{const m:Record<string,number>={pending:0,placed:0,awaiting_payment:0,confirmed:1,paid:1,accepted:1,processing:2,packed:2,ready_to_ship:2,shipped:3,in_transit:3,out_for_delivery:4,delivered:5,complete:5,completed:5};const k=String(status||'pending').toLowerCase().replace(/\s+/g,'_');return k in m?m[k]:0;};
 const paymentLabel=(value:any)=>{const v=String(value||'').toLowerCase();if(v==='paid'||v==='captured'||v==='success'||v==='successful')return 'PAID';if(v==='failed')return 'FAILED';if(v==='refunded')return 'REFUNDED';if(v==='pending'||v==='created'||!v)return 'PENDING';return pretty(v)};
 const pretty=(x:string)=>String(x||'pending').replace(/[_-]/g,' ').toUpperCase();
 const terminal=(status:string)=>['cancelled','canceled','refunded','returned'].includes(status);
 const formatDate=(value:any)=>{if(!value)return '';const date=new Date(value);return Number.isNaN(date.getTime())?'':date.toLocaleDateString('en-IN');};
 const formatAmount=(value:any)=>{if(value===null||value===undefined||String(value).trim()==='')return 'Amount unavailable';const amount=Number(value);return Number.isFinite(amount)&&amount>=0?`₹${amount.toLocaleString('en-IN')}`:'Amount unavailable';};
-const stageTime=(o:any,stage:string)=>formatDate(stage==='pending'?o.created_at:stage==='processing'?o.processing_at:stage==='shipped'?o.shipped_at:o.delivered_at);
+const stageTime=(o:any,stage:string)=>formatDate(stage==='placed'?o.created_at:stage==='packed'?o.processing_at:stage==='shipped'?o.shipped_at:stage==='delivered'?o.delivered_at:stage==='out_for_delivery'?o.out_for_delivery_at:stage==='confirmed'?(o.confirmed_at||o.created_at):null);
 const safeTrackingUrl=(value:any)=>{if(typeof value!=='string')return null;try{const url=new URL(value);return url.protocol==='https:'||url.protocol==='http:'?url.toString():null;}catch{return null;}};
 
 export default function Orders(){
