@@ -59,7 +59,7 @@ export default function DeliveryCheck() {
     <View style={s.wrap}>
       <View style={s.titleRow}>
         <Ionicons name="location-outline" size={15} color="#F2F0EA" />
-        <Text style={[s.title,{color:'#FFFFFF'}]}>CHECK DELIVERY & COD</Text>
+        <Text style={[s.title,{color:'#0D0D0D'}]}>CHECK DELIVERY & COD</Text>
       </View>
       <View style={s.row}>
         <TextInput

@@ -63,8 +63,8 @@ export default function CreatorProgramme() {
     <Text style={s.eyebrow}>THE OFF GRID / COMMUNITY</Text>
     <Text style={s.title}>CREATOR{ '\n' }PROGRAMME</Text>
     <Text style={s.copy}>Create with the brand, share your style and build with our community. Tell us about your public social profile and the audience you reach.</Text>
-    <View style={s.info}><Text style={[s.infoTitle,{color:'#FFFFFF'}]}>HOW IT WORKS</Text><Text style={[s.infoText,{color:'#FFFFFF'}]}>1. Submit your public creator profile.{ '\n' }2. Our team reviews your application.{ '\n' }3. If approved, we contact you with the next steps.</Text></View>
-    {!!error && <Text style={[s.error,{color:'#FFFFFF'}]}>{error}</Text>}
+    <View style={s.info}><Text style={[s.infoTitle,{color:'#0D0D0D'}]}>HOW IT WORKS</Text><Text style={[s.infoText,{color:'#0D0D0D'}]}>1. Submit your public creator profile.{ '\n' }2. Our team reviews your application.{ '\n' }3. If approved, we contact you with the next steps.</Text></View>
+    {!!error && <Text style={[s.error,{color:'#0D0D0D'}]}>{error}</Text>}
     {!!notice && <Text style={s.notice}>{notice}</Text>}
     {loading ? <ActivityIndicator style={{marginTop:30}} color="#F2F0EA"/> : application ? <View style={s.card}>
       <Text style={s.label}>APPLICATION STATUS</Text>

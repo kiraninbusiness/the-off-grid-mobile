@@ -38,7 +38,7 @@ export default function Support() {
       <Text style={s.eyebrow}>THE OFF GRID / HELP</Text>
       <Text style={s.title}>SUPPORT</Text>
       <Text style={s.copy}>Need help with an order, payment, sizing, return or exchange? Send a request and our team will get back to you.</Text>
-      {sent && <View style={s.success} accessibilityLiveRegion="polite" accessible><Text style={s.successTitle}>REQUEST SENT</Text><Text style={[s.successText,{color:'#FFFFFF'}]}>Your message has been submitted successfully.{contactEmail.trim() ? ' We will use the email address you provided for any follow-up.' : ''}</Text><Pressable onPress={() => setSent(false)} style={s.dismiss}><Text style={s.dismissText}>SEND ANOTHER REQUEST</Text></Pressable></View>}
+      {sent && <View style={s.success} accessibilityLiveRegion="polite" accessible><Text style={s.successTitle}>REQUEST SENT</Text><Text style={[s.successText,{color:'#0D0D0D'}]}>Your message has been submitted successfully.{contactEmail.trim() ? ' We will use the email address you provided for any follow-up.' : ''}</Text><Pressable onPress={() => setSent(false)} style={s.dismiss}><Text style={s.dismissText}>SEND ANOTHER REQUEST</Text></Pressable></View>}
       <Text style={s.label}>EMAIL FOR OUR REPLY</Text>
       <TextInput value={contactEmail} onChangeText={value => { setContactEmail(value.slice(0, 254)); setError(''); setSent(false); }} placeholder="you@example.com" placeholderTextColor="#59626A" style={s.emailInput} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} editable={!busy} accessibilityLabel="Contact email" />
       <Text style={s.label}>WHAT DO YOU NEED HELP WITH?</Text>

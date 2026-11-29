@@ -37,7 +37,7 @@ export default function SizeFinder({
       <View style={s.backdrop}>
         <View style={s.sheet}>
           <View style={s.head}>
-            <Text style={[s.title,{color:'#FFFFFF'}]}>FIND MY SIZE</Text>
+            <Text style={[s.title,{color:'#0D0D0D'}]}>FIND MY SIZE</Text>
             <Pressable onPress={onClose}>
               <Ionicons color="#FFFFFF" name="close" size={22} />
             </Pressable>
@@ -46,20 +46,20 @@ export default function SizeFinder({
 
           <View style={s.row}>
             <View style={{flex: 1}}>
-              <Text style={[s.label,{color:'#FFFFFF'}]}>HEIGHT (CM)</Text>
-              <TextInput style={[s.input,{color:'#FFFFFF'}]} value={height} onChangeText={v => {setHeight(v.replace(/\D/g, '').slice(0, 3)); setResult(undefined);}} keyboardType="number-pad" placeholder="175" placeholderTextColor="#8A877F" />
+              <Text style={[s.label,{color:'#0D0D0D'}]}>HEIGHT (CM)</Text>
+              <TextInput style={[s.input,{color:'#0D0D0D'}]} value={height} onChangeText={v => {setHeight(v.replace(/\D/g, '').slice(0, 3)); setResult(undefined);}} keyboardType="number-pad" placeholder="175" placeholderTextColor="#8A877F" />
             </View>
             <View style={{flex: 1}}>
-              <Text style={[s.label,{color:'#FFFFFF'}]}>WEIGHT (KG)</Text>
-              <TextInput style={[s.input,{color:'#FFFFFF'}]} value={weight} onChangeText={v => {setWeight(v.replace(/\D/g, '').slice(0, 3)); setResult(undefined);}} keyboardType="number-pad" placeholder="70" placeholderTextColor="#8A877F" />
+              <Text style={[s.label,{color:'#0D0D0D'}]}>WEIGHT (KG)</Text>
+              <TextInput style={[s.input,{color:'#0D0D0D'}]} value={weight} onChangeText={v => {setWeight(v.replace(/\D/g, '').slice(0, 3)); setResult(undefined);}} keyboardType="number-pad" placeholder="70" placeholderTextColor="#8A877F" />
             </View>
           </View>
 
-          <Text style={[s.label,{color:'#FFFFFF'}]}>HOW DO YOU LIKE IT TO FIT?</Text>
+          <Text style={[s.label,{color:'#0D0D0D'}]}>HOW DO YOU LIKE IT TO FIT?</Text>
           <View style={s.fits}>
             {FITS.map(f => (
               <Pressable key={f.key} style={[s.fit, fit === f.key && s.fitOn]} onPress={() => {setFit(f.key); setResult(undefined);}}>
-                <Text style={[s.fitText,{color:'#FFFFFF'}, fit === f.key && {color: '#0A0A0A'}]}>{f.label}</Text>
+                <Text style={[s.fitText,{color:'#0D0D0D'}, fit === f.key && {color: '#0A0A0A'}]}>{f.label}</Text>
               </Pressable>
             ))}
           </View>
@@ -75,7 +75,7 @@ export default function SizeFinder({
           {typeof result === 'string' && (
             <View style={s.result}>
               <Text style={s.resultLabel}>WE SUGGEST</Text>
-              <Text style={[s.resultSize,{color:'#FFFFFF'}]}>{result}</Text>
+              <Text style={[s.resultSize,{color:'#0D0D0D'}]}>{result}</Text>
               <Pressable style={s.btn} onPress={() => {onPick(result); onClose();}}>
                 <Text style={s.btnText}>SELECT SIZE {result}</Text>
               </Pressable>
