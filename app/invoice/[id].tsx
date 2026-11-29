@@ -46,7 +46,7 @@ export default function Invoice() {
 
   const header = (
     <Pressable accessibilityRole="button" accessibilityLabel="Go back" hitSlop={10} onPress={() => router.back()} style={s.back}>
-      <Ionicons color=\"#0D0D0D\" name="arrow-back" size={19} />
+      <Ionicons color="#0D0D0D" name="arrow-back" size={19} />
       <Text style={[s.backText,{color:'#0D0D0D'}]}>BACK</Text>
     </Pressable>
   );
