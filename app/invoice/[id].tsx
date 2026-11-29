@@ -54,7 +54,7 @@ export default function Invoice() {
   if (loading) {
     return (
       <View style={s.center}>
-        <ActivityIndicator color="#F2F0EA" size="large" />
+        <ActivityIndicator color="#0D0D0D" size="large" />
       </View>
     );
   }
@@ -64,7 +64,7 @@ export default function Invoice() {
       <ScrollView style={s.page} contentContainerStyle={s.content}>
         {header}
         <View style={s.state}>
-          <Ionicons name="document-text-outline" size={30} color="#9A978F" />
+          <Ionicons name="document-text-outline" size={30} color="#59626A" />
           <Text style={[s.stateTitle,{color:'#0D0D0D'}]}>INVOICE UNAVAILABLE</Text>
           <Text style={s.stateCopy}>{error || 'We could not find this order.'}</Text>
           <Pressable accessibilityRole="button" style={s.button} onPress={load}>
@@ -193,7 +193,7 @@ export default function Invoice() {
       <Text style={s.foot}>This is a computer-generated invoice from THE OFF GRID. Prices shown are inclusive of applicable taxes.</Text>
 
       <Pressable accessibilityRole="button" accessibilityLabel="Share invoice" style={s.share} onPress={share}>
-        <Ionicons name="share-social-outline" size={17} color="#0A0A0A" />
+        <Ionicons name="share-social-outline" size={17} color="#F4F6F7" />
         <Text style={s.shareText}>SHARE INVOICE</Text>
       </Pressable>
     </ScrollView>
@@ -201,36 +201,36 @@ export default function Invoice() {
 }
 
 const s = StyleSheet.create({
-  page: {flex: 1, backgroundColor: '#0A0A0A'},
-  center: {flex: 1, backgroundColor: '#0A0A0A', alignItems: 'center', justifyContent: 'center'},
+  page: {flex: 1, backgroundColor: '#E9EBED'},
+  center: {flex: 1, backgroundColor: '#E9EBED', alignItems: 'center', justifyContent: 'center'},
   content: {padding: 24, paddingTop: 58, paddingBottom: 45},
   back: {flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 26},
   backText: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
-  eyebrow: {fontSize: 9,fontFamily:'DMSans-Regular', letterSpacing: 1.5, color: '#9A978F'},
-  title: {fontSize: 34, fontFamily:'SpaceGrotesk-Bold', letterSpacing: -1.5, marginTop: 5, color: '#F2F0EA'},
-  metaRow: {flexDirection: 'row', justifyContent: 'space-between', marginTop: 22, paddingBottom: 18, borderBottomWidth: 1, borderBottomColor: '#2A2A2A'},
-  metaLabel: {fontSize: 8, letterSpacing: 1.2, color: '#9A978F', fontFamily:'SpaceGrotesk-Bold'},
-  metaValue: {fontSize: 14, fontFamily:'SpaceGrotesk-Bold', marginTop: 4, color: '#F2F0EA'},
+  eyebrow: {fontSize: 9,fontFamily:'DMSans-Regular', letterSpacing: 1.5, color: '#59626A'},
+  title: {fontSize: 34, fontFamily:'SpaceGrotesk-Bold', letterSpacing: -1.5, marginTop: 5, color: '#0D0D0D'},
+  metaRow: {flexDirection: 'row', justifyContent: 'space-between', marginTop: 22, paddingBottom: 18, borderBottomWidth: 1, borderBottomColor: '#D5D8DA'},
+  metaLabel: {fontSize: 8, letterSpacing: 1.2, color: '#59626A', fontFamily:'SpaceGrotesk-Bold'},
+  metaValue: {fontSize: 14, fontFamily:'SpaceGrotesk-Bold', marginTop: 4, color: '#0D0D0D'},
   block: {marginTop: 20},
-  blockLabel: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.3, color: '#F2F0EA', marginBottom: 7},
-  blockText: {fontSize: 12,fontFamily:'DMSans-Regular', color: '#B5B2AA', lineHeight: 19},
-  item: {flexDirection: 'row', gap: 12, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#2A2A2A'},
-  itemName: {fontSize: 13, fontFamily:'SpaceGrotesk-Bold', color: '#F2F0EA'},
-  itemMeta: {fontSize: 11,fontFamily:'DMSans-Regular', color: '#9A978F', marginTop: 4},
-  itemTotal: {fontSize: 13, fontFamily:'SpaceGrotesk-Bold', color: '#F2F0EA'},
+  blockLabel: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.3, color: '#0D0D0D', marginBottom: 7},
+  blockText: {fontSize: 12,fontFamily:'DMSans-Regular', color: '#3F474C', lineHeight: 19},
+  item: {flexDirection: 'row', gap: 12, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#D5D8DA'},
+  itemName: {fontSize: 13, fontFamily:'SpaceGrotesk-Bold', color: '#0D0D0D'},
+  itemMeta: {fontSize: 11,fontFamily:'DMSans-Regular', color: '#59626A', marginTop: 4},
+  itemTotal: {fontSize: 13, fontFamily:'SpaceGrotesk-Bold', color: '#0D0D0D'},
   totals: {marginTop: 18, gap: 10},
   line: {flexDirection: 'row', justifyContent: 'space-between'},
-  lineLabel: {fontSize: 12,fontFamily:'DMSans-Regular', color: '#B5B2AA'},
-  lineValue: {fontSize: 12, fontFamily:'DMSans-Bold', color: '#F2F0EA'},
-  grand: {borderTopWidth: 1, borderTopColor: '#F2F0EA', paddingTop: 14, marginTop: 4},
-  grandLabel: {fontSize: 13, fontFamily:'SpaceGrotesk-Bold', color: '#F2F0EA'},
-  grandValue: {fontSize: 18, fontFamily:'SpaceGrotesk-Bold', color: '#F2F0EA'},
-  foot: {fontSize: 10,fontFamily:'DMSans-Regular', color: '#8F8C85', lineHeight: 16, marginTop: 22},
-  share: {flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, backgroundColor: '#F2F0EA', padding: 16, marginTop: 24},
-  shareText: {color: '#0A0A0A', fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
+  lineLabel: {fontSize: 12,fontFamily:'DMSans-Regular', color: '#3F474C'},
+  lineValue: {fontSize: 12, fontFamily:'DMSans-Bold', color: '#0D0D0D'},
+  grand: {borderTopWidth: 1, borderTopColor: '#0D0D0D', paddingTop: 14, marginTop: 4},
+  grandLabel: {fontSize: 13, fontFamily:'SpaceGrotesk-Bold', color: '#0D0D0D'},
+  grandValue: {fontSize: 18, fontFamily:'SpaceGrotesk-Bold', color: '#0D0D0D'},
+  foot: {fontSize: 10,fontFamily:'DMSans-Regular', color: '#5E676C', lineHeight: 16, marginTop: 22},
+  share: {flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, backgroundColor: '#0D0D0D', padding: 16, marginTop: 24},
+  shareText: {color: '#F4F6F7', fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
   state: {alignItems: 'center', paddingVertical: 40, gap: 10},
   stateTitle: {fontSize: 12, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
-  stateCopy: {fontSize: 12,fontFamily:'DMSans-Regular', color: '#9A978F', textAlign: 'center', lineHeight: 18},
-  button: {backgroundColor: '#F2F0EA', paddingVertical: 13, paddingHorizontal: 24, marginTop: 10},
-  buttonText: {color: '#0A0A0A', fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
+  stateCopy: {fontSize: 12,fontFamily:'DMSans-Regular', color: '#59626A', textAlign: 'center', lineHeight: 18},
+  button: {backgroundColor: '#0D0D0D', paddingVertical: 13, paddingHorizontal: 24, marginTop: 10},
+  buttonText: {color: '#F4F6F7', fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
 });

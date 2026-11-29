@@ -66,7 +66,7 @@ export default function CreatorProgramme() {
     <View style={s.info}><Text style={[s.infoTitle,{color:'#0D0D0D'}]}>HOW IT WORKS</Text><Text style={[s.infoText,{color:'#0D0D0D'}]}>1. Submit your public creator profile.{ '\n' }2. Our team reviews your application.{ '\n' }3. If approved, we contact you with the next steps.</Text></View>
     {!!error && <Text style={[s.error,{color:'#0D0D0D'}]}>{error}</Text>}
     {!!notice && <Text style={s.notice}>{notice}</Text>}
-    {loading ? <ActivityIndicator style={{marginTop:30}} color="#F2F0EA"/> : application ? <View style={s.card}>
+    {loading ? <ActivityIndicator style={{marginTop:30}} color="#0D0D0D"/> : application ? <View style={s.card}>
       <Text style={s.label}>APPLICATION STATUS</Text>
       <Text style={s.status}>{String(application.status || 'pending').toUpperCase()}</Text>
       <Text style={s.copy}>{statusCopy[application.status] || 'Your application has been received.'}</Text>
@@ -76,36 +76,36 @@ export default function CreatorProgramme() {
       <Text style={s.fine}>One application is allowed per account. If your profile details change, contact support.</Text>
     </View> : <>
       <Text style={s.label}>MAIN PLATFORM</Text>
-      <View style={s.pills}>{platforms.map(p => <Pressable key={p} onPress={() => setPlatform(p)} style={[s.pill, platform === p && s.pillActive]}><Text style={[s.pillText,{color:'#F2F0EA'}, platform === p && s.pillTextActive]}>{p.toUpperCase()}</Text></Pressable>)}</View>
+      <View style={s.pills}>{platforms.map(p => <Pressable key={p} onPress={() => setPlatform(p)} style={[s.pill, platform === p && s.pillActive]}><Text style={[s.pillText,{color:'#0D0D0D'}, platform === p && s.pillTextActive]}>{p.toUpperCase()}</Text></Pressable>)}</View>
       <Text style={s.label}>PUBLIC HANDLE</Text>
-      <TextInput style={s.input} value={handle} onChangeText={setHandle} autoCapitalize="none" placeholder="@yourhandle" placeholderTextColor="#8A877F" maxLength={80}/>
+      <TextInput style={s.input} value={handle} onChangeText={setHandle} autoCapitalize="none" placeholder="@yourhandle" placeholderTextColor="#5A6368" maxLength={80}/>
       <Text style={s.label}>SECONDARY HANDLE (OPTIONAL)</Text>
-      <TextInput style={s.input} value={secondary} onChangeText={setSecondary} autoCapitalize="none" placeholder="@anotherprofile" placeholderTextColor="#8A877F" maxLength={80}/>
+      <TextInput style={s.input} value={secondary} onChangeText={setSecondary} autoCapitalize="none" placeholder="@anotherprofile" placeholderTextColor="#5A6368" maxLength={80}/>
       <Text style={s.label}>FOLLOWER COUNT</Text>
-      <TextInput style={s.input} value={followers} onChangeText={setFollowers} keyboardType="number-pad" placeholder="e.g. 12500" placeholderTextColor="#8A877F" maxLength={10}/>
+      <TextInput style={s.input} value={followers} onChangeText={setFollowers} keyboardType="number-pad" placeholder="e.g. 12500" placeholderTextColor="#5A6368" maxLength={10}/>
       <Text style={s.label}>WHO IS YOUR AUDIENCE?</Text>
-      <TextInput style={s.input} value={audience} onChangeText={setAudience} placeholder="e.g. Indian streetwear and menswear enthusiasts" placeholderTextColor="#8A877F" maxLength={80}/>
+      <TextInput style={s.input} value={audience} onChangeText={setAudience} placeholder="e.g. Indian streetwear and menswear enthusiasts" placeholderTextColor="#5A6368" maxLength={80}/>
       <Text style={s.label}>TELL US ABOUT YOUR CONTENT</Text>
-      <TextInput style={[s.input,s.bio]} value={bio} onChangeText={setBio} multiline textAlignVertical="top" placeholder="Your content style, audience engagement and why you want to collaborate (20–600 characters)" placeholderTextColor="#8A877F" maxLength={600}/>
-      <Pressable disabled={busy} style={[s.button,busy&&{opacity:.6}]} onPress={submit}>{busy?<ActivityIndicator color="#0A0A0A"/>:<Text style={s.buttonText}>SUBMIT APPLICATION</Text>}</Pressable>
+      <TextInput style={[s.input,s.bio]} value={bio} onChangeText={setBio} multiline textAlignVertical="top" placeholder="Your content style, audience engagement and why you want to collaborate (20–600 characters)" placeholderTextColor="#5A6368" maxLength={600}/>
+      <Pressable disabled={busy} style={[s.button,busy&&{opacity:.6}]} onPress={submit}>{busy?<ActivityIndicator color="#F4F6F7"/>:<Text style={s.buttonText}>SUBMIT APPLICATION</Text>}</Pressable>
       <Text style={s.fine}>Submitting an application does not guarantee approval, paid collaborations or commission. We do not collect bank or payout details in this application.</Text>
     </>}
   </ScrollView>;
 }
 
 const s = StyleSheet.create({
-  page:{flex:1,backgroundColor:'#0A0A0A'},content:{padding:24,paddingTop:48,paddingBottom:50},
-  center:{flex:1,justifyContent:'center',padding:28,backgroundColor:'#0A0A0A'},eyebrow:{fontSize:9,fontFamily:'DMSans-Regular',letterSpacing:1.5,color:'#9A978F'},
-  title:{fontSize:40,fontFamily:'SpaceGrotesk-Bold',letterSpacing:-2,lineHeight:41,color:'#F2F0EA',marginTop:8},
-  copy:{fontSize:12,fontFamily:'DMSans-Regular',color:'#A8A59D',lineHeight:19,marginTop:12},info:{backgroundColor:'#141414',padding:17,marginTop:24,marginBottom:22,borderWidth:1,borderColor:'#2A2A2A'},
-  infoTitle:{fontSize:10,fontFamily:'SpaceGrotesk-Bold',letterSpacing:1.2,color:'#0A0A0A'},infoText:{fontSize:11,fontFamily:'DMSans-Regular',lineHeight:19,color:'#44413D',marginTop:9},
-  label:{fontSize:9,fontFamily:'SpaceGrotesk-Bold',letterSpacing:1.2,color:'#D6D3CB',marginTop:19,marginBottom:8},
-  pills: { flexDirection: 'row', gap: 8 }, pill: { borderWidth: 1, borderColor: '#2A2A2A', paddingVertical: 12, paddingHorizontal: 15 }, pillActive: { backgroundColor: '#F2F0EA', borderColor: '#F2F0EA' },
-  pillText:{fontSize:9,fontFamily:'SpaceGrotesk-Bold',color:'#D6D3CB'},pillTextActive:{color:'#0A0A0A'},
-  input:{borderBottomWidth:1,borderBottomColor:'#444',paddingVertical:12,fontSize:13,fontFamily:'DMSans-Regular',color:'#F2F0EA'},bio:{minHeight:110,borderWidth:1,borderColor:'#444',padding:12,marginTop:3},
-  button:{backgroundColor:'#F2F0EA',padding:16,alignItems:'center',justifyContent:'center',minHeight:50,marginTop:24},
-  buttonText:{fontSize:10,fontFamily:'SpaceGrotesk-Bold',letterSpacing:1,color:'#0A0A0A'},fine:{fontSize:10,fontFamily:'DMSans-Regular',color:'#8F8C85',lineHeight:16,marginTop:14},
-  error:{color:'#9f2525',backgroundColor:'#2A1210',padding:12,marginTop:14,fontSize:11,fontFamily:'DMSans-Regular'},notice:{color:'#5FD38A',backgroundColor:'#0F2A18',padding:12,marginTop:14,fontSize:11,fontFamily:'DMSans-Regular'},
-  card:{borderWidth:1,borderColor:'#2A2A2A',padding:18,marginTop:25},status:{fontSize:25,fontFamily:'SpaceGrotesk-Bold',color:'#F2F0EA',marginTop:4},
-  detail:{fontSize:11,color:'#D6D3CB',marginTop:9,fontFamily:'DMSans-Bold'}
+  page:{flex:1,backgroundColor:'#E9EBED'},content:{padding:24,paddingTop:48,paddingBottom:50},
+  center:{flex:1,justifyContent:'center',padding:28,backgroundColor:'#E9EBED'},eyebrow:{fontSize:9,fontFamily:'DMSans-Regular',letterSpacing:1.5,color:'#59626A'},
+  title:{fontSize:40,fontFamily:'SpaceGrotesk-Bold',letterSpacing:-2,lineHeight:41,color:'#0D0D0D',marginTop:8},
+  copy:{fontSize:12,fontFamily:'DMSans-Regular',color:'#4A5156',lineHeight:19,marginTop:12},info:{backgroundColor:'#F4F5F6',padding:17,marginTop:24,marginBottom:22,borderWidth:1,borderColor:'#D5D8DA'},
+  infoTitle:{fontSize:10,fontFamily:'SpaceGrotesk-Bold',letterSpacing:1.2,color:'#0D0D0D'},infoText:{fontSize:11,fontFamily:'DMSans-Regular',lineHeight:19,color:'#BDC2C5',marginTop:9},
+  label:{fontSize:9,fontFamily:'SpaceGrotesk-Bold',letterSpacing:1.2,color:'#2A3135',marginTop:19,marginBottom:8},
+  pills: { flexDirection: 'row', gap: 8 }, pill: { borderWidth: 1, borderColor: '#D5D8DA', paddingVertical: 12, paddingHorizontal: 15 }, pillActive: { backgroundColor: '#0D0D0D', borderColor: '#0D0D0D' },
+  pillText:{fontSize:9,fontFamily:'SpaceGrotesk-Bold',color:'#2A3135'},pillTextActive:{color:'#F4F6F7'},
+  input:{borderBottomWidth:1,borderBottomColor:'#C6CACD',paddingVertical:12,fontSize:13,fontFamily:'DMSans-Regular',color:'#0D0D0D'},bio:{minHeight:110,borderWidth:1,borderColor:'#C6CACD',padding:12,marginTop:3},
+  button:{backgroundColor:'#0D0D0D',padding:16,alignItems:'center',justifyContent:'center',minHeight:50,marginTop:24},
+  buttonText:{fontSize:10,fontFamily:'SpaceGrotesk-Bold',letterSpacing:1,color:'#F4F6F7'},fine:{fontSize:10,fontFamily:'DMSans-Regular',color:'#5E676C',lineHeight:16,marginTop:14},
+  error:{color:'#9f2525',backgroundColor:'#FBEAE8',padding:12,marginTop:14,fontSize:11,fontFamily:'DMSans-Regular'},notice:{color:'#1F7A3D',backgroundColor:'#E4F4E9',padding:12,marginTop:14,fontSize:11,fontFamily:'DMSans-Regular'},
+  card:{borderWidth:1,borderColor:'#D5D8DA',padding:18,marginTop:25},status:{fontSize:25,fontFamily:'SpaceGrotesk-Bold',color:'#0D0D0D',marginTop:4},
+  detail:{fontSize:11,color:'#2A3135',marginTop:9,fontFamily:'DMSans-Bold'}
 });
