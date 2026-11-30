@@ -1,13 +1,15 @@
-import React from 'react';
+import React,{useEffect} from 'react';
 import {View,Text,StyleSheet,Pressable,ScrollView} from 'react-native';
 import {useLocalSearchParams,useRouter} from 'expo-router';
 import {Ionicons} from '@expo/vector-icons';
+import {track} from '../src/lib/analytics';
 
 export default function OrderSuccess(){
  const params=useLocalSearchParams<{orderId?:string|string[];payment?:string|string[]}>();
  const router=useRouter();
  const rawId=Array.isArray(params.orderId)?params.orderId[0]:params.orderId;
  const rawPayment=Array.isArray(params.payment)?params.payment[0]:params.payment;
+ useEffect(()=>{if(rawId)track('purchase_completed',{order_id:rawId,payment:rawPayment||'unknown'})},[rawId]);
  const orderId=String(rawId||'').trim();
  const online=rawPayment==='online';
  const pending=rawPayment==='pending';
