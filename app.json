@@ -13,7 +13,7 @@
     "android": {
       "package": "in.theoffgrid.app",
       "adaptiveIcon": {
-        "backgroundColor": "#0A0A0A",
+        "backgroundColor": "#E9EBED",
         "foregroundImage": "./assets/adaptive-icon.png"
       },
       "intentFilters": [
@@ -56,7 +56,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0A0A0A",
+          "backgroundColor": "#E9EBED",
           "image": "./assets/splash-icon.png",
           "imageWidth": 220
         }

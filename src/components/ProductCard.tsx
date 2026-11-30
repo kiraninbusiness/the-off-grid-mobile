@@ -1,6 +1,7 @@
 import React,{memo,useCallback,useEffect,useRef,useState} from 'react';
 import {View,Text,Pressable,StyleSheet,Alert,ActivityIndicator,Animated} from 'react-native';
 import {Image} from 'expo-image';
+import ReAnimated,{FadeInUp} from 'react-native-reanimated';
 import {tapLight,tapSuccess} from '../lib/haptics';
 import {Ionicons} from '@expo/vector-icons';
 import {useRouter} from 'expo-router';
@@ -21,7 +22,7 @@ function stockState(p:any):boolean|null{
  return null;
 }
 
-function ProductCard({p,width}:{p:any,width?:number}){
+function ProductCard({p,width,index}:{p:any,width?:number,index?:number}){
  const {colors}=useAppTheme();
  const r=useRouter();
  const imageUri=p.image||p.images?.[0]||FALLBACK_IMAGE;
@@ -42,7 +43,7 @@ function ProductCard({p,width}:{p:any,width?:number}){
  const openProduct=useCallback(()=>r.push(`/product/${p.id}` as any),[p.id,r]);
  const quickAdd=useCallback(async()=>{if(sizes.length||hasColourVariants||available===null){openProduct();return;}if(!available)return;try{await add(p);tapSuccess();}catch{openProduct();}},[sizes.length,hasColourVariants,available,openProduct,add,p]);
  const toggleWishlist=useCallback(async(event:any)=>{event?.stopPropagation?.();if(wishBusy||p.id==null)return;setWishBusy(true);try{tapLight();await toggleWish(Number(p.id));}catch(error:any){Alert.alert('Wishlist not updated',error?.message||'Please check your connection and try again.');}finally{setWishBusy(false);}},[wishBusy,p.id,toggleWish]);
- return <View style={[s.card,width!==undefined&&{width}]}>
+ return <ReAnimated.View entering={index!==undefined?FadeInUp.delay((index%8)*55).duration(450):undefined} style={[s.card,width!==undefined&&{width}]}>
   <Animated.View style={{transform:[{scale}]}}><Pressable accessibilityRole="button" accessibilityLabel={`View ${p.name||'product'}`} onPress={openProduct} onPressIn={()=>pressTo(0.97)} onPressOut={()=>pressTo(1)} style={s.productPress}>
    <View style={[s.media,{backgroundColor:colors.surface}]}>
     {imageLoading&&!imageFailed&&<View style={s.imageLoader}><ActivityIndicator size="small" color={theme.colors.muted}/></View>}
@@ -56,7 +57,7 @@ function ProductCard({p,width}:{p:any,width?:number}){
    <View style={s.priceRow}><Text style={[s.price,{color:colors.text}]}>{money(price)}</Text>{discount>0&&<Text style={s.oldPrice}>{money(oldPrice)}</Text>}{discount>0&&<Text style={s.off}>{discount}% OFF</Text>}</View>
   </Pressable></Animated.View>
   <Pressable accessibilityRole="button" accessibilityLabel={`${available===false?'Sold out':sizes.length||hasColourVariants?'Choose product options for':available===null?'View details for':'Quick add'} ${p.name||'product'}`} style={({pressed})=>[s.add,available===false&&s.disabled,pressed&&available!==false&&s.addPressed]} onPress={quickAdd} disabled={available===false}><Ionicons name={available===false?'close-circle-outline':sizes.length||hasColourVariants?'options-outline':'add-outline'} size={15} color={available===false?theme.colors.subtle:theme.colors.ink}/><Text style={[s.addText,{color:'#FFFFFF'},available===false&&s.disabledText]}>{available===false?'SOLD OUT':sizes.length||hasColourVariants?'CHOOSE OPTIONS':available===null?'VIEW DETAILS':'QUICK ADD'}</Text></Pressable>
- </View>;
+ </ReAnimated.View>;
 }
 
 const sameProductCardProps=(prev:{p:any,width?:number},next:{p:any,width?:number})=>{
