@@ -9,7 +9,7 @@ import Animated,{Easing,SharedValue,interpolate,useAnimatedReaction,useAnimatedS
 type Ctx={scrollY:SharedValue<number>,vh:number,version:number,reduced:boolean};
 const MotionCtx=createContext<Ctx|null>(null);
 
-export const ScrollScene=React.forwardRef<ScrollView,ScrollViewProps>(function ScrollScene({children,onScroll,onContentSizeChange,...rest},ref){
+export const ScrollScene=React.forwardRef<ScrollView,ScrollViewProps&{revealChildren?:boolean}>(function ScrollScene({children,onScroll,onContentSizeChange,revealChildren,...rest},ref){
  const scrollY=useSharedValue(0);
  const {height}=useWindowDimensions();
  const [version,setVersion]=useState(0);
@@ -17,7 +17,7 @@ export const ScrollScene=React.forwardRef<ScrollView,ScrollViewProps>(function S
  useEffect(()=>{AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(()=>{});const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduced);return()=>sub.remove()},[]);
  const handler=useAnimatedScrollHandler((e)=>{scrollY.value=e.contentOffset.y});
  return <MotionCtx.Provider value={{scrollY,vh:height,version,reduced}}>
-  <Animated.ScrollView ref={ref as any} scrollEventThrottle={16} {...rest} onScroll={handler} onContentSizeChange={(w,h)=>{setVersion(v=>v+1);onContentSizeChange?.(w,h)}}>{children}</Animated.ScrollView>
+  <Animated.ScrollView ref={ref as any} scrollEventThrottle={16} {...rest} onScroll={handler} onContentSizeChange={(w,h)=>{setVersion(v=>v+1);onContentSizeChange?.(w,h)}}>{revealChildren?React.Children.map(children,(c,i)=>React.isValidElement(c)?<Reveal delay={Math.min(i,4)*60} distance={20}>{c}</Reveal>:c):children}</Animated.ScrollView>
  </MotionCtx.Provider>;
 });
 
