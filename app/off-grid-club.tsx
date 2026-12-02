@@ -4,7 +4,7 @@ import {useFocusEffect,useRouter} from 'expo-router';
 import {api} from '../src/lib/api';
 
 const REASONS:Record<string,string>={purchase:'Order points',referral:'Friend joined and ordered',birthday:'Birthday reward',redeemed:'Used at checkout',refunded:'Points returned'};
-const reasonLabel=(r:string)=>REASONS[r]||(r.endsWith('_bonus')?`${r.replace('_bonus','').toUpperCase()} tier bonus`:r);
+const reasonLabel=(r:string)=>REASONS[r]||(/^review_\d+$/.test(r)?'Thanks for your review':r.endsWith('_bonus')?`${r.replace('_bonus','').toUpperCase()} tier bonus`:r);
 const inr=(n:number)=>`₹${Number(n||0).toLocaleString('en-IN')}`;
 
 export default function OffGridClub(){
