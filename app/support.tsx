@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { api } from '../src/lib/api';
 import { useStore } from '../src/store/store';
+import StylistChat from '../src/components/StylistChat';
 
 const topics = [['order-tracking', 'Order tracking'], ['payment', 'Payment'], ['return', 'Return'], ['exchange', 'Exchange'], ['refund', 'Refund'], ['sizing', 'Sizing'], ['general', 'General']];
 const MAX_MESSAGE = 1500;
@@ -37,6 +38,7 @@ export default function Support() {
     <ScrollView style={s.page} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
       <Text style={s.eyebrow}>THE OFF GRID / HELP</Text>
       <Text style={s.title}>SUPPORT</Text>
+      <StylistChat message="Hi The Off Grid, I need help." title="CHAT ON WHATSAPP" sub="Fastest way to reach our team for orders, sizing and styling." />
       <Text style={s.copy}>Need help with an order, payment, sizing, return or exchange? Send a request and our team will get back to you.</Text>
       {sent && <View style={s.success} accessibilityLiveRegion="polite" accessible><Text style={s.successTitle}>REQUEST SENT</Text><Text style={[s.successText,{color:'#0D0D0D'}]}>Your message has been submitted successfully.{contactEmail.trim() ? ' We will use the email address you provided for any follow-up.' : ''}</Text><Pressable onPress={() => setSent(false)} style={s.dismiss}><Text style={s.dismissText}>SEND ANOTHER REQUEST</Text></Pressable></View>}
       <Text style={s.label}>EMAIL FOR OUR REPLY</Text>
