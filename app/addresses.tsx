@@ -178,7 +178,7 @@ export default function Addresses() {
         contentContainerStyle={s.content}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(true)} tintColor="#0D0D0D" title="Refreshing addresses…" />}>
         <Text style={s.eyebrow}>THE OFF GRID / ACCOUNT</Text>
-        <Text style={[s.title,{color:'#FFFFFF'}]}>ADDRESSES</Text>
+        <Text style={[s.title,{color:'#0D0D0D'}]}>ADDRESSES</Text>
         <Text style={s.intro}>Your saved delivery details, all in one place.</Text>
 
         {busy ? (
@@ -186,7 +186,7 @@ export default function Addresses() {
         ) : error ? (
           <View style={s.state} accessible accessibilityLiveRegion="polite">
             <Ionicons name="cloud-offline-outline" size={28} color="#59626A" />
-            <Text style={[s.stateTitle,{color:'#FFFFFF'}]}>ADDRESSES UNAVAILABLE</Text>
+            <Text style={[s.stateTitle,{color:'#0D0D0D'}]}>ADDRESSES UNAVAILABLE</Text>
             <Text style={s.stateCopy}>{error}</Text>
             <Pressable accessibilityRole="button" accessibilityLabel="Retry loading addresses" style={s.button} onPress={() => load()}>
               <Text style={s.buttonText}>TRY AGAIN</Text>
@@ -196,13 +196,13 @@ export default function Addresses() {
           <>
             <Pressable accessibilityRole="button" accessibilityLabel="Add a new address" style={s.addBtn} onPress={openAdd}>
               <Ionicons name="add" size={18} color="#0D0D0D" />
-              <Text style={[s.addBtnText,{color:'#FFFFFF'}]}>ADD NEW ADDRESS</Text>
+              <Text style={[s.addBtnText]}>ADD NEW ADDRESS</Text>
             </Pressable>
 
             {addresses.length === 0 ? (
               <View style={s.state} accessible accessibilityLiveRegion="polite">
                 <Ionicons name="location-outline" size={30} color="#59626A" />
-                <Text style={[s.stateTitle,{color:'#FFFFFF'}]}>NO SAVED ADDRESSES</Text>
+                <Text style={[s.stateTitle,{color:'#0D0D0D'}]}>NO SAVED ADDRESSES</Text>
                 <Text style={s.stateCopy}>Add an address to check out faster next time.</Text>
               </View>
             ) : (
@@ -214,7 +214,7 @@ export default function Addresses() {
                     <View style={s.cardTop}>
                       <View style={s.labelWrap}>
                         <Ionicons name="location-outline" size={15} color="#0D0D0D" />
-                        <Text style={[s.label,{color:'#FFFFFF'}]}>{String(a.label || 'ADDRESS').toUpperCase()}</Text>
+                        <Text style={[s.label,{color:'#0D0D0D'}]}>{String(a.label || 'ADDRESS').toUpperCase()}</Text>
                       </View>
                       {isDefault ? (
                         <View style={s.defaultBadge}>
@@ -222,7 +222,7 @@ export default function Addresses() {
                         </View>
                       ) : null}
                     </View>
-                    <Text style={[s.name,{color:'#FFFFFF'}]}>{recipient(a) || 'Recipient'}</Text>
+                    <Text style={[s.name,{color:'#0D0D0D'}]}>{recipient(a) || 'Recipient'}</Text>
                     <Text style={s.address}>
                       {street(a)}
                       {secondLine(a) ? '\n' + secondLine(a) : ''}
@@ -242,15 +242,15 @@ export default function Addresses() {
 
                     <View style={s.actions}>
                       <Pressable accessibilityRole="button" accessibilityLabel={`Edit ${a.label || 'address'}`} disabled={rowBusy} hitSlop={6} onPress={() => openEdit(a)}>
-                        <Text style={[s.action,{color:'#FFFFFF'}]}>EDIT</Text>
+                        <Text style={[s.action,{color:'#0D0D0D'}]}>EDIT</Text>
                       </Pressable>
                       {!isDefault && (
                         <Pressable accessibilityRole="button" accessibilityLabel="Set as default address" disabled={rowBusy} hitSlop={6} onPress={() => makeDefault(a)}>
-                          <Text style={[s.action,{color:'#FFFFFF'}]}>SET AS DEFAULT</Text>
+                          <Text style={[s.action,{color:'#0D0D0D'}]}>SET AS DEFAULT</Text>
                         </Pressable>
                       )}
                       <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${a.label || 'address'}`} disabled={rowBusy} hitSlop={6} onPress={() => remove(a)}>
-                        <Text style={[s.action, {color: '#FF6B62'}]}>DELETE</Text>
+                        <Text style={[s.action, {color: '#C0362C'}]}>DELETE</Text>
                       </Pressable>
                       {rowBusy && <ActivityIndicator size="small" color="#0D0D0D" />}
                     </View>
@@ -266,7 +266,7 @@ export default function Addresses() {
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={s.modal}>
           <View style={s.sheet}>
             <View style={s.sheetHead}>
-              <Text style={[s.sheetTitle,{color:'#FFFFFF'}]}>{editingId !== null ? 'EDIT ADDRESS' : 'NEW ADDRESS'}</Text>
+              <Text style={[s.sheetTitle,{color:'#0D0D0D'}]}>{editingId !== null ? 'EDIT ADDRESS' : 'NEW ADDRESS'}</Text>
               <Pressable accessibilityRole="button" accessibilityLabel="Close address form" disabled={saving} hitSlop={10} onPress={() => setFormOpen(false)}>
                 <Ionicons color="#FFFFFF" name="close" size={23} />
               </Pressable>
@@ -283,7 +283,7 @@ export default function Addresses() {
               <View style={s.chips}>
                 {LABELS.map(l => (
                   <Pressable key={l} accessibilityRole="radio" accessibilityState={{selected: form.label === l}} onPress={() => set('label', l)} style={[s.chip, form.label === l && s.chipOn]}>
-                    <Text style={[s.chipText,{color:'#FFFFFF'}, form.label === l && {color: '#F4F5F6'}]}>{l}</Text>
+                    <Text style={[s.chipText,{color:'#0D0D0D'}, form.label === l && {color: '#F4F5F6'}]}>{l}</Text>
                   </Pressable>
                 ))}
               </View>
@@ -357,7 +357,7 @@ const s = StyleSheet.create({
   sheetHead: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6},
   sheetTitle: {fontSize: 20, fontFamily:'SpaceGrotesk-Bold'},
   formError: {backgroundColor: '#2A1210', borderWidth: 1, borderColor: '#5A2420', padding: 11, marginTop: 10},
-  formErrorText: {color: '#FF6B62', fontSize: 12,fontFamily:'DMSans-Regular', lineHeight: 17},
+  formErrorText: {color: '#C0362C', fontSize: 12,fontFamily:'DMSans-Regular', lineHeight: 17},
   fLabel: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.2, color: '#252B2E', marginTop: 14},
   input: {borderBottomWidth: 1, borderBottomColor: '#0D0D0D', paddingVertical: 10, fontSize: 15,fontFamily:'DMSans-Regular', color: '#0D0D0D'},
   two: {flexDirection: 'row', gap: 14},

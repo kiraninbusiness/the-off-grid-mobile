@@ -96,7 +96,7 @@ export default function Delivery() {
         keyboardType="number-pad"
         maxLength={6}
         placeholder="6-digit pincode"
-        placeholderTextColor="#8A877F"
+        placeholderTextColor="#5A6368"
         style={s.input}
         accessibilityLabel="Six-digit Indian pincode"
         returnKeyType="done"
@@ -104,9 +104,9 @@ export default function Delivery() {
       />
       <Text style={s.helper} accessibilityLiveRegion="polite">{pin.length}/6 digits</Text>
       <Pressable style={[s.btn, busy && s.btnDisabled]} onPress={check} disabled={busy} accessibilityRole="button" accessibilityLabel={busy ? "Checking delivery availability" : "Check delivery for entered pincode"} accessibilityState={{ disabled: busy }}>
-        {busy ? <ActivityIndicator color="#0A0A0A" /> : <Text style={s.btnText}>CHECK PINCODE</Text>}
+        {busy ? <ActivityIndicator color="#F4F6F7" /> : <Text style={s.btnText}>CHECK PINCODE</Text>}
       </Pressable>
-      {!!error && <View style={s.errorBox} accessibilityLiveRegion="polite"><Text style={[s.errorTitle,{color:'#FFFFFF'}]}>UNABLE TO CHECK</Text><Text style={[s.errorText,{color:'#FFFFFF'}]}>{error}</Text>{!busy && pin.length === 6 && <Pressable onPress={check} style={s.retry}><Text style={s.retryText}>TRY AGAIN</Text></Pressable>}</View>}
+      {!!error && <View style={s.errorBox} accessibilityLiveRegion="polite"><Text style={[s.errorTitle,{color:'#0D0D0D'}]}>UNABLE TO CHECK</Text><Text style={[s.errorText,{color:'#0D0D0D'}]}>{error}</Text>{!busy && pin.length === 6 && <Pressable onPress={check} style={s.retry}><Text style={s.retryText}>TRY AGAIN</Text></Pressable>}</View>}
       {result && !error && (
         <View style={s.result} accessibilityLiveRegion="polite" accessible accessibilityLabel={result.serviceable?'Delivery available for this pincode':'Delivery unavailable for this pincode'}>
           <Text style={s.status}>{result.serviceable ? 'DELIVERY AVAILABLE' : 'NOT SERVICEABLE'}</Text>
@@ -126,26 +126,26 @@ export default function Delivery() {
   );
 }
 const s = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#0A0A0A', padding: 22, paddingTop: 70 },
-  eyebrow: { fontSize: 9,fontFamily:'DMSans-Regular', color: '#9A978F', letterSpacing: 1.5 },
-  title: { fontSize: 38, fontFamily:'SpaceGrotesk-Bold', letterSpacing: -1.8, marginTop: 5, color: '#F2F0EA' },
-  copy: { fontSize: 12,fontFamily:'DMSans-Regular', color: '#A8A59D', lineHeight: 19, marginTop: 9 },
-  label: { fontSize: 9, color: '#B5B2AA', fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.3, marginTop: 28 },
-  input: { borderBottomWidth: 1, borderBottomColor: '#F2F0EA', fontSize: 22,fontFamily:'DMSans-Regular', color: '#F2F0EA', paddingVertical: 13, letterSpacing: 3 },
-  helper: { fontSize: 10,fontFamily:'DMSans-Regular', color: '#8F8C85', textAlign: 'right', marginTop: 6 },
-  btn: { backgroundColor: '#F2F0EA', minHeight: 52, padding: 17, alignItems: 'center', justifyContent: 'center', marginTop: 17 },
+  page: { flex: 1, backgroundColor: '#E9EBED', padding: 22, paddingTop: 70 },
+  eyebrow: { fontSize: 9,fontFamily:'DMSans-Regular', color: '#59626A', letterSpacing: 1.5 },
+  title: { fontSize: 38, fontFamily:'SpaceGrotesk-Bold', letterSpacing: -1.8, marginTop: 5, color: '#0D0D0D' },
+  copy: { fontSize: 12,fontFamily:'DMSans-Regular', color: '#4A5156', lineHeight: 19, marginTop: 9 },
+  label: { fontSize: 9, color: '#3F474C', fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.3, marginTop: 28 },
+  input: { borderBottomWidth: 1, borderBottomColor: '#0D0D0D', fontSize: 22,fontFamily:'DMSans-Regular', color: '#0D0D0D', paddingVertical: 13, letterSpacing: 3 },
+  helper: { fontSize: 10,fontFamily:'DMSans-Regular', color: '#5E676C', textAlign: 'right', marginTop: 6 },
+  btn: { backgroundColor: '#0D0D0D', minHeight: 52, padding: 17, alignItems: 'center', justifyContent: 'center', marginTop: 17 },
   btnDisabled: { opacity: 0.65 },
-  btnText: { color: '#0A0A0A', fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.2 },
-  errorBox: { borderWidth: 1, borderColor: '#5A2420', backgroundColor: '#2A1210', padding: 16, marginTop: 22 },
+  btnText: { color: '#F4F6F7', fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.2 },
+  errorBox: { borderWidth: 1, borderColor: '#EFC1BC', backgroundColor: '#FBEAE8', padding: 16, marginTop: 22 },
   errorTitle: { color: '#9b2424', fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.2 },
   errorText: { color: '#6d3333', fontSize: 12,fontFamily:'DMSans-Regular', lineHeight: 18, marginTop: 7 },
   retry: { alignSelf: 'flex-start', paddingVertical: 10, paddingRight: 12, marginTop: 4 },
-  retryText: { fontSize: 10, color: '#F2F0EA', fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1 },
-  result: { borderWidth: 1, borderColor: '#2A2A2A', padding: 20, marginTop: 25 },
-  status: { fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.4, color: '#F2F0EA' },
-  main: { fontSize: 21, fontFamily:'SpaceGrotesk-Bold', lineHeight: 28, marginTop: 10, color: '#F2F0EA' },
-  divider: { height: 1, backgroundColor: '#2A2A2A', marginTop: 17, marginBottom: 4 },
-  line: { fontSize: 9, color: '#9A978F', fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1, marginTop: 12 },
-  value: { fontSize: 13, color: '#E6E3DC', fontFamily:'DMSans-Bold', marginTop: 4 },
-  note: { fontSize: 10,fontFamily:'DMSans-Regular', color: '#8F8C85', lineHeight: 16, marginTop: 22 },
+  retryText: { fontSize: 10, color: '#0D0D0D', fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1 },
+  result: { borderWidth: 1, borderColor: '#D5D8DA', padding: 20, marginTop: 25 },
+  status: { fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.4, color: '#0D0D0D' },
+  main: { fontSize: 21, fontFamily:'SpaceGrotesk-Bold', lineHeight: 28, marginTop: 10, color: '#0D0D0D' },
+  divider: { height: 1, backgroundColor: '#D5D8DA', marginTop: 17, marginBottom: 4 },
+  line: { fontSize: 9, color: '#59626A', fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1, marginTop: 12 },
+  value: { fontSize: 13, color: '#1F2528', fontFamily:'DMSans-Bold', marginTop: 4 },
+  note: { fontSize: 10,fontFamily:'DMSans-Regular', color: '#5E676C', lineHeight: 16, marginTop: 22 },
 });

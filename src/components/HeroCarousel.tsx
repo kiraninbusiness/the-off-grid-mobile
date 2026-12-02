@@ -61,7 +61,7 @@ export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: 
 
 const s = StyleSheet.create({
   img: {width: '100%', height: '100%', opacity: 0.82},
-  overlay: {position: 'absolute', left: 24, right: 24, bottom: 52, backgroundColor:'rgba(233,235,237,0.20)', padding:12, borderRadius:18},
+  overlay: {position: 'absolute', left: 24, right: 24, bottom: 52, backgroundColor:'rgba(240,242,243,.9)', padding:18, borderRadius:18},
   kicker: {color: '#111', fontSize: 9, letterSpacing: 1.6, fontFamily:'SpaceGrotesk-Bold'},
   title: {color: '#0d0d0d', fontSize: 44, lineHeight: 44, fontFamily:'SpaceGrotesk-Bold', letterSpacing: -2, marginTop: 10},
   copy: {color: '#252b2e', fontSize: 12, marginTop: 10, marginBottom: 18},

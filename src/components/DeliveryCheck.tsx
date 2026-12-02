@@ -59,7 +59,7 @@ export default function DeliveryCheck() {
     <View style={s.wrap}>
       <View style={s.titleRow}>
         <Ionicons name="location-outline" size={15} color="#F2F0EA" />
-        <Text style={[s.title,{color:'#FFFFFF'}]}>CHECK DELIVERY & COD</Text>
+        <Text style={[s.title,{color:'#0D0D0D'}]}>CHECK DELIVERY & COD</Text>
       </View>
       <View style={s.row}>
         <TextInput
@@ -93,7 +93,7 @@ export default function DeliveryCheck() {
 
       {result && (
         <View accessibilityLiveRegion="polite" style={s.result}>
-          <Text style={[s.line, {color: result.serviceable ? '#5FD38A' : '#FF6B62'},{color:'#FFFFFF'}]}>
+          <Text style={[s.line, {color: result.serviceable ? '#1F7A3D' : '#C0362C'}]}>
             {result.serviceable ? '✓ Delivery available' : '✕ Not deliverable to this pincode'}
           </Text>
           {result.serviceable && !!result.eta && <Text style={s.sub}>{result.eta}</Text>}
@@ -113,7 +113,7 @@ const s = StyleSheet.create({
   input: {flex: 1, paddingHorizontal: 12, fontSize: 14,fontFamily:'DMSans-Regular', letterSpacing: 1, color: '#F2F0EA'},
   btn: {backgroundColor: '#F2F0EA', paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center', minWidth: 76},
   btnText: {color: '#0A0A0A', fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
-  error: {color: '#FF6B62', fontSize: 11,fontFamily:'DMSans-Regular', marginTop: 9},
+  error: {color: '#C0362C', fontSize: 11,fontFamily:'DMSans-Regular', marginTop: 9},
   result: {marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: '#2A2A2A', gap: 4},
   line: {fontSize: 12, fontFamily:'SpaceGrotesk-Bold'},
   sub: {fontSize: 11,fontFamily:'DMSans-Regular', color: '#B5B2AA', lineHeight: 16},

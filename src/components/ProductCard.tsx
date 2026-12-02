@@ -1,6 +1,7 @@
 import React,{memo,useCallback,useEffect,useRef,useState} from 'react';
 import {View,Text,Pressable,StyleSheet,Alert,ActivityIndicator,Animated} from 'react-native';
 import {Image} from 'expo-image';
+import ReAnimated,{FadeInUp} from 'react-native-reanimated';
 import {tapLight,tapSuccess} from '../lib/haptics';
 import {Ionicons} from '@expo/vector-icons';
 import {useRouter} from 'expo-router';
@@ -21,7 +22,7 @@ function stockState(p:any):boolean|null{
  return null;
 }
 
-function ProductCard({p,width}:{p:any,width?:number}){
+function ProductCard({p,width,index}:{p:any,width?:number,index?:number}){
  const {colors}=useAppTheme();
  const r=useRouter();
  const imageUri=p.image||p.images?.[0]||FALLBACK_IMAGE;
@@ -42,7 +43,7 @@ function ProductCard({p,width}:{p:any,width?:number}){
  const openProduct=useCallback(()=>r.push(`/product/${p.id}` as any),[p.id,r]);
  const quickAdd=useCallback(async()=>{if(sizes.length||hasColourVariants||available===null){openProduct();return;}if(!available)return;try{await add(p);tapSuccess();}catch{openProduct();}},[sizes.length,hasColourVariants,available,openProduct,add,p]);
  const toggleWishlist=useCallback(async(event:any)=>{event?.stopPropagation?.();if(wishBusy||p.id==null)return;setWishBusy(true);try{tapLight();await toggleWish(Number(p.id));}catch(error:any){Alert.alert('Wishlist not updated',error?.message||'Please check your connection and try again.');}finally{setWishBusy(false);}},[wishBusy,p.id,toggleWish]);
- return <View style={[s.card,width!==undefined&&{width}]}>
+ return <ReAnimated.View entering={index!==undefined?FadeInUp.delay((index%8)*55).duration(450):undefined} style={[s.card,width!==undefined&&{width}]}>
   <Animated.View style={{transform:[{scale}]}}><Pressable accessibilityRole="button" accessibilityLabel={`View ${p.name||'product'}`} onPress={openProduct} onPressIn={()=>pressTo(0.97)} onPressOut={()=>pressTo(1)} style={s.productPress}>
    <View style={[s.media,{backgroundColor:colors.surface}]}>
     {imageLoading&&!imageFailed&&<View style={s.imageLoader}><ActivityIndicator size="small" color={theme.colors.muted}/></View>}
@@ -55,8 +56,8 @@ function ProductCard({p,width}:{p:any,width?:number}){
    <Text style={[s.name,{color:colors.text}]} numberOfLines={2}>{p.name||'Untitled product'}</Text>
    <View style={s.priceRow}><Text style={[s.price,{color:colors.text}]}>{money(price)}</Text>{discount>0&&<Text style={s.oldPrice}>{money(oldPrice)}</Text>}{discount>0&&<Text style={s.off}>{discount}% OFF</Text>}</View>
   </Pressable></Animated.View>
-  <Pressable accessibilityRole="button" accessibilityLabel={`${available===false?'Sold out':sizes.length||hasColourVariants?'Choose product options for':available===null?'View details for':'Quick add'} ${p.name||'product'}`} style={({pressed})=>[s.add,available===false&&s.disabled,pressed&&available!==false&&s.addPressed]} onPress={quickAdd} disabled={available===false}><Ionicons name={available===false?'close-circle-outline':sizes.length||hasColourVariants?'options-outline':'add-outline'} size={15} color={available===false?theme.colors.subtle:theme.colors.ink}/><Text style={[s.addText,{color:'#FFFFFF'},available===false&&s.disabledText]}>{available===false?'SOLD OUT':sizes.length||hasColourVariants?'CHOOSE OPTIONS':available===null?'VIEW DETAILS':'QUICK ADD'}</Text></Pressable>
- </View>;
+  <Pressable accessibilityRole="button" accessibilityLabel={`${available===false?'Sold out':sizes.length||hasColourVariants?'Choose product options for':available===null?'View details for':'Quick add'} ${p.name||'product'}`} style={({pressed})=>[s.add,available===false&&s.disabled,pressed&&available!==false&&s.addPressed]} onPress={quickAdd} disabled={available===false}><Ionicons name={available===false?'close-circle-outline':sizes.length||hasColourVariants?'options-outline':'add-outline'} size={15} color={available===false?theme.colors.subtle:theme.colors.ink}/><Text style={[s.addText,{color:theme.colors.ink},available===false&&s.disabledText]}>{available===false?'SOLD OUT':sizes.length||hasColourVariants?'CHOOSE OPTIONS':available===null?'VIEW DETAILS':'QUICK ADD'}</Text></Pressable>
+ </ReAnimated.View>;
 }
 
 const sameProductCardProps=(prev:{p:any,width?:number},next:{p:any,width?:number})=>{
@@ -77,9 +78,9 @@ const s=StyleSheet.create({
  card:{width:'48%',marginBottom:30},productPress:{opacity:1},pressed:{opacity:.92},
  media:{position:'relative',backgroundColor:theme.colors.surfaceStrong,borderRadius:16,overflow:'hidden',aspectRatio:.78},img:{width:'100%',height:'100%',backgroundColor:theme.colors.surfaceStrong},imageLoader:{...StyleSheet.absoluteFill,alignItems:'center',justifyContent:'center',zIndex:0},
  heart:{position:'absolute',right:10,top:10,width:38,height:38,borderRadius:theme.radius.pill,backgroundColor:'rgba(255,255,255,.96)',alignItems:'center',justifyContent:'center'},heartPressed:{transform:[{scale:.92}],backgroundColor:'#D5D9DC'},
- badge:{position:'absolute',left:10,top:10,backgroundColor:theme.colors.ink,paddingHorizontal:8,paddingVertical:6},badgeText:{fontFamily:'SpaceGrotesk-Bold',color:theme.colors.inverse,fontSize:8,letterSpacing:1.1},
+ badge:{position:'absolute',left:10,top:10,backgroundColor:theme.colors.ink,paddingHorizontal:10,paddingVertical:6,borderRadius:999},badgeText:{fontFamily:'SpaceGrotesk-Bold',color:theme.colors.inverse,fontSize:8,letterSpacing:1.1},
  sold:{position:'absolute',bottom:0,left:0,right:0,paddingVertical:9,backgroundColor:'rgba(17,17,17,.94)'},soldText:{fontFamily:'SpaceGrotesk-Bold',color:theme.colors.inverse,fontSize:9,textAlign:'center',letterSpacing:1.2},
  cat:{fontFamily:'DMSans-Regular',fontSize:8,letterSpacing:1.2,color:theme.colors.muted,marginTop:10,textTransform:'uppercase'},name:{fontFamily:'DMSans-Bold',fontSize:13,lineHeight:18,marginTop:4,minHeight:36,color:theme.colors.ink},
  priceRow:{flexDirection:'row',alignItems:'baseline',flexWrap:'wrap',gap:6,marginTop:5},price:{fontFamily:'SpaceGrotesk-Bold',fontSize:13,color:theme.colors.ink},oldPrice:{fontFamily:'DMSans-Regular',fontSize:11,color:theme.colors.subtle,textDecorationLine:'line-through'},off:{fontFamily:'SpaceGrotesk-Bold',fontSize:9,color:theme.colors.success,letterSpacing:.4},
- add:{borderWidth:1,borderColor:theme.colors.ink,paddingVertical:12,marginTop:11,alignItems:'center',justifyContent:'center',minHeight:42,flexDirection:'row',gap:5,borderRadius:theme.radius.sm},addPressed:{backgroundColor:theme.colors.ink},disabled:{borderColor:theme.colors.line,backgroundColor:theme.colors.surface},addText:{fontFamily:'SpaceGrotesk-Bold',fontSize:9,letterSpacing:1},disabledText:{color:theme.colors.subtle},
+ add:{borderWidth:1,borderColor:theme.colors.ink,paddingVertical:12,marginTop:11,alignItems:'center',justifyContent:'center',minHeight:42,flexDirection:'row',gap:5,borderRadius:theme.radius.sm},addPressed:{backgroundColor:theme.colors.line},disabled:{borderColor:theme.colors.line,backgroundColor:theme.colors.surface},addText:{fontFamily:'SpaceGrotesk-Bold',fontSize:9,letterSpacing:1},disabledText:{color:theme.colors.subtle},
 });

@@ -1,5 +1,7 @@
-import React from 'react';
-import { ScrollView, View, Text, Pressable, StyleSheet } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { ScrollView, View, Text, Pressable, StyleSheet, Switch, Alert } from 'react-native';
+import { useStore } from '../src/store/store';
+import { remindersEnabled, setRemindersEnabled, requestNotificationPermission } from '../src/lib/cartReminder';
 import { useRouter } from 'expo-router';
 import Constants from 'expo-constants';
 import { Ionicons } from '@expo/vector-icons';
@@ -9,6 +11,17 @@ import { openSitePage, PRIVACY_PATH, TERMS_PATH } from '../src/lib/links';
 export default function SettingsScreen() {
   const { colors } = useAppTheme();
   const router = useRouter();
+  const { user } = useStore();
+  const [reminders, setReminders] = useState(true);
+  useEffect(() => { remindersEnabled().then(setReminders); }, []);
+  const toggleReminders = async (on: boolean) => {
+    if (on) {
+      const ok = await requestNotificationPermission();
+      if (!ok) Alert.alert('Notifications are off', 'Turn on notifications for THE OFF GRID in your phone settings to get bag reminders.');
+    }
+    setReminders(on);
+    await setRemindersEnabled(on, !!user);
+  };
   const Row = ({ title, subtitle, icon, onPress }: { title: string; subtitle?: string; icon: keyof typeof Ionicons.glyphMap; onPress: () => void }) => (
     <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [s.row, { borderBottomColor: colors.border, opacity: pressed ? 0.72 : 1 }]}>
       <View style={[s.icon, { backgroundColor: colors.surface }]}><Ionicons name={icon} size={18} color={colors.text} /></View>
@@ -22,6 +35,14 @@ export default function SettingsScreen() {
       <Text style={[s.eyebrow,{color:colors.muted}]}>THE OFF GRID / PREFERENCES</Text>
       <Text style={[s.title,{color:colors.text}]}>SETTINGS</Text>
       <Text style={[s.intro,{color:colors.muted}]}>Make the app feel right for you.</Text>
+      <Text style={[s.section,{color:colors.text}]}>NOTIFICATIONS</Text>
+      <View style={[s.panel,{backgroundColor:colors.card,borderColor:colors.border}]}>
+        <View style={[s.row,{borderBottomColor:colors.border}]}>
+          <View style={[s.icon,{backgroundColor:colors.surface}]}><Ionicons name="bag-handle-outline" size={18} color={colors.text}/></View>
+          <View style={s.rowCopy}><Text style={[s.rowTitle,{color:colors.text}]}>Bag reminders</Text><Text style={[s.rowSubtitle,{color:colors.muted}]}>A nudge if you leave items in your bag. Daytime only, never more than a few times.</Text></View>
+          <Switch value={reminders} onValueChange={toggleReminders} trackColor={{false:'#C6CACD',true:'#0D0D0D'}} thumbColor="#F4F6F7" accessibilityLabel="Bag reminders"/>
+        </View>
+      </View>
       <Text style={[s.section,{color:colors.text}]}>SUPPORT & LEGAL</Text>
       <View style={[s.panel,{backgroundColor:colors.card,borderColor:colors.border}]}>
         <Row title="Help & Support" subtitle="Get assistance with your order or account." icon="help-circle-outline" onPress={() => router.push('/support' as any)} />

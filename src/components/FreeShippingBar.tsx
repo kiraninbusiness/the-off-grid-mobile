@@ -9,7 +9,7 @@ export default function FreeShippingBar({subtotal}: {subtotal: number}) {
 
   return (
     <View style={s.wrap}>
-      <Text style={[s.text,{color:'#FFFFFF'}]}>
+      <Text style={[s.text,{color:'#0D0D0D'}]}>
         {unlocked
           ? 'FREE SHIPPING UNLOCKED'
           : `ADD ₹${remaining.toLocaleString('en-IN')} MORE FOR FREE SHIPPING`}

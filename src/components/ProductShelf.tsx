@@ -14,7 +14,7 @@ export default function ProductShelf({title, hint, items, onSeeAll}: {title: str
         </View>
         {onSeeAll ? (
           <Pressable accessibilityRole="button" accessibilityLabel={`See all ${title.toLowerCase()}`} onPress={onSeeAll} hitSlop={8}>
-            <Text style={[s.all,{color:'#FFFFFF'}]}>VIEW ALL →</Text>
+            <Text style={[s.all,{color:'#0D0D0D'}]}>VIEW ALL →</Text>
           </Pressable>
         ) : null}
       </View>
