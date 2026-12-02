@@ -196,7 +196,7 @@ export default function Addresses() {
           <>
             <Pressable accessibilityRole="button" accessibilityLabel="Add a new address" style={s.addBtn} onPress={openAdd}>
               <Ionicons name="add" size={18} color="#0D0D0D" />
-              <Text style={[s.addBtnText,{color:'#FFFFFF'}]}>ADD NEW ADDRESS</Text>
+              <Text style={[s.addBtnText]}>ADD NEW ADDRESS</Text>
             </Pressable>
 
             {addresses.length === 0 ? (
@@ -250,7 +250,7 @@ export default function Addresses() {
                         </Pressable>
                       )}
                       <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${a.label || 'address'}`} disabled={rowBusy} hitSlop={6} onPress={() => remove(a)}>
-                        <Text style={[s.action, {color: '#FF6B62'}]}>DELETE</Text>
+                        <Text style={[s.action, {color: '#C0362C'}]}>DELETE</Text>
                       </Pressable>
                       {rowBusy && <ActivityIndicator size="small" color="#0D0D0D" />}
                     </View>
@@ -357,7 +357,7 @@ const s = StyleSheet.create({
   sheetHead: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6},
   sheetTitle: {fontSize: 20, fontFamily:'SpaceGrotesk-Bold'},
   formError: {backgroundColor: '#2A1210', borderWidth: 1, borderColor: '#5A2420', padding: 11, marginTop: 10},
-  formErrorText: {color: '#FF6B62', fontSize: 12,fontFamily:'DMSans-Regular', lineHeight: 17},
+  formErrorText: {color: '#C0362C', fontSize: 12,fontFamily:'DMSans-Regular', lineHeight: 17},
   fLabel: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.2, color: '#252B2E', marginTop: 14},
   input: {borderBottomWidth: 1, borderBottomColor: '#0D0D0D', paddingVertical: 10, fontSize: 15,fontFamily:'DMSans-Regular', color: '#0D0D0D'},
   two: {flexDirection: 'row', gap: 14},

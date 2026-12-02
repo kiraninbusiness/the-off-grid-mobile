@@ -48,6 +48,6 @@ export default function BundleOffer({items, onSaving}: {items: Item[]; onSaving?
 
 const s = StyleSheet.create({
   wrap: {borderWidth: 1, borderColor: '#F2F0EA', padding: 12, marginBottom: 12, gap: 4},
-  win: {fontSize: 11, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 0.6, color: '#5FD38A'},
+  win: {fontSize: 11, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 0.6, color: '#1F7A3D'},
   nudge: {fontSize: 11, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 0.4, color: '#F2F0EA'},
 });
