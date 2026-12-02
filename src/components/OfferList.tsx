@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {View, Text, Pressable, StyleSheet} from 'react-native';
 import {api, listFrom} from '../lib/api';
 
-type Offer = {code: string; description: string; min_order: number};
+type Offer = {code: string; description: string; min_order: number; app_only?: boolean};
 
 // "Available offers" the store chose to show. Tapping one fills the coupon box when onPick is given.
 export default function OfferList({onPick, subtotal = 0}: {onPick?: (code: string) => void; subtotal?: number}) {
@@ -22,7 +22,7 @@ export default function OfferList({onPick, subtotal = 0}: {onPick?: (code: strin
           <>
             <View style={s.code}><Text style={[s.codeText,{color:'#0D0D0D'}]}>{o.code}</Text></View>
             <View style={{flex: 1}}>
-              <Text style={s.desc}>{o.description}</Text>
+              <Text style={s.desc}>{o.description}{o.app_only?'  ·  APP ONLY':''}</Text>
               {locked ? <Text style={[s.hint,{color:'#C0362C'}]}>Add ₹{(o.min_order - subtotal).toLocaleString('en-IN')} more to unlock</Text> : null}
             </View>
             {onPick ? <Text style={[s.use,{color:'#0D0D0D'}]}>USE</Text> : null}
