@@ -58,7 +58,7 @@ export default function DeliveryCheck() {
   return (
     <View style={s.wrap}>
       <View style={s.titleRow}>
-        <Ionicons name="location-outline" size={15} color="#F2F0EA" />
+        <Ionicons name="location-outline" size={15} color="#0D0D0D" />
         <Text style={[s.title,{color:'#0D0D0D'}]}>CHECK DELIVERY & COD</Text>
       </View>
       <View style={s.row}>
@@ -110,11 +110,11 @@ const s = StyleSheet.create({
   titleRow: {flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 10},
   title: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.3},
   row: {flexDirection: 'row', borderWidth: 1, borderColor: '#3A3A3A', minHeight: 46},
-  input: {flex: 1, paddingHorizontal: 12, fontSize: 14,fontFamily:'DMSans-Regular', letterSpacing: 1, color: '#F2F0EA'},
-  btn: {backgroundColor: '#F2F0EA', paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center', minWidth: 76},
+  input: {flex: 1, paddingHorizontal: 12, fontSize: 14,fontFamily:'DMSans-Regular', letterSpacing: 1, color: '#0D0D0D'},
+  btn: {backgroundColor: '#0D0D0D', paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center', minWidth: 76},
   btnText: {color: '#0A0A0A', fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
   error: {color: '#C0362C', fontSize: 11,fontFamily:'DMSans-Regular', marginTop: 9},
   result: {marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: '#2A2A2A', gap: 4},
   line: {fontSize: 12, fontFamily:'SpaceGrotesk-Bold'},
-  sub: {fontSize: 11,fontFamily:'DMSans-Regular', color: '#B5B2AA', lineHeight: 16},
+  sub: {fontSize: 11,fontFamily:'DMSans-Regular', color: '#59626A', lineHeight: 16},
 });

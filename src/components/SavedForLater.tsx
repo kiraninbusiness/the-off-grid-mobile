@@ -42,10 +42,10 @@ const s = StyleSheet.create({
   row: {flexDirection: 'row', gap: 12, marginBottom: 16},
   img: {width: 72, height: 92},
   name: {fontSize: 12, fontFamily:'SpaceGrotesk-Bold'},
-  variant: {fontSize: 10,fontFamily:'DMSans-Regular', color: '#9A978F', marginTop: 3},
+  variant: {fontSize: 10,fontFamily:'DMSans-Regular', color: '#59626A', marginTop: 3},
   price: {fontSize: 12, fontFamily:'SpaceGrotesk-Bold', marginTop: 4},
   actions: {flexDirection: 'row', alignItems: 'center', gap: 18, marginTop: 8},
-  move: {borderWidth: 1, borderColor: '#F2F0EA', paddingHorizontal: 12, paddingVertical: 8},
+  move: {borderWidth: 1, borderColor: '#0D0D0D', paddingHorizontal: 12, paddingVertical: 8},
   moveText: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
-  remove: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1, color: '#9A978F', textDecorationLine: 'underline'},
+  remove: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1, color: '#59626A', textDecorationLine: 'underline'},
 });
