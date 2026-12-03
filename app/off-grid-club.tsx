@@ -3,7 +3,7 @@ import {ActivityIndicator,Alert,Pressable,ScrollView,Share,StyleSheet,Text,TextI
 import {useFocusEffect,useRouter} from 'expo-router';
 import {api} from '../src/lib/api';
 
-const REASONS:Record<string,string>={purchase:'Order points',referral:'Friend joined and ordered',birthday:'Birthday reward',redeemed:'Used at checkout',refunded:'Points returned'};
+const REASONS:Record<string,string>={purchase:'Order points',referral:'Friend joined and ordered',referral_welcome:'Welcome gift for joining with a friend\'s code',birthday:'Birthday reward',redeemed:'Used at checkout',refunded:'Points returned'};
 const reasonLabel=(r:string)=>REASONS[r]||(/^review_\d+$/.test(r)?'Thanks for your review':r.endsWith('_bonus')?`${r.replace('_bonus','').toUpperCase()} tier bonus`:r);
 const inr=(n:number)=>`₹${Number(n||0).toLocaleString('en-IN')}`;
 
@@ -31,7 +31,7 @@ export default function OffGridClub(){
   <Text style={[s.section,{color:'#0D0D0D'}]}>BIRTHDAY REWARD</Text>
   {data.birthday?<Text style={s.note}>Your birthday is saved. You get {data.birthday_reward_points} points every year in your birthday month.</Text>:<><Text style={s.note}>Add your date of birth to get {data.birthday_reward_points} points every birthday month. It can be saved only once.</Text><View style={s.row}><TextInput style={[s.input,{color:'#0D0D0D'}]} value={dob} onChangeText={setDob} placeholder="YYYY-MM-DD" maxLength={10} keyboardType="numbers-and-punctuation" accessibilityLabel="Date of birth"/><Pressable style={[s.btn,{marginTop:0}]} onPress={saveBirthday}>{saving?<ActivityIndicator color="#F4F6F7"/>:<Text style={s.btnText}>SAVE</Text>}</Pressable></View></>}
   <Text style={[s.section,{color:'#0D0D0D'}]}>REFER A FRIEND</Text>
-  <Text style={s.note}>You earn 100 points when a friend you refer completes their first order. {Number(data.referral_count)||0} friend{data.referral_count===1?'':'s'} joined so far.</Text>
+  <Text style={s.note}>You earn 100 points when a friend you refer completes their first order, and your friend gets 50 points too. {Number(data.referral_count)||0} friend{data.referral_count===1?'':'s'} joined so far.</Text>
   <Pressable style={s.btn} onPress={invite}><Text style={s.btnText}>SHARE CODE {data.referral_code}</Text></Pressable>
   <Text style={[s.section,{color:'#0D0D0D'}]}>POINTS HISTORY</Text>
   {(data.history||[]).length===0?<Text style={s.note}>Your points activity will show up here after your first order.</Text>:data.history.map((h:any)=><View key={h.id} style={s.hist}><View style={{flex:1}}><Text style={s.histTitle}>{reasonLabel(h.reason)}</Text><Text style={s.histDate}>{new Date(h.created_at).toLocaleDateString('en-IN')}</Text></View><Text style={[s.delta,{color:'#1F7A3D'},h.delta<0&&{color:'#C0362C'}]}>{h.delta>0?'+':''}{h.delta}</Text></View>)}
