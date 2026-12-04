@@ -41,7 +41,8 @@ function useRevealProgress(absY:SharedValue<number>,delay:number,duration=750){
 
 export function Reveal({children,delay=0,style,distance=28}:{children:React.ReactNode,delay?:number,style?:StyleProp<ViewStyle>,distance?:number}){
  const {ref,absY,onLayout}=useAbsY();const p=useRevealProgress(absY,delay);
- const a=useAnimatedStyle(()=>({opacity:p.value,transform:[{translateY:(1-p.value)*distance}]}));
+ // 3D reveal: blocks tip up into place (perspective + rotateX) as they scroll into view. Reduced-motion users get p=1 immediately, so no rotation.
+ const a=useAnimatedStyle(()=>({opacity:p.value,transform:[{perspective:900},{translateY:(1-p.value)*distance},{rotateX:`${(1-p.value)*14}deg`}]}));
  return <Animated.View ref={ref as any} onLayout={onLayout} style={[a,style]}>{children}</Animated.View>;
 }
 
