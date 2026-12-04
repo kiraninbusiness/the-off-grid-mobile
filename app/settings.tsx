@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, View, Text, Pressable, StyleSheet, Switch, Alert } from 'react-native';
 import { useStore } from '../src/store/store';
+import { api } from '../src/lib/api';
 import { remindersEnabled, setRemindersEnabled, requestNotificationPermission } from '../src/lib/cartReminder';
 import { useRouter } from 'expo-router';
 import Constants from 'expo-constants';
@@ -14,6 +15,13 @@ export default function SettingsScreen() {
   const { user } = useStore();
   const [reminders, setReminders] = useState(true);
   useEffect(() => { remindersEnabled().then(setReminders); }, []);
+  const [wa, setWa] = useState<{available:boolean;on:boolean}>({available:false,on:false});
+  useEffect(() => { api.preferences().then((p:any) => setWa({available:!!p?.whatsapp_available,on:!!p?.whatsapp_updates})).catch(() => {}); }, []);
+  const toggleWa = async (on:boolean) => {
+    setWa(w => ({...w,on}));
+    try { await api.setPreferences({whatsapp_updates:on}); }
+    catch (e:any) { setWa(w => ({...w,on:!on})); Alert.alert('Could not save', e?.status===401 ? 'Sign in to change this.' : (e?.message || 'Please try again.')); }
+  };
   const toggleReminders = async (on: boolean) => {
     if (on) {
       const ok = await requestNotificationPermission();
@@ -42,6 +50,11 @@ export default function SettingsScreen() {
           <View style={s.rowCopy}><Text style={[s.rowTitle,{color:colors.text}]}>Bag reminders</Text><Text style={[s.rowSubtitle,{color:colors.muted}]}>A nudge if you leave items in your bag. Daytime only, never more than a few times.</Text></View>
           <Switch value={reminders} onValueChange={toggleReminders} trackColor={{false:'#C6CACD',true:'#0D0D0D'}} thumbColor="#F4F6F7" accessibilityLabel="Bag reminders"/>
         </View>
+        {wa.available ? <View style={[s.row,{borderBottomColor:colors.border}]}>
+          <View style={[s.icon,{backgroundColor:colors.surface}]}><Ionicons name="logo-whatsapp" size={18} color={colors.text}/></View>
+          <View style={s.rowCopy}><Text style={[s.rowTitle,{color:colors.text}]}>WhatsApp order updates</Text><Text style={[s.rowSubtitle,{color:colors.muted}]}>Shipping and delivery updates on WhatsApp, only for your orders.</Text></View>
+          <Switch value={wa.on} onValueChange={toggleWa} trackColor={{false:'#C6CACD',true:'#0D0D0D'}} thumbColor="#F4F6F7" accessibilityLabel="WhatsApp order updates"/>
+        </View> : null}
       </View>
       <Text style={[s.section,{color:colors.text}]}>SUPPORT & LEGAL</Text>
       <View style={[s.panel,{backgroundColor:colors.card,borderColor:colors.border}]}>
