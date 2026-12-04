@@ -1,5 +1,5 @@
 import React,{memo,useCallback,useEffect,useRef,useState} from 'react';
-import {View,Text,Pressable,StyleSheet,Alert,ActivityIndicator,Animated} from 'react-native';
+import {View,Text,Pressable,StyleSheet,Alert,ActivityIndicator,Animated,AccessibilityInfo} from 'react-native';
 import {Image} from 'expo-image';
 import ReAnimated,{FadeInUp} from 'react-native-reanimated';
 import {tapLight,tapSuccess} from '../lib/haptics';
@@ -31,6 +31,11 @@ function ProductCard({p,width,index}:{p:any,width?:number,index?:number}){
  const [wishBusy,setWishBusy]=useState(false);
  const scale=useRef(new Animated.Value(1)).current;
  const pressTo=(v:number)=>Animated.spring(scale,{toValue:v,useNativeDriver:true,speed:40,bounciness:0}).start();
+ // 3D press: the card tips toward the finger (perspective + rotateX/Y) and lifts back on release.
+ const rx=useRef(new Animated.Value(0)).current,ry=useRef(new Animated.Value(0)).current;const box=useRef({w:1,h:1});
+ const reduceMotion=useRef(false);useEffect(()=>{AccessibilityInfo.isReduceMotionEnabled().then(v=>{reduceMotion.current=v}).catch(()=>{})},[]);
+ const tiltTo=(x:number,y:number)=>{if(reduceMotion.current)return;const nx=Math.max(-1,Math.min(1,(x/box.current.w-0.5)*2)),ny=Math.max(-1,Math.min(1,(y/box.current.h-0.5)*2));Animated.spring(ry,{toValue:nx,useNativeDriver:true,speed:30,bounciness:0}).start();Animated.spring(rx,{toValue:ny,useNativeDriver:true,speed:30,bounciness:0}).start()};
+ const tiltReset=()=>{Animated.spring(ry,{toValue:0,useNativeDriver:true,speed:20,bounciness:6}).start();Animated.spring(rx,{toValue:0,useNativeDriver:true,speed:20,bounciness:6}).start()};
  useEffect(()=>{setImageFailed(false);setImageLoading(true)},[imageUri]);
  const {wishlist,toggleWish,add}=useStore();
  const liked=wishlist.some((value:any)=>String(typeof value==='object'?(value?.id??value?.product_id):value)===String(p.id));
@@ -44,7 +49,7 @@ function ProductCard({p,width,index}:{p:any,width?:number,index?:number}){
  const quickAdd=useCallback(async()=>{if(sizes.length||hasColourVariants||available===null){openProduct();return;}if(!available)return;try{await add(p);tapSuccess();}catch{openProduct();}},[sizes.length,hasColourVariants,available,openProduct,add,p]);
  const toggleWishlist=useCallback(async(event:any)=>{event?.stopPropagation?.();if(wishBusy||p.id==null)return;setWishBusy(true);try{tapLight();await toggleWish(Number(p.id));}catch(error:any){Alert.alert('Wishlist not updated',error?.message||'Please check your connection and try again.');}finally{setWishBusy(false);}},[wishBusy,p.id,toggleWish]);
  return <ReAnimated.View entering={index!==undefined?FadeInUp.delay((index%8)*55).duration(450):undefined} style={[s.card,width!==undefined&&{width}]}>
-  <Animated.View style={{transform:[{scale}]}}><Pressable accessibilityRole="button" accessibilityLabel={`View ${p.name||'product'}`} onPress={openProduct} onPressIn={()=>pressTo(0.97)} onPressOut={()=>pressTo(1)} style={s.productPress}>
+  <Animated.View onLayout={e=>{box.current={w:e.nativeEvent.layout.width||1,h:e.nativeEvent.layout.height||1}}} style={{transform:[{perspective:700},{rotateX:rx.interpolate({inputRange:[-1,1],outputRange:['8deg','-8deg']})},{rotateY:ry.interpolate({inputRange:[-1,1],outputRange:['-10deg','10deg']})},{scale}]}}><Pressable accessibilityRole="button" accessibilityLabel={`View ${p.name||'product'}`} onPress={openProduct} onPressIn={(e)=>{pressTo(0.97);tiltTo(e.nativeEvent.locationX,e.nativeEvent.locationY)}} onPressOut={()=>{pressTo(1);tiltReset()}} style={s.productPress}>
    <View style={[s.media,{backgroundColor:colors.surface}]}>
     {imageLoading&&!imageFailed&&<View style={s.imageLoader}><ActivityIndicator size="small" color={theme.colors.muted}/></View>}
     <Image source={{uri:imageFailed?FALLBACK_IMAGE:imageUri}} onLoadStart={()=>setImageLoading(true)} onLoad={()=>setImageLoading(false)} onError={()=>{setImageFailed(true);setImageLoading(false)}} transition={180} cachePolicy="memory-disk" style={s.img} contentFit="cover"/>
