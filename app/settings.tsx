@@ -7,6 +7,7 @@ import { useRouter } from 'expo-router';
 import Constants from 'expo-constants';
 import { Ionicons } from '@expo/vector-icons';
 import { useAppTheme } from '../src/theme/ThemeProvider';
+import { biometricAvailable, lockEnabled, setLockEnabled, authenticate } from '../src/lib/appLock';
 import { openSitePage, PRIVACY_PATH, TERMS_PATH } from '../src/lib/links';
 
 export default function SettingsScreen() {
@@ -15,6 +16,14 @@ export default function SettingsScreen() {
   const { user } = useStore();
   const [reminders, setReminders] = useState(true);
   useEffect(() => { remindersEnabled().then(setReminders); }, []);
+  const [lock, setLock] = useState<{available:boolean;on:boolean}>({available:false,on:false});
+  useEffect(() => { Promise.all([biometricAvailable(), lockEnabled()]).then(([a, o]) => setLock({available:a,on:a&&o})); }, []);
+  const toggleLock = async (on:boolean) => {
+    // prove it works before turning it on, so nobody can lock themselves out
+    if (!(await authenticate(on ? 'Turn on the app lock' : 'Turn off the app lock'))) return;
+    await setLockEnabled(on);
+    setLock(l => ({...l,on}));
+  };
   const [wa, setWa] = useState<{available:boolean;on:boolean}>({available:false,on:false});
   useEffect(() => { api.preferences().then((p:any) => setWa({available:!!p?.whatsapp_available,on:!!p?.whatsapp_updates})).catch(() => {}); }, []);
   const toggleWa = async (on:boolean) => {
@@ -56,6 +65,16 @@ export default function SettingsScreen() {
           <Switch value={wa.on} onValueChange={toggleWa} trackColor={{false:'#C6CACD',true:'#0D0D0D'}} thumbColor="#F4F6F7" accessibilityLabel="WhatsApp order updates"/>
         </View> : null}
       </View>
+      {lock.available ? <>
+      <Text style={[s.section,{color:colors.text}]}>SECURITY</Text>
+      <View style={[s.panel,{backgroundColor:colors.card,borderColor:colors.border}]}>
+        <View style={[s.row,{borderBottomColor:colors.border}]}>
+          <View style={[s.icon,{backgroundColor:colors.surface}]}><Ionicons name="finger-print-outline" size={18} color={colors.text}/></View>
+          <View style={s.rowCopy}><Text style={[s.rowTitle,{color:colors.text}]}>Lock the app</Text><Text style={[s.rowSubtitle,{color:colors.muted}]}>Ask for your fingerprint, face or phone lock when you open the app.</Text></View>
+          <Switch value={lock.on} onValueChange={toggleLock} trackColor={{false:'#C6CACD',true:'#0D0D0D'}} thumbColor="#F4F6F7" accessibilityLabel="Lock the app"/>
+        </View>
+      </View>
+      </> : null}
       <Text style={[s.section,{color:colors.text}]}>SUPPORT & LEGAL</Text>
       <View style={[s.panel,{backgroundColor:colors.card,borderColor:colors.border}]}>
         <Row title="Help & Support" subtitle="Get assistance with your order or account." icon="help-circle-outline" onPress={() => router.push('/support' as any)} />

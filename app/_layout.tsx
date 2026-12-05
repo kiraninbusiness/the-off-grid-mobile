@@ -10,6 +10,7 @@ import { track } from '../src/lib/analytics';
 import { validateProductionConfig } from '../src/lib/config';
 import { reportError, installGlobalErrorHandlers } from '../src/lib/errorReporting';
 import UpdatePrompt from '../src/components/UpdatePrompt';
+import AppLock from '../src/components/AppLock';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
 
@@ -97,6 +98,7 @@ function Gate() {
     <StatusBar barStyle="dark-content" backgroundColor="#E9EBED" />
     <Stack screenOptions={{ headerShown: false, animation: 'fade_from_bottom', animationDuration: 240, contentStyle: { backgroundColor: '#E9EBED' } }} />
     {!configError && ready ? <UpdatePrompt /> : null}
+    {!configError && ready ? <AppLock /> : null}
     {insets.top > 0 ? <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: insets.top, backgroundColor: '#E9EBED' }} /> : null}
     {configError ? <View style={styles.root}><BrandMark size={26} color="#0D0D0D"/><Text style={[styles.title,{color:'#0D0D0D'}]}>SETUP REQUIRED</Text><Text style={[styles.body,{color:'#0D0D0D'}]}>{configError}</Text><Text style={styles.hint}>Set the production environment variables and rebuild the app.</Text></View> : null}
   </View>;
