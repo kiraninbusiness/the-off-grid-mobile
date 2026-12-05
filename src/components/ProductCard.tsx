@@ -50,13 +50,13 @@ function ProductCard({p,width,index}:{p:any,width?:number,index?:number}){
  const toggleWishlist=useCallback(async(event:any)=>{event?.stopPropagation?.();if(wishBusy||p.id==null)return;setWishBusy(true);try{tapLight();await toggleWish(Number(p.id));}catch(error:any){Alert.alert('Wishlist not updated',error?.message||'Please check your connection and try again.');}finally{setWishBusy(false);}},[wishBusy,p.id,toggleWish]);
  return <ReAnimated.View entering={index!==undefined?FadeInUp.delay((index%8)*55).duration(450):undefined} style={[s.card,width!==undefined&&{width}]}>
   <Animated.View onLayout={e=>{box.current={w:e.nativeEvent.layout.width||1,h:e.nativeEvent.layout.height||1}}} style={{transform:[{perspective:700},{rotateX:rx.interpolate({inputRange:[-1,1],outputRange:['8deg','-8deg']})},{rotateY:ry.interpolate({inputRange:[-1,1],outputRange:['-10deg','10deg']})},{scale}]}}><Pressable accessibilityRole="button" accessibilityLabel={`View ${p.name||'product'}`} onPress={openProduct} onPressIn={(e)=>{pressTo(0.97);tiltTo(e.nativeEvent.locationX,e.nativeEvent.locationY)}} onPressOut={()=>{pressTo(1);tiltReset()}} style={s.productPress}>
-   <View style={[s.media,{backgroundColor:colors.surface}]}>
+   <View style={s.stage}><View style={[s.media,{backgroundColor:colors.surface}]}>
     {imageLoading&&!imageFailed&&<View style={s.imageLoader}><ActivityIndicator size="small" color={theme.colors.muted}/></View>}
     <Image source={{uri:imageFailed?FALLBACK_IMAGE:imageUri}} onLoadStart={()=>setImageLoading(true)} onLoad={()=>setImageLoading(false)} onError={()=>{setImageFailed(true);setImageLoading(false)}} transition={180} cachePolicy="memory-disk" style={s.img} contentFit="cover"/>
     {(p?.early_access||discount>0||isNew(p)||(p?.launch_at&&new Date(p.launch_at).getTime()>Date.now()))&&<View style={s.badge}><Text style={s.badgeText}>{p?.launch_at&&new Date(p.launch_at).getTime()>Date.now()?'DROPS SOON':p?.early_access?(p.early_access_locked?'MEMBERS FIRST':'EARLY ACCESS'):discount>0?`-${discount}%`:'NEW'}</Text></View>}
     <Pressable accessibilityRole="button" accessibilityLabel={wishBusy?'Updating wishlist':liked?'Remove from wishlist':'Add to wishlist'} accessibilityState={{disabled:wishBusy,busy:wishBusy,selected:liked}} disabled={wishBusy} hitSlop={8} style={({pressed})=>[s.heart,pressed&&s.heartPressed]} onPress={toggleWishlist}><Ionicons name={liked?'heart':'heart-outline'} size={18} color="#F4F5F6"/></Pressable>
     {available===false&&<View style={s.sold}><Text style={[s.soldText,{color:'#FFFFFF'}]}>SOLD OUT</Text></View>}
-   </View>
+   </View></View>
    <Text style={[s.cat,{color:colors.muted}]} numberOfLines={1}>{p.category||'THE OFF GRID'}</Text>
    <Text style={[s.name,{color:colors.text}]} numberOfLines={2}>{p.name||'Untitled product'}</Text>
    <View style={s.priceRow}><Text style={[s.price,{color:colors.text}]}>{money(price)}</Text>{discount>0&&<Text style={s.oldPrice}>{money(oldPrice)}</Text>}{discount>0&&<Text style={s.off}>{discount}% OFF</Text>}</View>
@@ -81,6 +81,7 @@ export default memo(ProductCard,sameProductCardProps);
 
 const s=StyleSheet.create({
  card:{width:'48%',marginBottom:30},productPress:{opacity:1},pressed:{opacity:.92},
+ stage:{borderRadius:16,shadowColor:'#0D0D0D',shadowOpacity:.16,shadowRadius:14,shadowOffset:{width:0,height:10},elevation:6},
  media:{position:'relative',backgroundColor:theme.colors.surfaceStrong,borderRadius:16,overflow:'hidden',aspectRatio:.78},img:{width:'100%',height:'100%',backgroundColor:theme.colors.surfaceStrong},imageLoader:{...StyleSheet.absoluteFill,alignItems:'center',justifyContent:'center',zIndex:0},
  heart:{position:'absolute',right:10,top:10,width:38,height:38,borderRadius:theme.radius.pill,backgroundColor:'rgba(255,255,255,.96)',alignItems:'center',justifyContent:'center'},heartPressed:{transform:[{scale:.92}],backgroundColor:'#D5D9DC'},
  badge:{position:'absolute',left:10,top:10,backgroundColor:theme.colors.ink,paddingHorizontal:10,paddingVertical:6,borderRadius:999},badgeText:{fontFamily:'SpaceGrotesk-Bold',color:theme.colors.inverse,fontSize:8,letterSpacing:1.1},
