@@ -21,6 +21,12 @@ export default function SpinViewer({frames}: {frames?: unknown}) {
   const stop = () => { if (timer.current) { clearInterval(timer.current); timer.current = null; } };
   useEffect(() => stop, []);
   useEffect(() => { if (open && n) Image.prefetch(list).catch(() => {}); }, [open, n, list]);
+  // opening gives the product one quick turn that slows to a stop, so it is clear the view can be turned
+  useEffect(() => {
+    if (!open || !n) return;
+    stop(); pos.current = 0; let v = n / 28;
+    timer.current = setInterval(() => { v *= 0.965; if (v < 0.04) { stop(); return; } show(pos.current + v); }, 16);
+  }, [open, n]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pan = useRef(PanResponder.create({
     onStartShouldSetPanResponder: () => true,

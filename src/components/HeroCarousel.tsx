@@ -3,6 +3,7 @@ import {Animated, Easing} from 'react-native';
 import {View, Text, Pressable, ScrollView, StyleSheet, useWindowDimensions, NativeScrollEvent, NativeSyntheticEvent} from 'react-native';
 
 import {Image} from 'expo-image';
+import {VortexField, useVortexTouch} from './FX';
 
 export type HeroSlide = {key: string; image: string; kicker: string; title: string; copy: string; cta: string; onPress: () => void};
 
@@ -16,6 +17,7 @@ export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: 
   const scrollX = useRef(new Animated.Value(0)).current;
   useEffect(() => { reveal.setValue(0); Animated.timing(reveal, {toValue:1,duration:900,easing:Easing.out(Easing.cubic),useNativeDriver:true}).start(); }, [page, reveal]);
   const count = slides.length;
+  const vortex = useVortexTouch();
 
   useEffect(() => {
     if (count < 2) return;
@@ -37,7 +39,7 @@ export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: 
 
   if (!count) return null;
   return (
-    <View style={{height, backgroundColor: '#E9EBED', marginHorizontal:12, borderRadius:24, overflow:'hidden'}}>
+    <View ref={vortex.box} {...vortex.handlers} style={{height, backgroundColor: '#E9EBED', marginHorizontal:12, borderRadius:24, overflow:'hidden'}}>
       <Animated.ScrollView ref={ref as any} horizontal pagingEnabled showsHorizontalScrollIndicator={false} scrollEventThrottle={16} onScroll={Animated.event([{nativeEvent:{contentOffset:{x:scrollX}}}],{useNativeDriver:true})} onScrollBeginDrag={() => { touching.current = true; }} onMomentumScrollEnd={onEnd} decelerationRate="fast">
         {slides.map((sl, i) => {
           const range = [(i - 1) * width, i * width, (i + 1) * width];
@@ -59,6 +61,7 @@ export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: 
           );
         })}
       </Animated.ScrollView>
+      <VortexField touch={vortex} />
       {count > 1 && (
         <View style={s.dots} pointerEvents="none">
           {slides.map((sl, i) => <View key={sl.key} style={[s.dot, i === page && s.dotOn]} />)}
