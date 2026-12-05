@@ -61,7 +61,7 @@ const s = StyleSheet.create({
   cta: {alignSelf: 'flex-start', marginTop: 12, marginLeft: 20, borderWidth: 1, borderColor: '#0D0D0D', borderRadius: 999, paddingVertical: 10, paddingHorizontal: 18, backgroundColor: '#0D0D0D'},
   ctaText: {fontFamily: 'SpaceGrotesk-Bold', fontSize: 11, letterSpacing: 1.5, color: '#F4F5F6'},
   wrap: {height: 440, marginTop: 12, marginHorizontal: 20, borderRadius: 24, overflow: 'hidden', backgroundColor: '#F4F5F6', borderWidth: 1, borderColor: '#D5D9DC'},
-  center: {...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', padding: 24},
+  center: {...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', padding: 24},
   err: {fontFamily: 'DMSans-Regular', fontSize: 13, color: '#59626A', textAlign: 'center'},
   hint: {position: 'absolute', bottom: 12, alignSelf: 'center', backgroundColor: '#0D0D0D', borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12},
   hintText: {fontFamily: 'SpaceGrotesk-Bold', fontSize: 9, letterSpacing: 1.4, color: '#F4F5F6'},

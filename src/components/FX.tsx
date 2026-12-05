@@ -1,7 +1,7 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {AccessibilityInfo, Animated, Easing, GestureResponderEvent, LayoutChangeEvent, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle} from 'react-native';
 import {Image} from 'expo-image';
-import ReAnimated, {useAnimatedStyle, useFrameCallback, useSharedValue} from 'react-native-reanimated';
+import ReAnimated, {SharedValue, useAnimatedStyle, useFrameCallback, useSharedValue} from 'react-native-reanimated';
 import {tapLight} from '../lib/haptics';
 
 // Interactive effects (same family as the website): click physics, wipe reveal, particle vortex,
@@ -108,7 +108,7 @@ export function useVortexTouch() {
   return {box, tx, ty, on, boost, handlers};
 }
 
-function VDot({st, i}: {st: ReAnimated.SharedValue<number[]>; i: number}) {
+function VDot({st, i}: {st: SharedValue<number[]>; i: number}) {
   const style = useAnimatedStyle(() => {
     const a = st.value;
     const sp = Math.min(1, Math.hypot(a[i * 4 + 2], a[i * 4 + 3]) / 4);

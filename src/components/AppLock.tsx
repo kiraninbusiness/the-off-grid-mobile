@@ -58,7 +58,7 @@ export default function AppLock() {
 }
 
 const s = StyleSheet.create({
-  cover: {...StyleSheet.absoluteFillObject, zIndex: 9999, elevation: 9999, backgroundColor: '#E9EBED', alignItems: 'center', justifyContent: 'center', padding: 32},
+  cover: {...StyleSheet.absoluteFill, zIndex: 9999, elevation: 9999, backgroundColor: '#E9EBED', alignItems: 'center', justifyContent: 'center', padding: 32},
   title: {fontFamily: 'SpaceGrotesk-Bold', fontSize: 26, letterSpacing: -1, color: '#0D0D0D', marginTop: 28},
   copy: {fontFamily: 'DMSans-Regular', fontSize: 13, lineHeight: 19, color: '#59626A', textAlign: 'center', marginTop: 8},
   btn: {marginTop: 24, backgroundColor: '#0D0D0D', borderRadius: 999, paddingVertical: 15, paddingHorizontal: 34},
