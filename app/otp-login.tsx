@@ -16,6 +16,7 @@ export default function OtpLogin() {
   const [code, setCode] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [friendCode, setFriendCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [wait, setWait] = useState(0);
@@ -51,7 +52,7 @@ export default function OtpLogin() {
   const verify = () =>
     run(async () => {
       if (!/^\d{6}$/.test(code)) throw new Error('Enter the 6-digit code.');
-      const r = await api.otpVerify({phone, code, ...(step === 'signup' ? {name: name.trim(), email: email.trim()} : {})});
+      const r = await api.otpVerify({phone, code, ...(step === 'signup' ? {name: name.trim(), email: email.trim(), ...(friendCode.trim() ? {referral_code: friendCode.trim().toUpperCase()} : {})} : {})});
       if (r.needs_signup) {
         setStep('signup');
         return;
@@ -64,7 +65,7 @@ export default function OtpLogin() {
     run(async () => {
       if (name.trim().length < 2) throw new Error('Enter your name.');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) throw new Error('Enter a valid email address.');
-      const r = await api.otpVerify({phone, code, name: name.trim(), email: email.trim()});
+      const r = await api.otpVerify({phone, code, name: name.trim(), email: email.trim(), ...(friendCode.trim() ? {referral_code: friendCode.trim().toUpperCase()} : {})});
       if (r.needs_signup) throw new Error('Please check your details and try again.');
       await finishLogin(r);
       router.replace('/(tabs)' as any);
@@ -134,6 +135,8 @@ export default function OtpLogin() {
             <Text style={s.copy}>Your number is verified. Tell us who you are to create your account.</Text>
             <TextInput value={name} onChangeText={setName} placeholder="Full name" placeholderTextColor="#5A6368" style={s.box} autoCapitalize="words" accessibilityLabel="Full name" />
             <TextInput value={email} onChangeText={setEmail} placeholder="Email address" placeholderTextColor="#5A6368" style={s.box} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} accessibilityLabel="Email address" />
+            <TextInput value={friendCode} onChangeText={(t) => setFriendCode(t.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12))} placeholder="Friend's referral code (optional)" placeholderTextColor="#5A6368" style={s.box} autoCapitalize="characters" autoCorrect={false} accessibilityLabel="Friend's referral code, optional" />
+            <Text style={s.copy}>A friend's code gives you 50 points after your first order.</Text>
             <Pressable accessibilityRole="button" disabled={busy} style={[s.btn, busy && s.dim]} onPress={signUp}>
               {busy ? <ActivityIndicator color="#F4F6F7" /> : <Text style={s.btnText}>CREATE ACCOUNT</Text>}
             </Pressable>
