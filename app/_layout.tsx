@@ -97,7 +97,10 @@ function Gate() {
 
   return <View style={{ flex: 1, backgroundColor: '#E9EBED' }}>
     <StatusBar barStyle="dark-content" backgroundColor="#E9EBED" />
-    <Stack screenOptions={{ headerShown: false, animation: 'fade_from_bottom', animationDuration: 240, contentStyle: { backgroundColor: '#E9EBED' } }} />
+    <Stack screenOptions={{ headerShown: false, animation: 'fade_from_bottom', animationDuration: 240, contentStyle: { backgroundColor: '#E9EBED' } }}>
+      {/* opening a product slides in from the right, so it feels like going deeper; the rest keep the soft rise */}
+      <Stack.Screen name="product/[id]" options={{ animation: 'slide_from_right', animationDuration: 280 }} />
+    </Stack>
     {!configError && ready ? <UpdatePrompt /> : null}
     {!configError && ready ? <FlyToBag /> : null}
     {!configError && ready ? <AppLock /> : null}
