@@ -77,7 +77,8 @@
             "com.google.android.tts"
           ]
         }
-      ]
+      ],
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true
