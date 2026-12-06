@@ -1,18 +1,31 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {AccessibilityInfo, Animated, Easing, GestureResponderEvent, LayoutChangeEvent, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle} from 'react-native';
 import {Image} from 'expo-image';
+import {useFocusEffect} from 'expo-router';
 import ReAnimated, {SharedValue, useAnimatedStyle, useFrameCallback, useSharedValue} from 'react-native-reanimated';
 import {tapLight} from '../lib/haptics';
 
 // Interactive effects (same family as the website): click physics, wipe reveal, particle vortex,
 // letters that flee your finger, and a touch-reveal lens. All of it is decoration and turns off with "reduce motion".
 
+// One shared check for the whole app, so a long product list does not add a listener per card.
+let reducedNow = false;
+let reducedStarted = false;
+const reducedSubs = new Set<(v: boolean) => void>();
+function startReducedWatch() {
+  if (reducedStarted) return;
+  reducedStarted = true;
+  const set = (v: boolean) => { reducedNow = v; reducedSubs.forEach((fn) => fn(v)); };
+  AccessibilityInfo.isReduceMotionEnabled().then(set).catch(() => {});
+  AccessibilityInfo.addEventListener('reduceMotionChanged', set);
+}
 export function useReducedMotion() {
-  const [r, setR] = useState(false);
+  const [r, setR] = useState(reducedNow);
   useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then(setR).catch(() => {});
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setR);
-    return () => sub.remove();
+    startReducedWatch();
+    reducedSubs.add(setR);
+    setR(reducedNow);
+    return () => { reducedSubs.delete(setR); };
   }, []);
   return r;
 }
@@ -60,7 +73,7 @@ export function SpringPress({children, wrapStyle, burst, squash = 0.9, onPressIn
         onPress={(e: GestureResponderEvent) => { if (burst && !reduced) { setRun((n) => n + 1); tapLight(); } onPress?.(e); }}>
         {children as any}
       </Pressable>
-      {burst && <Burst run={run} />}
+      {burst && run > 0 && <Burst run={run} />}
     </Animated.View>
   );
 }
@@ -122,7 +135,7 @@ export function VortexField({touch, style}: {touch: ReturnType<typeof useVortexT
   const dim = useSharedValue({w: 0, h: 0});
   const st = useSharedValue<number[]>(new Array(N * 4).fill(0));
   const {tx, ty, on, boost} = touch;
-  useFrameCallback(() => {
+  const frame = useFrameCallback(() => {
     'worklet';
     const {w, h} = dim.value;
     if (!w || !h) return;
@@ -150,7 +163,9 @@ export function VortexField({touch, style}: {touch: ReturnType<typeof useVortexT
     }
     boost.value = bst * 0.93;
     st.value = a;
-  });
+  }, false);
+  // only animate while this screen is showing and motion is allowed
+  useFocusEffect(useCallback(() => { if (!reduced) frame.setActive(true); return () => frame.setActive(false); }, [frame, reduced]));
   const onLayout = (e: LayoutChangeEvent) => {
     const {width, height} = e.nativeEvent.layout;
     const a: number[] = [];

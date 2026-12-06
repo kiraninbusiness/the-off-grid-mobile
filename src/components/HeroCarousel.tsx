@@ -50,7 +50,7 @@ export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: 
           const cardX = scrollX.interpolate({inputRange: range, outputRange: [width * 0.12, 0, -width * 0.12], extrapolate: 'clamp'});
           return (
           <Pressable key={sl.key} accessibilityRole="button" accessibilityLabel={`${sl.title.replace(/\n/g, ' ')}. ${sl.cta}`} onPress={sl.onPress} style={{width, height}}>
-            <Animated.View style={[StyleSheet.absoluteFill,{transform:[{translateX:imgX},{scale:imgScale}]}]}><Image source={{uri: sl.image}} style={s.img} contentFit="cover" transition={200} cachePolicy="memory-disk" /></Animated.View>
+            <Animated.View style={[StyleSheet.absoluteFill,{transform:[{translateX:imgX},{scale:imgScale}]}]}><Image source={{uri: sl.image}} style={s.img} contentFit="cover" transition={200} cachePolicy="memory-disk" priority={i === 0 ? 'high' : 'normal'} /></Animated.View>
             <Animated.View style={[s.overlay,s.overlayLift,{opacity:reveal,transform:[{perspective:900},{translateX:cardX},{rotateY:cardRot},{translateY:reveal.interpolate({inputRange:[0,1],outputRange:[24,0]})}]}]}>
               <Text style={s.kicker}>{sl.kicker}</Text>
               <Text style={s.title} numberOfLines={3}>{sl.title}</Text>
