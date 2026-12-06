@@ -3,6 +3,7 @@ import {View,Text,Pressable,StyleSheet,Alert,ActivityIndicator,Animated,Accessib
 import {Image} from 'expo-image';
 import ReAnimated,{FadeInUp} from 'react-native-reanimated';
 import {tapLight,tapSuccess} from '../lib/haptics';
+import {flyToBag} from '../lib/flyBus';
 import {Ionicons} from '@expo/vector-icons';
 import {useRouter} from 'expo-router';
 import {useStore} from '../store/store';
@@ -30,6 +31,7 @@ function ProductCard({p,width,index}:{p:any,width?:number,index?:number}){
  const [imageFailed,setImageFailed]=useState(false);
  const [imageLoading,setImageLoading]=useState(true);
  const [wishBusy,setWishBusy]=useState(false);
+ const mediaRef=useRef<View>(null);
  const scale=useRef(new Animated.Value(1)).current;
  const flip=useRef(new Animated.Value(0)).current;const [flipped,setFlipped]=useState(false);
  const doFlip=()=>{const to=flipped?0:1;setFlipped(!flipped);tapLight();Animated.spring(flip,{toValue:to,useNativeDriver:true,speed:9,bounciness:12}).start()};
@@ -49,11 +51,11 @@ function ProductCard({p,width,index}:{p:any,width?:number,index?:number}){
  const sizes=Array.isArray(p.sizes)?p.sizes:Array.isArray(p.variants)?p.variants.map((v:any)=>v?.size).filter(Boolean):[];
  const hasColourVariants=(Array.isArray(p.colors)&&p.colors.length>0)||(Array.isArray(p.variants)&&p.variants.some((v:any)=>Boolean(v?.color??v?.colour)));
  const openProduct=useCallback(()=>r.push(`/product/${p.id}` as any),[p.id,r]);
- const quickAdd=useCallback(async()=>{if(sizes.length||hasColourVariants||available===null){openProduct();return;}if(!available)return;try{await add(p);tapSuccess();}catch{openProduct();}},[sizes.length,hasColourVariants,available,openProduct,add,p]);
+ const quickAdd=useCallback(async()=>{if(sizes.length||hasColourVariants||available===null){openProduct();return;}if(!available)return;try{await add(p);tapSuccess();mediaRef.current?.measureInWindow((x,y,w,h)=>{if(w>0&&h>0)flyToBag({uri:imageUri,x,y,w,h})});}catch{openProduct();}},[sizes.length,hasColourVariants,available,openProduct,add,p]);
  const toggleWishlist=useCallback(async(event:any)=>{event?.stopPropagation?.();if(wishBusy||p.id==null)return;setWishBusy(true);try{tapLight();await toggleWish(Number(p.id));}catch(error:any){Alert.alert('Wishlist not updated',error?.message||'Please check your connection and try again.');}finally{setWishBusy(false);}},[wishBusy,p.id,toggleWish]);
  return <ReAnimated.View entering={index!==undefined?FadeInUp.delay((index%8)*55).duration(450):undefined} style={[s.card,width!==undefined&&{width}]}>
   <Animated.View onLayout={e=>{box.current={w:e.nativeEvent.layout.width||1,h:e.nativeEvent.layout.height||1}}} style={{transform:[{perspective:700},{rotateX:rx.interpolate({inputRange:[-1,1],outputRange:['14deg','-14deg']})},{rotateY:ry.interpolate({inputRange:[-1,1],outputRange:['-18deg','18deg']})},{scale}]}}><Pressable accessibilityRole="button" accessibilityLabel={`View ${p.name||'product'}`} onPress={openProduct} onPressIn={(e)=>{pressTo(0.97);tiltTo(e.nativeEvent.locationX,e.nativeEvent.locationY)}} onPressOut={()=>{pressTo(1);tiltReset()}} style={s.productPress}>
-   <View style={s.stage}><View style={[s.media,{backgroundColor:colors.surface}]}><Animated.View style={[StyleSheet.absoluteFill,{opacity:flip.interpolate({inputRange:[0,.49,.5,1],outputRange:[1,1,0,0],extrapolate:'clamp'}),transform:[{perspective:800},{rotateY:flip.interpolate({inputRange:[0,.5],outputRange:['0deg','90deg'],extrapolate:'clamp'})}]}]} pointerEvents={flipped?'none':'auto'}>
+   <View style={s.stage}><View ref={mediaRef} collapsable={false} style={[s.media,{backgroundColor:colors.surface}]}><Animated.View style={[StyleSheet.absoluteFill,{opacity:flip.interpolate({inputRange:[0,.49,.5,1],outputRange:[1,1,0,0],extrapolate:'clamp'}),transform:[{perspective:800},{rotateY:flip.interpolate({inputRange:[0,.5],outputRange:['0deg','90deg'],extrapolate:'clamp'})}]}]} pointerEvents={flipped?'none':'auto'}>
     {imageLoading&&!imageFailed&&<View style={s.imageLoader}><ActivityIndicator size="small" color={theme.colors.muted}/></View>}
     <WipeReveal delay={((index||0)%8)*55+120}><Image source={{uri:imageFailed?FALLBACK_IMAGE:imageUri}} onLoadStart={()=>setImageLoading(true)} onLoad={()=>setImageLoading(false)} onError={()=>{setImageFailed(true);setImageLoading(false)}} transition={180} cachePolicy="memory-disk" style={StyleSheet.absoluteFill} contentFit="cover"/></WipeReveal>
     {(p?.early_access||discount>0||isNew(p)||(p?.launch_at&&new Date(p.launch_at).getTime()>Date.now()))&&<View style={s.badge}><Text style={s.badgeText}>{p?.launch_at&&new Date(p.launch_at).getTime()>Date.now()?'DROPS SOON':p?.early_access?(p.early_access_locked?'MEMBERS FIRST':'EARLY ACCESS'):discount>0?`-${discount}%`:'NEW'}</Text></View>}

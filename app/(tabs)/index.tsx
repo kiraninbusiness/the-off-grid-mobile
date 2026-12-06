@@ -7,6 +7,7 @@ import BrandMark from '../../src/components/BrandMark';
 import ProductShelf from '../../src/components/ProductShelf';
 import HeroCarousel from '../../src/components/HeroCarousel';
 import {StoryFX,SpringPress,WipeReveal} from '../../src/components/FX';
+import Ticker from '../../src/components/Ticker';
 import Showcase from '../../src/components/Showcase';
 import {ScrollScene,Reveal,SplitHeading,GhostWords} from '../../src/components/Motion';
 import {api,listFrom} from '../../src/lib/api';
@@ -39,6 +40,7 @@ export default function Home(){
   <Pressable accessibilityRole="button" accessibilityLabel="Search the collection" style={[s.search,{backgroundColor:colors.card,borderColor:colors.border}]} onPress={()=>go('/(tabs)/shop')}><Ionicons name="search" size={18} color="#59626A"/><Text style={[s.searchText,{color:colors.text}]}>Search the collection</Text></Pressable>
   {cart.length>0&&<Pressable accessibilityRole="button" accessibilityLabel={`Resume your bag with ${cart.length} items`} onPress={()=>go('/(tabs)/cart')} style={[s.resumeBag,{backgroundColor:colors.surface,borderColor:colors.border}]}><View style={[s.resumeIcon,{backgroundColor:colors.primary}]}><Ionicons name="bag-handle-outline" size={21} color="#F4F5F6"/></View><View style={{flex:1}}><Text style={[s.resumeEyebrow,{color:colors.text}]}>YOUR SELECTION IS WAITING</Text><Text style={[s.resumeTitle,{color:colors.text}]}>PICK UP WHERE YOU LEFT OFF</Text><Text style={[s.resumeCopy,{color:colors.muted}]}>{cart.length} item{cart.length===1?'':'s'} in your bag · Continue shopping</Text></View><Ionicons name="arrow-forward" size={18} color="#0D0D0D"/></Pressable>}
   <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips} style={{marginBottom:18}}>{QUICK_CATS.map(c=><Pressable key={c} accessibilityRole="button" accessibilityLabel={`Shop ${c.toLowerCase()}`} style={[s.chip]} onPress={()=>go(`/(tabs)/shop?cat=${encodeURIComponent(c)}`)}><Text style={[s.chipText,{color:colors.text}]}>{c}</Text></Pressable>)}</ScrollView>
+  <Ticker items={['FREE SHIPPING ABOVE ₹1,499','NEW DROPS WEEKLY','SHIPPING ACROSS INDIA','EASY RETURNS']}/>
   <HeroCarousel slides={heroSlides}/>
   <View style={s.story}><GhostWords words="FRESH FITS FOR YOUR NEXT DROP"/><View style={{paddingHorizontal:24,paddingTop:14}}><SplitHeading size={40} lines={['GEAR UP.',{soft:'STAND OUT.'}]}/><Reveal delay={200}><Text style={s.storyCopy}>Essential silhouettes in considered fabrics — built to be worn hard and re-worn often.</Text></Reveal></View></View>
   <View style={{paddingHorizontal:24}}><Reveal><StoryFX image={String(products[1]?.image||products[1]?.images?.[0]||'https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=85')}/></Reveal></View>
