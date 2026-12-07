@@ -130,6 +130,9 @@ function VDot({st, i}: {st: SharedValue<number[]>; i: number}) {
   return <ReAnimated.View pointerEvents="none" style={[s.vdot, style]} />;
 }
 
+// Safe-mode switch: the swirling dots run a Reanimated frame loop on the UI thread. Set to true to bring them back.
+export const VORTEX_ENABLED = false;
+
 export function VortexField({touch, style}: {touch: ReturnType<typeof useVortexTouch>; style?: StyleProp<ViewStyle>}) {
   const reduced = useReducedMotion();
   const dim = useSharedValue({w: 0, h: 0});
@@ -165,7 +168,7 @@ export function VortexField({touch, style}: {touch: ReturnType<typeof useVortexT
     st.value = a;
   }, false);
   // only animate while this screen is showing and motion is allowed
-  useFocusEffect(useCallback(() => { if (!reduced) frame.setActive(true); return () => frame.setActive(false); }, [frame, reduced]));
+  useFocusEffect(useCallback(() => { if (!reduced && VORTEX_ENABLED) frame.setActive(true); return () => frame.setActive(false); }, [frame, reduced]));
   const onLayout = (e: LayoutChangeEvent) => {
     const {width, height} = e.nativeEvent.layout;
     const a: number[] = [];
@@ -173,7 +176,7 @@ export function VortexField({touch, style}: {touch: ReturnType<typeof useVortexT
     st.value = a;
     dim.value = {w: width, h: height};
   };
-  if (reduced) return null;
+  if (reduced || !VORTEX_ENABLED) return null;
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, style]} onLayout={onLayout}>
       {Array.from({length: N}, (_, i) => <VDot key={i} st={st} i={i} />)}
