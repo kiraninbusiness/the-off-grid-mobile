@@ -1,3 +1,4 @@
+import {isSafeMode, setSafeModePreference} from '../src/lib/safeMode';
 import React, { useEffect, useState } from 'react';
 import { ScrollView, View, Text, Pressable, StyleSheet, Switch, Alert } from 'react-native';
 import { useStore } from '../src/store/store';
@@ -17,6 +18,7 @@ export default function SettingsScreen() {
   const [reminders, setReminders] = useState(true);
   useEffect(() => { remindersEnabled().then(setReminders); }, []);
   const [lock, setLock] = useState<{available:boolean;on:boolean}>({available:false,on:false});
+  const [safeOn,setSafeOn]=useState(isSafeMode());
   useEffect(() => { Promise.all([biometricAvailable(), lockEnabled()]).then(([a, o]) => setLock({available:a,on:a&&o})); }, []);
   const toggleLock = async (on:boolean) => {
     // prove it works before turning it on, so nobody can lock themselves out
@@ -75,6 +77,14 @@ export default function SettingsScreen() {
         </View>
       </View>
       </> : null}
+      <Text style={[s.section,{color:colors.text}]}>DISPLAY</Text>
+      <View style={[s.panel,{backgroundColor:colors.card,borderColor:colors.border}]}>
+        <View style={[s.row,{borderBottomColor:colors.border}]}>
+          <View style={[s.icon,{backgroundColor:colors.surface}]}><Ionicons name="speedometer-outline" size={18} color={colors.text}/></View>
+          <View style={s.rowCopy}><Text style={[s.rowTitle,{color:colors.text}]}>Simple mode</Text><Text style={[s.rowSubtitle,{color:colors.muted}]}>Turns off animations and effects. Switched on automatically if the app closed by itself. Applies the next time you open the app.</Text></View>
+          <Switch value={safeOn} onValueChange={(v)=>{setSafeOn(v);setSafeModePreference(v)}} trackColor={{false:'#C6CACD',true:'#0D0D0D'}} thumbColor="#F4F6F7" accessibilityLabel="Simple mode"/>
+        </View>
+      </View>
       <Text style={[s.section,{color:colors.text}]}>SUPPORT & LEGAL</Text>
       <View style={[s.panel,{backgroundColor:colors.card,borderColor:colors.border}]}>
         <Row title="Help & Support" subtitle="Get assistance with your order or account." icon="help-circle-outline" onPress={() => router.push('/support' as any)} />

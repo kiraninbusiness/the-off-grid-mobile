@@ -3,6 +3,7 @@ import {View,Text,Pressable,StyleSheet,Alert,ActivityIndicator,Animated,Accessib
 import {Image} from 'expo-image';
 import ReAnimated,{FadeInUp} from 'react-native-reanimated';
 import {tapLight,tapSuccess} from '../lib/haptics';
+import {isSafeMode} from '../lib/safeMode';
 import {flyToBag} from '../lib/flyBus';
 import {Ionicons} from '@expo/vector-icons';
 import {useRouter} from 'expo-router';
@@ -38,7 +39,7 @@ function ProductCard({p,width,index}:{p:any,width?:number,index?:number}){
  const pressTo=(v:number)=>Animated.spring(scale,{toValue:v,useNativeDriver:true,speed:40,bounciness:0}).start();
  // 3D press: the card tips toward the finger (perspective + rotateX/Y) and lifts back on release.
  const rx=useRef(new Animated.Value(0)).current,ry=useRef(new Animated.Value(0)).current;const box=useRef({w:1,h:1});
- const reduceMotion=useRef(false);useEffect(()=>{AccessibilityInfo.isReduceMotionEnabled().then(v=>{reduceMotion.current=v}).catch(()=>{})},[]);
+ const reduceMotion=useRef(isSafeMode());useEffect(()=>{AccessibilityInfo.isReduceMotionEnabled().then(v=>{reduceMotion.current=v}).catch(()=>{})},[]);
  const tiltTo=(x:number,y:number)=>{if(reduceMotion.current)return;const nx=Math.max(-1,Math.min(1,(x/box.current.w-0.5)*2)),ny=Math.max(-1,Math.min(1,(y/box.current.h-0.5)*2));Animated.spring(ry,{toValue:nx,useNativeDriver:true,speed:30,bounciness:0}).start();Animated.spring(rx,{toValue:ny,useNativeDriver:true,speed:30,bounciness:0}).start()};
  const tiltReset=()=>{Animated.spring(ry,{toValue:0,useNativeDriver:true,speed:12,bounciness:16}).start();Animated.spring(rx,{toValue:0,useNativeDriver:true,speed:12,bounciness:16}).start()};
  useEffect(()=>{setImageFailed(false);setImageLoading(true)},[imageUri]);

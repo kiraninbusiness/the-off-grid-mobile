@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import { track } from '../src/lib/analytics';
 import { validateProductionConfig } from '../src/lib/config';
+import { initSafeMode } from '../src/lib/safeMode';
 import { reportError, installGlobalErrorHandlers } from '../src/lib/errorReporting';
 import UpdatePrompt from '../src/components/UpdatePrompt';
 import AppLock from '../src/components/AppLock';
@@ -54,6 +55,7 @@ function Gate() {
     let mounted = true;
     let responseSub: { remove: () => void } | null = null;
     (async () => {
+      await initSafeMode();
       const v = await AsyncStorage.getItem('offgrid_onboarded');
       if (!mounted) return;
       setOnboarded(v === '1');

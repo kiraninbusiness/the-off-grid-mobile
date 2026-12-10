@@ -4,6 +4,7 @@ import {Image} from 'expo-image';
 import {useFocusEffect} from 'expo-router';
 import ReAnimated, {SharedValue, useAnimatedStyle, useFrameCallback, useSharedValue} from 'react-native-reanimated';
 import {tapLight} from '../lib/haptics';
+import {isSafeMode} from '../lib/safeMode';
 
 // Interactive effects (same family as the website): click physics, wipe reveal, particle vortex,
 // letters that flee your finger, and a touch-reveal lens. All of it is decoration and turns off with "reduce motion".
@@ -27,7 +28,7 @@ export function useReducedMotion() {
     setR(reducedNow);
     return () => { reducedSubs.delete(setR); };
   }, []);
-  return r;
+  return r || isSafeMode();
 }
 
 /* ---------- Click physics: squash under the finger, spring back, optional burst of dots ---------- */
