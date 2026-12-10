@@ -12,10 +12,21 @@ export default function Ticker({items}: {items: string[]}) { crumb('home:ticker'
   const [w, setW] = useState(0);
   useEffect(() => {
     if (reduced || !(w > 40)) return undefined;
-    x.setValue(0);
-    const loop = Animated.loop(Animated.timing(x, {toValue: -Math.round(w), duration: Math.max(6000, Math.round(w * 28)), easing: Easing.linear, useNativeDriver: true}));
-    loop.start();
-    return () => { loop.stop(); };
+    // JS-driven (not native) and restarted by hand instead of Animated.loop: the native loop is what the
+    // crash trail pointed at. This strip is slow, so the JS driver is plenty smooth.
+    let alive = true;
+    let anim: Animated.CompositeAnimation | null = null;
+    let t: ReturnType<typeof setTimeout> | null = null;
+    const run = () => {
+      if (!alive) return;
+      x.setValue(0);
+      anim = Animated.timing(x, {toValue: -Math.round(w), duration: Math.max(6000, Math.round(w * 28)), easing: Easing.linear, useNativeDriver: false});
+      anim.start(({finished}) => { if (finished && alive) run(); });
+    };
+    crumb('ticker:start');
+    run();
+    t = setTimeout(() => crumb('ticker:running'), 2000);
+    return () => { alive = false; if (t) clearTimeout(t); anim?.stop(); };
   }, [w, reduced, x]);
   if (reduced || !items.length) return <View style={s.bar}><Text style={s.text} numberOfLines={1}>{items[0]}</Text></View>;
   const group = (k: number, measure: boolean) => (
