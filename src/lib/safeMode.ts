@@ -11,10 +11,13 @@ let lastCrash: string | null = null;
 let lastCrumb = '';
 
 // Breadcrumbs: remember the last screen part drawn, so after a crash we can say where it stopped.
+const trail: string[] = [];
 export function crumb(label: string) {
   if (label === lastCrumb) return;
   lastCrumb = label;
-  AsyncStorage.setItem('og_crumb', `${label} @ ${new Date().toLocaleTimeString()}`).catch(() => {});
+  trail.push(label);
+  if (trail.length > 8) trail.shift();
+  AsyncStorage.setItem('og_crumb', `${trail.join(' > ')} @ ${new Date().toLocaleTimeString()}`).catch(() => {});
 }
 export function previousCrash() { return lastCrash; }
 

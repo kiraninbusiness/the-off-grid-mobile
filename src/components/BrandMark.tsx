@@ -9,8 +9,8 @@ const CONDENSED='SpaceGrotesk-Bold';
 // depth: draws the word as a thick extruded 3D block (stacked, offset copies behind the front face).
 function Extruded({size,color}:{size:number,color:string}){
  const layers=Math.max(4,Math.round(size*0.22)),step=Math.max(0.8,size*0.028);
- const face=(c1:string,c2:string,style?:any)=><Text style={[s.word,{fontSize:size,lineHeight:Math.round(size*1.02),letterSpacing:-size*0.04},style]}><Text style={{color:c1}}>OFF</Text><Text style={{color:c2}}>GRID</Text></Text>;
- return <View style={{width:size*3.1,height:Math.round(size*1.02)+layers*step}} accessible={false} importantForAccessibility="no-hide-descendants">
+ const face=(c1:string,c2:string,style?:any)=><Text numberOfLines={1} allowFontScaling={false} style={[s.word,{fontSize:size,lineHeight:Math.round(size*1.02),letterSpacing:-size*0.04,width:size*4.2},style]}><Text style={{color:c1}}>OFF</Text><Text style={{color:c2}}>GRID</Text></Text>;
+ return <View style={{width:size*3.6,height:Math.round(size*1.02)+layers*step}} accessible={false} importantForAccessibility="no-hide-descendants">
   {Array.from({length:layers},(_,i)=>{const k=layers-i;return <View key={i} style={{position:'absolute',left:k*step,top:k*step}}>{face('#2A2E31','#7A1712')}</View>})}
   <View style={{position:'absolute',left:0,top:0}}>{face(color,BRAND_RED)}</View>
  </View>
@@ -23,7 +23,7 @@ export default function BrandMark({size=30,color='#111',depth=false}:{size?:numb
  </View>
  return <View accessible accessibilityRole="header" accessibilityLabel="The Off Grid" style={s.wrap}>
   <Text style={[s.the,{color,fontSize:Math.round(size*0.3),letterSpacing:size*0.2,marginLeft:size*0.08}]}>THE</Text>
-  <Text style={[s.word,{fontSize:size,lineHeight:Math.round(size*1.02),letterSpacing:-size*0.04}]}><Text style={{color}}>OFF</Text><Text style={{color:BRAND_RED}}>GRID</Text></Text>
+  <Text numberOfLines={1} allowFontScaling={false} style={[s.word,{fontSize:size,lineHeight:Math.round(size*1.02),letterSpacing:-size*0.04}]}><Text style={{color}}>OFF</Text><Text style={{color:BRAND_RED}}>GRID</Text></Text>
  </View>
 }
 const s=StyleSheet.create({
