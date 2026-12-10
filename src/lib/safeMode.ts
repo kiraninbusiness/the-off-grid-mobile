@@ -7,6 +7,16 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 */
 const KEY = 'og_boot_state'; // 'pending' = last launch had not settled, 'ok', 'safe' = stay in safe mode
 let safe = false;
+let lastCrash: string | null = null;
+let lastCrumb = '';
+
+// Breadcrumbs: remember the last screen part drawn, so after a crash we can say where it stopped.
+export function crumb(label: string) {
+  if (label === lastCrumb) return;
+  lastCrumb = label;
+  AsyncStorage.setItem('og_crumb', `${label} @ ${new Date().toLocaleTimeString()}`).catch(() => {});
+}
+export function previousCrash() { return lastCrash; }
 
 export function isSafeMode() { return safe; }
 
@@ -14,6 +24,7 @@ export async function initSafeMode(): Promise<void> {
   try {
     const v = await AsyncStorage.getItem(KEY);
     safe = v === 'pending' || v === 'safe';
+    if (v === 'pending') lastCrash = await AsyncStorage.getItem('og_crumb');
     await AsyncStorage.setItem(KEY, 'pending');
     setTimeout(() => { AsyncStorage.setItem(KEY, safe ? 'safe' : 'ok').catch(() => {}); }, 8000);
   } catch { /* storage unavailable: run normally */ }

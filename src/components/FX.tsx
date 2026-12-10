@@ -1,3 +1,4 @@
+import {crumb} from '../lib/safeMode';
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {AccessibilityInfo, Animated, Easing, GestureResponderEvent, LayoutChangeEvent, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle} from 'react-native';
 import {Image} from 'expo-image';
@@ -61,7 +62,7 @@ function Burst({run}: {run: number}) {
   );
 }
 
-export function SpringPress({children, wrapStyle, burst, squash = 0.9, onPressIn, onPressOut, onPress, ...rest}: PressableProps & {wrapStyle?: StyleProp<ViewStyle>; burst?: boolean; squash?: number; children?: React.ReactNode}) {
+export function SpringPress({children, wrapStyle, burst, squash = 0.9, onPressIn, onPressOut, onPress, ...rest}: PressableProps & {wrapStyle?: StyleProp<ViewStyle>; burst?: boolean; squash?: number; children?: React.ReactNode}) { crumb('home:springpress');
   const scale = useRef(new Animated.Value(1)).current;
   const reduced = useReducedMotion();
   const [run, setRun] = useState(0);
@@ -80,7 +81,7 @@ export function SpringPress({children, wrapStyle, burst, squash = 0.9, onPressIn
 }
 
 /* ---------- Clip wipe: content is revealed left to right inside a moving mask ---------- */
-export function WipeReveal({children, delay = 0, style}: {children: React.ReactNode; delay?: number; style?: StyleProp<ViewStyle>}) {
+export function WipeReveal({children, delay = 0, style}: {children: React.ReactNode; delay?: number; style?: StyleProp<ViewStyle>}) { crumb('home:wipe');
   const reduced = useReducedMotion();
   const [w, setW] = useState(0);
   const p = useRef(new Animated.Value(0)).current;
@@ -276,7 +277,7 @@ export function RevealLens({image, height = 300}: {image: string; height?: numbe
 }
 
 /* ---------- The home-page block that combines the letters and the lens ---------- */
-export function StoryFX({image}: {image: string}) {
+export function StoryFX({image}: {image: string}) { crumb('home:storyfx');
   return (
     <View style={{marginTop: 8, marginBottom: 26}}>
       <RepelWord text="EVERYDAY" />

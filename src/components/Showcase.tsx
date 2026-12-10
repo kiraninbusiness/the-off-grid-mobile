@@ -1,3 +1,4 @@
+import {crumb} from '../lib/safeMode';
 import React from 'react';
 import {View,Text,Pressable,StyleSheet,useWindowDimensions,Image} from 'react-native';
 import Animated,{interpolate,useAnimatedScrollHandler,useAnimatedStyle,useSharedValue,SharedValue} from 'react-native-reanimated';
@@ -20,7 +21,7 @@ function Card({item,i,x,w,gap,onOpen}:{item:any,i:number,x:SharedValue<number>,w
  </Animated.View>;
 }
 
-export default function Showcase({items,onOpen}:{items:any[],onOpen:(p:any)=>void}){
+export default function Showcase({items,onOpen}:{items:any[],onOpen:(p:any)=>void}){ crumb('home:showcase');
  const {width}=useWindowDimensions();const w=Math.round(width*.72);const gap=14;const x=useSharedValue(0);
  const onScroll=useAnimatedScrollHandler(e=>{x.value=e.contentOffset.x});
  if(!items.length)return null;

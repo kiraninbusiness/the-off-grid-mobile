@@ -1,3 +1,4 @@
+import {crumb} from '../lib/safeMode';
 import React, {useEffect, useRef, useState} from 'react';
 import {Animated, Easing} from 'react-native';
 import {View, Text, Pressable, ScrollView, StyleSheet, useWindowDimensions, NativeScrollEvent, NativeSyntheticEvent} from 'react-native';
@@ -8,7 +9,7 @@ import {VortexField, useVortexTouch} from './FX';
 export type HeroSlide = {key: string; image: string; kicker: string; title: string; copy: string; cta: string; onPress: () => void};
 
 // Full-width banners that swipe and also advance by themselves every few seconds.
-export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: {slides: HeroSlide[]; height?: number; intervalMs?: number}) {
+export default function HeroCarousel({slides, height = 570, intervalMs = 5000}: {slides: HeroSlide[]; height?: number; intervalMs?: number}) { crumb('home:hero');
   const {width} = useWindowDimensions();
   const ref = useRef<ScrollView>(null);
   const [page, setPage] = useState(0);

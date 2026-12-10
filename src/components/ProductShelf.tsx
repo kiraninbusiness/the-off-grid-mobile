@@ -1,9 +1,10 @@
+import {crumb} from '../lib/safeMode';
 import React from 'react';
 import {View, Text, FlatList, Pressable, StyleSheet} from 'react-native';
 import ProductCard from './ProductCard';
 
 // A titled, horizontally scrolling row of products (New arrivals, On sale…).
-export default function ProductShelf({title, hint, items, onSeeAll}: {title: string; hint?: string; items: any[]; onSeeAll?: () => void}) {
+export default function ProductShelf({title, hint, items, onSeeAll}: {title: string; hint?: string; items: any[]; onSeeAll?: () => void}) { crumb('home:shelf');
   if (!items.length) return null;
   return (
     <View style={s.wrap}>

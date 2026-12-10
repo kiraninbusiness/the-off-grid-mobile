@@ -1,5 +1,5 @@
 import { Stack, usePathname, router } from 'expo-router';
-import { View, Text, Pressable, StyleSheet, StatusBar } from 'react-native';
+import { View, Text, Pressable, StyleSheet, StatusBar, Alert } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StoreProvider } from '../src/store/store';
 import BrandMark from '../src/components/BrandMark';
@@ -8,7 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import { track } from '../src/lib/analytics';
 import { validateProductionConfig } from '../src/lib/config';
-import { initSafeMode } from '../src/lib/safeMode';
+import { initSafeMode, previousCrash } from '../src/lib/safeMode';
 import { reportError, installGlobalErrorHandlers } from '../src/lib/errorReporting';
 import UpdatePrompt from '../src/components/UpdatePrompt';
 import AppLock from '../src/components/AppLock';
@@ -56,6 +56,8 @@ function Gate() {
     let responseSub: { remove: () => void } | null = null;
     (async () => {
       await initSafeMode();
+      const pc = previousCrash();
+      if (pc) setTimeout(() => Alert.alert('The app closed last time', `Last thing it was drawing:\n${pc}\n\nPlease send this to support.`), 1500);
       const v = await AsyncStorage.getItem('offgrid_onboarded');
       if (!mounted) return;
       setOnboarded(v === '1');

@@ -1,9 +1,10 @@
+import {crumb} from '../lib/safeMode';
 import React, {useEffect, useRef, useState} from 'react';
 import {Animated, Easing, StyleSheet, Text, View} from 'react-native';
 import {useReducedMotion} from './FX';
 
 // Slow scrolling strip of store promises. Static (first line only) when motion is off.
-export default function Ticker({items}: {items: string[]}) {
+export default function Ticker({items}: {items: string[]}) { crumb('home:ticker');
   const reduced = useReducedMotion();
   const x = useRef(new Animated.Value(0)).current;
   const [w, setW] = useState(0);

@@ -1,3 +1,4 @@
+import {crumb} from '../../src/lib/safeMode';
 import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {View,Text,TextInput,ScrollView,StyleSheet,Image,Pressable,ActivityIndicator,RefreshControl} from 'react-native';
 import {useRouter,useFocusEffect} from 'expo-router';
@@ -19,7 +20,7 @@ const fallback='https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?aut
 const HOME_CACHE_MS=30000;
 let homeProductsCache:{at:number,items:any[]}|null=null;
 let homeRecommendationsCache:{at:number,items:any[]}|null=null;
-export default function Home(){
+export default function Home(){ crumb('home:screen');
  const {colors}=useAppTheme();
  const [products,setProducts]=useState<any[]>([]); const [recentlyViewed,setRecentlyViewed]=useState<any[]>([]); const [recommended,setRecommended]=useState<any[]>([]); const {recent,cart}=useStore(); const [heroImageFailed,setHeroImageFailed]=useState(false); const [loading,setLoading]=useState(true); const [refreshing,setRefreshing]=useState(false); const [apiError,setApiError]=useState(''); const r=useRouter();
  useFocusEffect(useCallback(()=>{let alive=true;const ids=recent.slice(0,6);if(!ids.length){setRecentlyViewed([]);return()=>{alive=false}}Promise.allSettled(ids.map(id=>api.product(String(id)))).then(results=>{if(!alive)return;const found=results.filter((x:any)=>x.status==='fulfilled').map((x:any)=>x.value).filter((p:any)=>p&&p.id!==undefined);setRecentlyViewed(found)});return()=>{alive=false}},[recent]));
