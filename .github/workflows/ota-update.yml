@@ -1,0 +1,56 @@
+name: Publish app update (no rebuild)
+
+# Sends JavaScript/UI changes straight to installed apps.
+# Push to main  -> "preview" channel (your test APK).
+# Manual run    -> choose "production" when you are ready for customers.
+# Native changes (new libraries, permissions, app.json plugins) still need a new build.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "src/**"
+      - "assets/**"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Channel to publish to
+        required: true
+        type: choice
+        options:
+          - preview
+          - production
+        default: preview
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ota-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Require Expo access token
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "Add an EXPO_TOKEN repository secret (expo.dev > Account settings > Access tokens)."
+            exit 1
+          fi
+      - name: Publish update
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          CHANNEL: ${{ github.event.inputs.channel || 'preview' }}
+          MSG: ${{ github.event.head_commit.message || 'Manual update' }}
+        run: npx eas-cli@latest update --channel "$CHANNEL" --message "$MSG" --non-interactive
