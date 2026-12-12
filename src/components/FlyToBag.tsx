@@ -17,8 +17,9 @@ function Flyer({item, onDone}: {item: FlyItem; onDone: () => void}) {
     Animated.timing(p, {toValue: 1, duration: 720, easing: Easing.bezier(0.5, 0, 0.2, 1), useNativeDriver: true}).start(({finished}) => { if (finished) onDone(); });
   }, [p, onDone]);
   const size = 46;
-  const destX = (width / TABS) * (BAG_TAB + 0.5) - size / 2;
-  const destY = height - insets.bottom - 34 - size / 2;
+  // floating pill bar: icons spread edge to edge; Bag is the 5th of 6
+  const destX = 47 + (width - 94) * (BAG_TAB / (TABS - 1)) - size / 2;
+  const destY = height - Math.max(insets.bottom, 10) - 31 - size / 2;
   const startX = item.x + item.w / 2 - size / 2;
   const startY = item.y + item.h / 2 - size / 2;
   const tx = p.interpolate({inputRange: [0, 1], outputRange: [0, destX - startX]});
