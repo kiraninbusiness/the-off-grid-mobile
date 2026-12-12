@@ -58,7 +58,7 @@ export default function ReorderSheet({orderId,onClose}:{orderId:number|null,onCl
 }
 const s=StyleSheet.create({
  backdrop:{flex:1,backgroundColor:'rgba(13,13,13,.5)',justifyContent:'flex-end'},
- sheet:{backgroundColor:'#F4F5F6',borderTopLeftRadius:32,borderTopRightRadius:32,padding:22,paddingBottom:34},
+ sheet:{backgroundColor:'#F4F5F6',borderTopLeftRadius:32,borderTopRightRadius:32,padding:22,paddingBottom:34,borderRadius:14},
  head:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:8},
  title:{fontFamily:'SpaceGrotesk-Bold',fontSize:18,letterSpacing:-.4,color:'#0D0D0D'},
  copy:{fontFamily:'DMSans-Regular',fontSize:12,color:'#59626A',marginBottom:14},

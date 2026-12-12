@@ -45,7 +45,7 @@ const s = StyleSheet.create({
   variant: {fontSize: 10,fontFamily:'DMSans-Regular', color: '#59626A', marginTop: 3},
   price: {fontSize: 12, fontFamily:'SpaceGrotesk-Bold', marginTop: 4},
   actions: {flexDirection: 'row', alignItems: 'center', gap: 18, marginTop: 8},
-  move: {borderWidth: 1, borderColor: '#0D0D0D', paddingHorizontal: 12, paddingVertical: 8},
+  move: {borderWidth: 1, borderColor: '#0D0D0D', paddingHorizontal: 12, paddingVertical: 8,borderRadius:14},
   moveText: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
   remove: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1, color: '#59626A', textDecorationLine: 'underline'},
 });

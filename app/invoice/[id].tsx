@@ -226,11 +226,11 @@ const s = StyleSheet.create({
   grandLabel: {fontSize: 13, fontFamily:'SpaceGrotesk-Bold', color: '#0D0D0D'},
   grandValue: {fontSize: 18, fontFamily:'SpaceGrotesk-Bold', color: '#0D0D0D'},
   foot: {fontSize: 10,fontFamily:'DMSans-Regular', color: '#5E676C', lineHeight: 16, marginTop: 22},
-  share: {flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, backgroundColor: '#0D0D0D', padding: 16, marginTop: 24},
+  share: {flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, backgroundColor: '#0D0D0D', padding: 16, marginTop: 24,borderRadius:14},
   shareText: {color: '#F4F6F7', fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
   state: {alignItems: 'center', paddingVertical: 40, gap: 10},
   stateTitle: {fontSize: 12, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
   stateCopy: {fontSize: 12,fontFamily:'DMSans-Regular', color: '#59626A', textAlign: 'center', lineHeight: 18},
-  button: {backgroundColor: '#0D0D0D', paddingVertical: 13, paddingHorizontal: 24, marginTop: 10},
+  button: {backgroundColor: '#0D0D0D', paddingVertical: 13, paddingHorizontal: 24, marginTop: 10,borderRadius:14},
   buttonText: {color: '#F4F6F7', fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
 });

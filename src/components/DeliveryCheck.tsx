@@ -106,12 +106,12 @@ export default function DeliveryCheck() {
 }
 
 const s = StyleSheet.create({
-  wrap: {borderWidth: 1, borderColor: '#2A2A2A', padding: 14, marginTop: 14},
+  wrap: {borderWidth: 1, borderColor: '#2A2A2A', padding: 14, marginTop: 14,borderRadius:14},
   titleRow: {flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 10},
   title: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.3},
-  row: {flexDirection: 'row', borderWidth: 1, borderColor: '#3A3A3A', minHeight: 46},
+  row: {flexDirection: 'row', borderWidth: 1, borderColor: '#3A3A3A', minHeight: 46,borderRadius:14},
   input: {flex: 1, paddingHorizontal: 12, fontSize: 14,fontFamily:'DMSans-Regular', letterSpacing: 1, color: '#0D0D0D'},
-  btn: {backgroundColor: '#0D0D0D', paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center', minWidth: 76},
+  btn: {backgroundColor: '#0D0D0D', paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center', minWidth: 76,borderRadius:14},
   btnText: {color: '#0A0A0A', fontSize: 10, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
   error: {color: '#C0362C', fontSize: 11,fontFamily:'DMSans-Regular', marginTop: 9},
   result: {marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: '#2A2A2A', gap: 4},

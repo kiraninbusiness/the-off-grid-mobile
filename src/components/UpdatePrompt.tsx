@@ -49,7 +49,7 @@ export default function UpdatePrompt() {
 }
 
 const s = StyleSheet.create({
-  full: {flex: 1, backgroundColor: '#E9EBED', alignItems: 'center', justifyContent: 'center', padding: 32},
+  full: {flex: 1, backgroundColor: '#E9EBED', alignItems: 'center', justifyContent: 'center', padding: 32,borderRadius:14},
   title: {fontFamily: 'SpaceGrotesk-Bold', fontSize: 24, letterSpacing: 1, color: '#0D0D0D'},
   body: {fontFamily: 'DMSans-Regular', fontSize: 14, color: '#59626A', textAlign: 'center', marginTop: 12, lineHeight: 20},
   btn: {marginTop: 24, backgroundColor: '#0D0D0D', borderRadius: 999, paddingVertical: 14, paddingHorizontal: 32},

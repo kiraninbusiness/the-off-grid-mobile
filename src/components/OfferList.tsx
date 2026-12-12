@@ -40,10 +40,10 @@ export default function OfferList({onPick, subtotal = 0}: {onPick?: (code: strin
 }
 
 const s = StyleSheet.create({
-  wrap: {borderWidth: 1, borderColor: '#D5D8DA', padding: 14, marginBottom: 14, backgroundColor: '#E9EBED'},
+  wrap: {borderWidth: 1, borderColor: '#D5D8DA', padding: 14, marginBottom: 14, backgroundColor: '#E9EBED',borderRadius:14},
   title: {fontSize: 9, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1.3, marginBottom: 10},
   row: {flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8},
-  code: {borderWidth: 1, borderStyle: 'dashed', borderColor: '#0D0D0D', paddingHorizontal: 10, paddingVertical: 6},
+  code: {borderWidth: 1, borderStyle: 'dashed', borderColor: '#0D0D0D', paddingHorizontal: 10, paddingVertical: 6,borderRadius:14},
   codeText: {fontSize: 11, fontFamily:'SpaceGrotesk-Bold', letterSpacing: 1},
   desc: {fontSize: 12, color: '#0D0D0D', fontFamily:'DMSans-Bold'},
   hint: {fontSize: 10,fontFamily:'DMSans-Regular', color: '#8a5a00', marginTop: 2},
