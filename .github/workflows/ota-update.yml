@@ -53,4 +53,4 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           CHANNEL: ${{ github.event.inputs.channel || 'preview' }}
           MSG: ${{ github.event.head_commit.message || 'Manual update' }}
-        run: npx eas-cli@latest update --channel "$CHANNEL" --message "$MSG" --non-interactive
+        run: npx eas-cli@latest update --platform android --channel "$CHANNEL" --message "$MSG" --non-interactive
