@@ -67,7 +67,7 @@ export default function HeroCard({slides}:{slides:HeroSlide[]}){
 }
 const h=StyleSheet.create({
  card:{marginHorizontal:22,height:440,borderRadius:32,overflow:'hidden',backgroundColor:'#DDE0E3',marginBottom:18},
- shade:{...StyleSheet.absoluteFillObject,backgroundColor:'rgba(0,0,0,.12)'},
+ shade:{...StyleSheet.absoluteFill,backgroundColor:'rgba(0,0,0,.12)'},
  tag:{position:'absolute',top:26,left:16,backgroundColor:'rgba(244,245,246,.92)',borderRadius:999,paddingVertical:7,paddingHorizontal:12},
  tagText:{fontFamily:'SpaceGrotesk-Bold',fontSize:8,letterSpacing:1.2,color:'#0D0D0D'},
  bars:{position:'absolute',top:12,left:16,right:16,flexDirection:'row',gap:5},

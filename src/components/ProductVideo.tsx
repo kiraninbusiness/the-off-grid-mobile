@@ -9,7 +9,7 @@ function Player({uri}: {uri: string}) {
   const player = useVideoPlayer(uri, (p) => { p.loop = true; p.muted = true; });
   return (
     <View style={s.wrap}>
-      <VideoView player={player} style={s.video} nativeControls contentFit="cover" allowsFullscreen allowsPictureInPicture={false} />
+      <VideoView player={player} style={s.video} nativeControls contentFit="cover" fullscreenOptions={{enable:true}} allowsPictureInPicture={false} />
     </View>
   );
 }
