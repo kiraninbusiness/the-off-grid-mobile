@@ -5,6 +5,7 @@ import {useRouter,useFocusEffect} from 'expo-router';
 import {Ionicons} from '@expo/vector-icons';
 import ProductCard from '../../src/components/ProductCard';
 import HeroCard from '../../src/components/HeroCard';
+import {ProductGridSkeleton} from '../../src/components/Skeleton';
 import BrandMark from '../../src/components/BrandMark';
 import ProductShelf from '../../src/components/ProductShelf';
 import {ScrollScene} from '../../src/components/Motion';
@@ -43,7 +44,7 @@ export default function Home(){ crumb('home:screen');
  return <ScrollScene style={[s.page,{backgroundColor:colors.background}]} showsVerticalScrollIndicator={false} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={()=>loadProducts(true)} tintColor={colors.primary} title="Refreshing The Off Grid…"/>}>
   <View style={n.top}>
    <View style={{flex:1}}>
-    <Text style={[n.hello,{color:colors.muted}]}>{firstName?`Hi, ${firstName}`:'Welcome'}</Text>
+    <Text style={[n.hello,{color:colors.muted}]}>{(()=>{const h=new Date().getHours();const g=h<5?'Late night':h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Good night';return firstName?`${g}, ${firstName}`:g})()}</Text>
     <BrandMark size={26} color={colors.text}/>
    </View>
    <Pressable accessibilityRole="button" accessibilityLabel="Notifications" hitSlop={8} style={n.iconBtn} onPress={()=>go('/notifications')}><Ionicons name="notifications-outline" size={21} color="#0D0D0D"/></Pressable>
@@ -51,17 +52,19 @@ export default function Home(){ crumb('home:screen');
   </View>
   <Pressable accessibilityRole="button" accessibilityLabel="Search the collection" style={n.search} onPress={()=>go('/(tabs)/shop')}><Ionicons name="search" size={18} color="#59626A"/><Text style={n.searchText}>Search tees, hoodies, jackets…</Text><View style={n.searchTune}><Ionicons name="options-outline" size={16} color="#F4F5F6"/></View></Pressable>
   <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={n.cats} style={{marginBottom:22}}>
+   <Pressable accessibilityRole="button" accessibilityLabel="Shop everything" style={n.cat} onPress={()=>go('/(tabs)/shop')}><View style={[n.catCircle,{backgroundColor:'#0D0D0D',borderColor:'#0D0D0D'}]}><Ionicons name="grid-outline" size={22} color="#C6FF3D"/></View><Text style={n.catText} numberOfLines={1}>ALL</Text></Pressable>
    {catPics.map(({c,img})=><Pressable key={c} accessibilityRole="button" accessibilityLabel={`Shop ${c.toLowerCase()}`} style={n.cat} onPress={()=>go(`/(tabs)/shop?cat=${encodeURIComponent(c)}`)}>
     <View style={n.catCircle}>{img?<Image source={{uri:img}} style={n.catImg} resizeMode="cover"/>:<Ionicons name="shirt-outline" size={24} color="#0D0D0D"/>}</View>
     <Text style={n.catText} numberOfLines={1}>{c}</Text>
    </Pressable>)}
   </ScrollView>
+  {cart.length>0&&<Pressable accessibilityRole="button" accessibilityLabel={`Your bag has ${cart.length} items. Open bag`} onPress={()=>go('/(tabs)/cart')} style={n.bagCard}><View style={n.bagThumb}>{!!cart[0]?.image&&<Image source={{uri:String(cart[0].image)}} style={{width:'100%',height:'100%'}} resizeMode="cover"/>}</View><View style={{flex:1}}><Text style={n.bagTitle}>Your bag is waiting</Text><Text style={n.bagSub} numberOfLines={1}>{cart.length} item{cart.length>1?'s':''} · {cart[0]?.name||'pick up where you left off'}</Text></View><View style={n.bagGo}><Ionicons name="arrow-forward" size={16} color="#0D0D0D"/></View></Pressable>}
   <HeroCard slides={heroSlides}/>
   {hasOrders===false&&<Pressable accessibilityRole="button" accessibilityLabel={`First order offer: ${FIRST_ORDER_TEXT}, use code ${FIRST_ORDER_CODE}`} onPress={()=>go(user?'/(tabs)/shop':'/otp-login')} style={n.offer}><View style={{flex:1}}><Text style={n.offerKicker}>NEW HERE?</Text><Text style={n.offerTitle}>{FIRST_ORDER_TEXT} YOUR FIRST ORDER</Text><Text style={n.offerCopy}>Use code at checkout</Text></View><View style={n.offerCode}><Text style={n.offerCodeText}>{FIRST_ORDER_CODE}</Text></View></Pressable>}
   <View style={n.promises}>
    {[['cube-outline','Free shipping','Above ₹1,499'],['refresh-outline','Easy returns','Within 10 days'],['cash-outline','Pay on delivery','Cash accepted']].map(([ic,t,sub])=><View key={t} style={n.promise}><Ionicons name={ic as any} size={20} color="#0D0D0D"/><Text style={n.promiseT}>{t}</Text><Text style={n.promiseS}>{sub}</Text></View>)}
   </View>
-  <View style={s.section}><View style={s.row}><View><Text style={[s.heading,{color:colors.text}]}>New arrivals</Text><Text style={[s.mini,{marginTop:3}]}>JUST LANDED</Text></View><Pressable accessibilityRole="button" accessibilityLabel="See all new arrivals" hitSlop={8} onPress={()=>go('/(tabs)/shop')}><Text style={[s.mini,{color:colors.text}]}>SEE ALL →</Text></Pressable></View><View style={s.grid}>{newArrivals.slice(0,6).map((p:any)=><ProductCard key={`new-${p.id}`} p={p}/>)}</View></View>
+  <View style={s.section}><View style={s.row}><View><Text style={[s.heading,{color:colors.text}]}>New arrivals</Text><Text style={[s.mini,{marginTop:3}]}>JUST LANDED</Text></View><Pressable accessibilityRole="button" accessibilityLabel="See all new arrivals" hitSlop={8} onPress={()=>go('/(tabs)/shop')}><Text style={[s.mini,{color:colors.text}]}>SEE ALL →</Text></Pressable></View>{loading&&!newArrivals.length?<ProductGridSkeleton count={4}/>:<View style={s.grid}>{newArrivals.slice(0,6).map((p:any)=><ProductCard key={`new-${p.id}`} p={p}/>)}</View>}</View>
   <ProductShelf title="ON SALE" hint="BIGGEST SAVINGS" items={onSale} onSeeAll={()=>go('/(tabs)/shop')}/>
   <Pressable accessibilityRole="button" accessibilityLabel="Build your look from the collection" onPress={()=>go('/shop-the-look')} style={[s.lookLink,{backgroundColor:colors.surface}]}><View style={{flex:1}}><Text style={[s.lookEyebrow,{color:colors.text}]}>STYLE GUIDE / 01</Text><Text style={[s.lookTitle,{color:colors.text}]}>BUILD YOUR LOOK.</Text><Text style={[s.lookCopy,{color:colors.muted}]}>Start with a piece. Make it your own.</Text></View><View style={[s.lookArrow,{backgroundColor:colors.primary}]}><Ionicons name="arrow-forward" size={20} color="#F4F5F6"/></View></Pressable>
   <View style={n.duo}>
@@ -104,6 +107,11 @@ const n=StyleSheet.create({
  offerCopy:{fontFamily:'DMSans-Regular',fontSize:11,color:'#A9B0B5',marginTop:3},
  offerCode:{backgroundColor:'#C6FF3D',borderRadius:999,paddingVertical:10,paddingHorizontal:14},
  offerCodeText:{fontFamily:'SpaceGrotesk-Bold',fontSize:11,letterSpacing:1,color:'#0D0D0D'},
+ bagCard:{marginHorizontal:22,marginBottom:14,padding:12,borderRadius:24,backgroundColor:'#F4F5F6',borderWidth:1,borderColor:'#D5D9DC',flexDirection:'row',alignItems:'center',gap:12},
+ bagThumb:{width:48,height:58,borderRadius:14,overflow:'hidden',backgroundColor:'#DDE0E3'},
+ bagTitle:{fontFamily:'SpaceGrotesk-Bold',fontSize:13,color:'#0D0D0D'},
+ bagSub:{fontFamily:'DMSans-Regular',fontSize:11,color:'#59626A',marginTop:3},
+ bagGo:{width:36,height:36,borderRadius:18,backgroundColor:'#C6FF3D',alignItems:'center',justifyContent:'center'},
  promises:{flexDirection:'row',gap:8,marginHorizontal:22,marginBottom:8},
  promise:{flex:1,backgroundColor:'#F4F5F6',borderRadius:18,padding:12,borderWidth:1,borderColor:'#D5D9DC',gap:3},
  promiseT:{fontFamily:'SpaceGrotesk-Bold',fontSize:10,color:'#0D0D0D',marginTop:4},
