@@ -12,6 +12,9 @@ import {api,listFrom} from '../../src/lib/api';
 import {useStore} from '../../src/store/store';
 import {useAppTheme} from '../../src/theme/ThemeProvider';
 
+// Create a coupon with this exact code in Admin > Coupons (10% off, 1 use per customer).
+const FIRST_ORDER_CODE='WELCOME10';
+const FIRST_ORDER_TEXT='10% OFF';
 const QUICK_CATS=['T-SHIRTS','SHIRTS','HOODIES','JACKETS','BOTTOMS','FOOTWEAR','ACCESSORIES'];
 const fallback='https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85';
 const HOME_CACHE_MS=30000;
@@ -22,6 +25,8 @@ export default function Home(){ crumb('home:screen');
  const [products,setProducts]=useState<any[]>([]); const [recentlyViewed,setRecentlyViewed]=useState<any[]>([]); const [recommended,setRecommended]=useState<any[]>([]); const {recent,cart,user}=useStore(); const [heroImageFailed,setHeroImageFailed]=useState(false); const [loading,setLoading]=useState(true); const [refreshing,setRefreshing]=useState(false); const [apiError,setApiError]=useState(''); const r=useRouter();
  useFocusEffect(useCallback(()=>{let alive=true;const ids=recent.slice(0,6);if(!ids.length){setRecentlyViewed([]);return()=>{alive=false}}Promise.allSettled(ids.map(id=>api.product(String(id)))).then(results=>{if(!alive)return;const found=results.filter((x:any)=>x.status==='fulfilled').map((x:any)=>x.value).filter((p:any)=>p&&p.id!==undefined);setRecentlyViewed(found)});return()=>{alive=false}},[recent]));
  useFocusEffect(useCallback(()=>{let alive=true;if(homeRecommendationsCache){setRecommended(homeRecommendationsCache.items);if(Date.now()-homeRecommendationsCache.at<HOME_CACHE_MS)return()=>{alive=false}}api.recommendations().then((value:any)=>{if(!alive)return;const found=listFrom<any>(value,['items','products','recommendations','data','results']).filter((p:any)=>p&&p.id!==undefined&&p.id!==null);const unique=new Map<string,any>();found.forEach((p:any)=>unique.set(String(p.id),p));const items=Array.from(unique.values()).slice(0,6);homeRecommendationsCache={at:Date.now(),items};setRecommended(items)}).catch(()=>{if(alive&&!homeRecommendationsCache)setRecommended([])});return()=>{alive=false}},[]));
+ const [hasOrders,setHasOrders]=useState<boolean|null>(null);
+ useEffect(()=>{let alive=true;if(!user){setHasOrders(false);return}api.orders().then((x:any)=>{if(alive)setHasOrders(listFrom(x,['orders','items','data']).length>0)}).catch(()=>{if(alive)setHasOrders(null)});return()=>{alive=false}},[user]);
  const requestId=useRef(0);
  const loadProducts=useCallback((refresh=false)=>{const id=++requestId.current;if(!refresh&&homeProductsCache){setProducts(homeProductsCache.items);setLoading(false);if(Date.now()-homeProductsCache.at<HOME_CACHE_MS)return;}else if(refresh)setRefreshing(true);else setLoading(true);api.products('?limit=10&page=1').then(x=>{if(id!==requestId.current)return;const items=listFrom(x);homeProductsCache={at:Date.now(),items};setApiError('');setProducts(items);setHeroImageFailed(false)}).catch((e:any)=>{if(id!==requestId.current)return;setApiError(e?.message||'Unable to load products');if(!homeProductsCache)setProducts([])}).finally(()=>{if(id===requestId.current){setLoading(false);setRefreshing(false)}});},[]);
  useFocusEffect(useCallback(()=>{loadProducts();return()=>{requestId.current++;};},[loadProducts]));
@@ -52,6 +57,7 @@ export default function Home(){ crumb('home:screen');
    </Pressable>)}
   </ScrollView>
   <HeroCard slides={heroSlides}/>
+  {hasOrders===false&&<Pressable accessibilityRole="button" accessibilityLabel={`First order offer: ${FIRST_ORDER_TEXT}, use code ${FIRST_ORDER_CODE}`} onPress={()=>go(user?'/(tabs)/shop':'/otp-login')} style={n.offer}><View style={{flex:1}}><Text style={n.offerKicker}>NEW HERE?</Text><Text style={n.offerTitle}>{FIRST_ORDER_TEXT} YOUR FIRST ORDER</Text><Text style={n.offerCopy}>Use code at checkout</Text></View><View style={n.offerCode}><Text style={n.offerCodeText}>{FIRST_ORDER_CODE}</Text></View></Pressable>}
   <View style={n.promises}>
    {[['cube-outline','Free shipping','Above ₹1,499'],['refresh-outline','Easy returns','Within 10 days'],['cash-outline','Pay on delivery','Cash accepted']].map(([ic,t,sub])=><View key={t} style={n.promise}><Ionicons name={ic as any} size={20} color="#0D0D0D"/><Text style={n.promiseT}>{t}</Text><Text style={n.promiseS}>{sub}</Text></View>)}
   </View>
@@ -92,6 +98,12 @@ const n=StyleSheet.create({
  heroCopy:{fontFamily:'DMSans-Regular',fontSize:12,color:'#454D52',marginTop:6},
  heroBtn:{alignSelf:'flex-start',marginTop:12,flexDirection:'row',alignItems:'center',gap:8,backgroundColor:'#0D0D0D',borderRadius:999,paddingVertical:11,paddingHorizontal:16},
  heroBtnText:{fontFamily:'SpaceGrotesk-Bold',fontSize:9,letterSpacing:1.1,color:'#F4F5F6'},
+ offer:{marginHorizontal:22,marginBottom:12,backgroundColor:'#0D0D0D',borderRadius:24,padding:18,flexDirection:'row',alignItems:'center',gap:12},
+ offerKicker:{fontFamily:'SpaceGrotesk-Bold',fontSize:8,letterSpacing:1.4,color:'#C6FF3D'},
+ offerTitle:{fontFamily:'SpaceGrotesk-Bold',fontSize:18,letterSpacing:-.5,color:'#F4F5F6',marginTop:4},
+ offerCopy:{fontFamily:'DMSans-Regular',fontSize:11,color:'#A9B0B5',marginTop:3},
+ offerCode:{backgroundColor:'#C6FF3D',borderRadius:999,paddingVertical:10,paddingHorizontal:14},
+ offerCodeText:{fontFamily:'SpaceGrotesk-Bold',fontSize:11,letterSpacing:1,color:'#0D0D0D'},
  promises:{flexDirection:'row',gap:8,marginHorizontal:22,marginBottom:8},
  promise:{flex:1,backgroundColor:'#F4F5F6',borderRadius:18,padding:12,borderWidth:1,borderColor:'#D5D9DC',gap:3},
  promiseT:{fontFamily:'SpaceGrotesk-Bold',fontSize:10,color:'#0D0D0D',marginTop:4},
