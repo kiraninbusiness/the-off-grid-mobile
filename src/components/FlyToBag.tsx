@@ -37,7 +37,7 @@ export default function FlyToBag() {
   const reduced = useReducedMotion();
   const [items, setItems] = useState<Array<FlyItem & {id: number}>>([]);
   const n = useRef(0);
-  useEffect(() => onFly((it) => { if (!reduced) setItems((cur) => [...cur.slice(-3), {...it, id: ++n.current}]); }), [reduced]);
+  useEffect(() => onFly((it) => { setItems((cur) => [...cur.slice(-3), {...it, id: ++n.current}]); }), [reduced]);
   if (!items.length) return null;
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>

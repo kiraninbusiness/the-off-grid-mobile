@@ -94,7 +94,7 @@ export default function SettingsScreen() {
       <Text style={[s.section,{color:colors.text}]}>ABOUT</Text>
       <View style={[s.panel,s.about,{backgroundColor:colors.card,borderColor:colors.border}]}>
         <Text style={[s.brand,{color:colors.text}]}>THE OFF GRID</Text>
-        <Text style={[s.rowSubtitle,{color:colors.muted}]}>Version {Constants.expoConfig?.version || '3.0.0'} · update 1</Text>
+        <Text style={[s.rowSubtitle,{color:colors.muted}]}>Version {Constants.expoConfig?.version || '3.0.0'} · update 2</Text>
         <Text style={[s.rowSubtitle,{color:colors.muted,marginTop:8}]}>Independent style. Uncompromising essentials.</Text>
       </View>
     </ScrollView>
