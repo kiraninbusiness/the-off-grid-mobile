@@ -20,12 +20,15 @@ const QUICK_CATS=['T-SHIRTS','SHIRTS','HOODIES','JACKETS','BOTTOMS','FOOTWEAR','
 const fallback='https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85';
 const HOME_CACHE_MS=30000;
 let homeProductsCache:{at:number,items:any[]}|null=null;
+let homeCoverCache:any[]|null=null;
 let homeRecommendationsCache:{at:number,items:any[]}|null=null;
 export default function Home(){ crumb('home:screen');
  const {colors}=useAppTheme();
  const [products,setProducts]=useState<any[]>([]); const [recentlyViewed,setRecentlyViewed]=useState<any[]>([]); const [recommended,setRecommended]=useState<any[]>([]); const {recent,cart,user}=useStore(); const [heroImageFailed,setHeroImageFailed]=useState(false); const [loading,setLoading]=useState(true); const [refreshing,setRefreshing]=useState(false); const [apiError,setApiError]=useState(''); const r=useRouter();
  useFocusEffect(useCallback(()=>{let alive=true;const ids=recent.slice(0,6);if(!ids.length){setRecentlyViewed([]);return()=>{alive=false}}Promise.allSettled(ids.map(id=>api.product(String(id)))).then(results=>{if(!alive)return;const found=results.filter((x:any)=>x.status==='fulfilled').map((x:any)=>x.value).filter((p:any)=>p&&p.id!==undefined);setRecentlyViewed(found)});return()=>{alive=false}},[recent]));
  useFocusEffect(useCallback(()=>{let alive=true;if(homeRecommendationsCache){setRecommended(homeRecommendationsCache.items);if(Date.now()-homeRecommendationsCache.at<HOME_CACHE_MS)return()=>{alive=false}}api.recommendations().then((value:any)=>{if(!alive)return;const found=listFrom<any>(value,['items','products','recommendations','data','results']).filter((p:any)=>p&&p.id!==undefined&&p.id!==null);const unique=new Map<string,any>();found.forEach((p:any)=>unique.set(String(p.id),p));const items=Array.from(unique.values()).slice(0,6);homeRecommendationsCache={at:Date.now(),items};setRecommended(items)}).catch(()=>{if(alive&&!homeRecommendationsCache)setRecommended([])});return()=>{alive=false}},[]));
+ const [coverPool,setCoverPool]=useState<any[]>(homeCoverCache||[]);
+ useEffect(()=>{let alive=true;if(homeCoverCache&&homeCoverCache.length)return;api.products('?limit=60&page=1').then((x:any)=>{const items=listFrom<any>(x,['items','products','data']);homeCoverCache=items;if(alive)setCoverPool(items)}).catch(()=>{});return()=>{alive=false}},[]);
  const [hasOrders,setHasOrders]=useState<boolean|null>(null);
  useEffect(()=>{let alive=true;if(!user){setHasOrders(false);return}api.orders().then((x:any)=>{if(alive)setHasOrders(listFrom(x,['orders','items','data']).length>0)}).catch(()=>{if(alive)setHasOrders(null)});return()=>{alive=false}},[user]);
  const requestId=useRef(0);
@@ -40,7 +43,7 @@ export default function Home(){ crumb('home:screen');
  const heroSlides=useMemo(()=>{const pic=(p:any)=>p?.image||p?.images?.[0]||fallback;const first={key:'drop',image:pic(products[0]),kicker:'THE OFF GRID / 01',title:'NEW\nDROP',copy:'Essential silhouettes. Limited quantities.',cta:'SHOP NEW ARRIVALS',onPress:()=>go('/(tabs)/shop')};const rest=newArrivals.slice(1,4).map((p:any)=>({key:`p${p.id}`,image:pic(p),kicker:String(p.category||'JUST LANDED').toUpperCase(),title:String(p.name||'NEW').toUpperCase(),copy:Number(p.price)>0?`From ₹${Number(p.price).toLocaleString('en-IN')}`:'Limited quantities.',cta:'SHOP NOW',onPress:()=>go(`/product/${p.id}`)}));const custom=banners.map((b:any)=>({key:`b${b.id}`,image:String(b.image),kicker:String(b.kicker||''),title:String(b.title||''),copy:String(b.copy||''),cta:String(b.cta||'SHOP NOW'),onPress:()=>go(String(b.link||'/(tabs)/shop'))}));return custom.length?custom:[first,...rest]},[products,newArrivals,banners]);
  const onSale=useMemo(()=>{const pct=(p:any)=>{const o=Number(p.old_price),n=Number(p.price);return o>n&&n>0?(o-n)/o:0};return products.filter(p=>pct(p)>0).sort((a:any,b:any)=>pct(b)-pct(a)).slice(0,10)},[products]);
  const firstName=String(user?.name||'').trim().split(/\s+/)[0];
- const catPics=QUICK_CATS.map(c=>{const key=c.replace(/[^A-Z]/g,'').slice(0,4);const hit=products.find((p:any)=>String(p.category||'').toUpperCase().replace(/[^A-Z]/g,'').startsWith(key));return {c,img:hit?.image||hit?.images?.[0]||null}});
+ const catPics=QUICK_CATS.map(c=>{const key=c.replace(/[^A-Z]/g,'').slice(0,4);const hit=[...coverPool,...products].find((p:any)=>String(p.category||'').toUpperCase().replace(/[^A-Z]/g,'').startsWith(key));return {c,img:hit?.image||hit?.images?.[0]||null}});
  return <ScrollScene style={[s.page,{backgroundColor:colors.background}]} showsVerticalScrollIndicator={false} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={()=>loadProducts(true)} tintColor={colors.primary} title="Refreshing The Off Grid…"/>}>
   <View style={n.top}>
    <View style={{flex:1}}>
