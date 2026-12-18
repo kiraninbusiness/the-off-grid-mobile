@@ -25,6 +25,7 @@ function FadeUp({children,delay=0}:{children:React.ReactNode,delay?:number}){
  useEffect(()=>{Animated.timing(v,{toValue:1,duration:520,delay,easing:Easing.out(Easing.cubic),useNativeDriver:true}).start()},[v,delay]);
  return <Animated.View style={{opacity:v,transform:[{translateY:v.interpolate({inputRange:[0,1],outputRange:[18,0]})}]}}>{children}</Animated.View>;
 }
+function Blob({size,color,style}:{size:number,color:string,style:any}){return <View style={[{position:'absolute',width:size,height:size,alignItems:'center',justifyContent:'center'},style]}>{[1,.82,.64,.46,.3].map(k=><View key={k} style={{position:'absolute',width:size*k,height:size*k,borderRadius:size*k/2,backgroundColor:color,opacity:.12}}/>)}</View>}
 let homeCoverCache:any[]|null=null;
 let homeRecommendationsCache:{at:number,items:any[]}|null=null;
 export default function Home(){ crumb('home:screen');
@@ -47,9 +48,12 @@ export default function Home(){ crumb('home:screen');
  const newArrivals=useMemo(()=>[...products].sort((a:any,b:any)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime()).slice(0,10),[products]);
  const heroSlides=useMemo(()=>{const pic=(p:any)=>p?.image||p?.images?.[0]||fallback;const first={key:'drop',image:pic(products[0]),kicker:'THE OFF GRID / 01',title:'NEW\nDROP',copy:'Essential silhouettes. Limited quantities.',cta:'SHOP NEW ARRIVALS',onPress:()=>go('/(tabs)/shop')};const rest=newArrivals.slice(1,4).map((p:any)=>({key:`p${p.id}`,image:pic(p),kicker:String(p.category||'JUST LANDED').toUpperCase(),title:String(p.name||'NEW').toUpperCase(),copy:Number(p.price)>0?`From ₹${Number(p.price).toLocaleString('en-IN')}`:'Limited quantities.',cta:'SHOP NOW',onPress:()=>go(`/product/${p.id}`)}));const custom=banners.map((b:any)=>({key:`b${b.id}`,image:String(b.image),kicker:String(b.kicker||''),title:String(b.title||''),copy:String(b.copy||''),cta:String(b.cta||'SHOP NOW'),onPress:()=>go(String(b.link||'/(tabs)/shop'))}));return custom.length?custom:[first,...rest]},[products,newArrivals,banners]);
  const onSale=useMemo(()=>{const pct=(p:any)=>{const o=Number(p.old_price),n=Number(p.price);return o>n&&n>0?(o-n)/o:0};return products.filter(p=>pct(p)>0).sort((a:any,b:any)=>pct(b)-pct(a)).slice(0,10)},[products]);
+ const [tab,setTab]=useState<'drops'|'offers'|'looks'>('drops');
+ const offerStrip=(<Pressable accessibilityRole="button" accessibilityLabel={`First order offer: ${FIRST_ORDER_TEXT}, use code ${FIRST_ORDER_CODE}`} onPress={()=>go(user?'/(tabs)/shop':'/otp-login')} style={n.offer}><View style={{flex:1}}><Text style={n.offerKicker}>NEW HERE?</Text><Text style={n.offerTitle}>{FIRST_ORDER_TEXT} YOUR FIRST ORDER</Text><Text style={n.offerCopy}>Use code at checkout</Text></View><View style={n.offerCode}><Text style={n.offerCodeText}>{FIRST_ORDER_CODE}</Text></View></Pressable>);
  const firstName=String(user?.name||'').trim().split(/\s+/)[0];
  const catPics=QUICK_CATS.map(c=>{const key=c.replace(/[^A-Z]/g,'').slice(0,4);const hit=[...coverPool,...products].find((p:any)=>String(p.category||'').toUpperCase().replace(/[^A-Z]/g,'').startsWith(key));return {c,img:hit?.image||hit?.images?.[0]||null}});
  return <ScrollScene style={[s.page,{backgroundColor:colors.background}]} showsVerticalScrollIndicator={false} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={()=>loadProducts(true)} tintColor={colors.primary} title="Refreshing The Off Grid…"/>}>
+  <View pointerEvents="none" style={n.blobWrap}><Blob size={300} color="#C6FF3D" style={{top:-90,left:-100}}/><Blob size={280} color="#8FD3FF" style={{top:90,right:-120}}/></View>
   <View style={n.top}>
    <View style={{flex:1}}>
     <Text style={[n.hello,{color:colors.muted}]}>{(()=>{const h=new Date().getHours();const g=h<5?'Late night':h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Good night';return firstName?`${g}, ${firstName}`:g})()}</Text>
@@ -59,29 +63,39 @@ export default function Home(){ crumb('home:screen');
    <Pressable accessibilityRole="button" accessibilityLabel="Shopping bag" hitSlop={8} style={n.iconBtn} onPress={()=>go('/(tabs)/cart')}><Ionicons name="bag-outline" size={21} color="#0D0D0D"/>{cart.length>0&&<View style={n.badge}><Text style={n.badgeText}>{cart.length>9?'9+':cart.length}</Text></View>}</Pressable>
   </View>
   <Pressable accessibilityRole="button" accessibilityLabel="Search the collection" style={n.search} onPress={()=>go('/(tabs)/shop')}><Ionicons name="search" size={18} color="#59626A"/><Text style={n.searchText}>Search tees, hoodies, jackets…</Text><View style={n.searchTune}><Ionicons name="options-outline" size={16} color="#F4F5F6"/></View></Pressable>
-  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={n.cats} style={{marginBottom:22}}>
-   <Pressable accessibilityRole="button" accessibilityLabel="Shop everything" style={n.cat} onPress={()=>go('/(tabs)/shop')}><View style={[n.catCircle,{backgroundColor:'#0D0D0D',borderColor:'#0D0D0D'}]}><Ionicons name="grid-outline" size={22} color="#C6FF3D"/></View><Text style={n.catText} numberOfLines={1}>ALL</Text></Pressable>
-   {catPics.map(({c,img})=><Pressable key={c} accessibilityRole="button" accessibilityLabel={`Shop ${c.toLowerCase()}`} style={({pressed})=>[n.cat,pressed&&{transform:[{scale:.92}]}]} onPress={()=>go(`/(tabs)/shop?cat=${encodeURIComponent(c)}`)}>
-    <View style={n.catCircle}>{img?<Image source={{uri:img}} style={n.catImg} resizeMode="cover"/>:<Ionicons name="shirt-outline" size={24} color="#0D0D0D"/>}</View>
-    <Text style={n.catText} numberOfLines={1}>{c}</Text>
-   </Pressable>)}
+  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={n.chips} style={{marginBottom:14}}>
+   <Pressable accessibilityRole="button" accessibilityLabel="Shop everything" style={[n.chip,n.chipOn]} onPress={()=>go('/(tabs)/shop')}><Text style={[n.chipT,{color:'#C6FF3D'}]}>ALL</Text></Pressable>
+   {QUICK_CATS.map(c=><Pressable key={c} accessibilityRole="button" accessibilityLabel={`Shop ${c.toLowerCase()}`} style={({pressed})=>[n.chip,pressed&&{transform:[{scale:.94}]}]} onPress={()=>go(`/(tabs)/shop?cat=${encodeURIComponent(c)}`)}><Text style={n.chipT}>{c}</Text></Pressable>)}
   </ScrollView>
   {cart.length>0&&<Pressable accessibilityRole="button" accessibilityLabel={`Your bag has ${cart.length} items. Open bag`} onPress={()=>go('/(tabs)/cart')} style={n.bagCard}><View style={n.bagThumb}>{!!cart[0]?.image&&<Image source={{uri:String(cart[0].image)}} style={{width:'100%',height:'100%'}} resizeMode="cover"/>}</View><View style={{flex:1}}><Text style={n.bagTitle}>Your bag is waiting</Text><Text style={n.bagSub} numberOfLines={1}>{cart.length} item{cart.length>1?'s':''} · {cart[0]?.name||'pick up where you left off'}</Text></View><View style={n.bagGo}><Ionicons name="arrow-forward" size={16} color="#0D0D0D"/></View></Pressable>}
+  <View style={n.seg}>{([['drops','DROPS'],['offers','OFFERS'],['looks','LOOKS']] as const).map(([k,t])=><Pressable key={k} accessibilityRole="tab" accessibilityState={{selected:tab===k}} accessibilityLabel={t} onPress={()=>setTab(k)} style={[n.segBtn,tab===k&&n.segOn]}><Text style={[n.segT,tab===k&&{color:'#C6FF3D'}]}>{t}</Text></Pressable>)}</View>
+  <FadeUp key={tab}>
+  {tab==='drops'&&<>
   <HeroCard slides={heroSlides}/>
-  {hasOrders===false&&<Pressable accessibilityRole="button" accessibilityLabel={`First order offer: ${FIRST_ORDER_TEXT}, use code ${FIRST_ORDER_CODE}`} onPress={()=>go(user?'/(tabs)/shop':'/otp-login')} style={n.offer}><View style={{flex:1}}><Text style={n.offerKicker}>NEW HERE?</Text><Text style={n.offerTitle}>{FIRST_ORDER_TEXT} YOUR FIRST ORDER</Text><Text style={n.offerCopy}>Use code at checkout</Text></View><View style={n.offerCode}><Text style={n.offerCodeText}>{FIRST_ORDER_CODE}</Text></View></Pressable>}
+  {offerStrip}
   <FadeUp delay={120}><View style={n.promises}>
    {[['cube-outline','Free shipping'],['refresh-outline','Easy returns'],['cash-outline','Pay on delivery']].map(([ic,t])=><View key={t} style={n.promise}><Ionicons name={ic as any} size={16} color="#0D0D0D"/><Text style={n.promiseT} numberOfLines={1}>{t}</Text></View>)}
   </View></FadeUp>
   <FadeUp delay={200}><View style={s.section}><View style={s.row}><View><Text style={[s.heading,{color:colors.text}]}>New arrivals</Text><Text style={[s.mini,{marginTop:3}]}>JUST LANDED</Text></View><Pressable accessibilityRole="button" accessibilityLabel="See all new arrivals" hitSlop={8} onPress={()=>go('/(tabs)/shop')}><Text style={[s.mini,{color:colors.text}]}>SEE ALL →</Text></Pressable></View>{loading&&!newArrivals.length?<ProductGridSkeleton count={4}/>:<View style={s.grid}>{newArrivals.slice(0,6).map((p:any)=><ProductCard key={`new-${p.id}`} p={p}/>)}</View>}</View></FadeUp>
+  </>}
+  {tab==='offers'&&<>
+  {offerStrip}
   <ProductShelf title="ON SALE" hint="BIGGEST SAVINGS" items={onSale} onSeeAll={()=>go('/(tabs)/shop')}/>
-  <Pressable accessibilityRole="button" accessibilityLabel="Build your look from the collection" onPress={()=>go('/shop-the-look')} style={[s.lookLink,{backgroundColor:colors.surface}]}><View style={{flex:1}}><Text style={[s.lookEyebrow,{color:colors.text}]}>STYLE GUIDE / 01</Text><Text style={[s.lookTitle,{color:colors.text}]}>BUILD YOUR LOOK.</Text><Text style={[s.lookCopy,{color:colors.muted}]}>Start with a piece. Make it your own.</Text></View><View style={[s.lookArrow,{backgroundColor:colors.primary}]}><Ionicons name="arrow-forward" size={20} color="#F4F5F6"/></View></Pressable>
   <View style={n.duo}>
    <Pressable accessibilityRole="button" accessibilityLabel="Explore drops" style={n.duoCard} onPress={()=>go('/deals')}><Ionicons name="flash-outline" size={20} color="#0D0D0D"/><Text style={n.duoT}>Drops</Text><Text style={n.duoS}>Limited & first access</Text></Pressable>
    <Pressable accessibilityRole="button" accessibilityLabel="Open Off Grid Club rewards" style={n.duoCard} onPress={()=>go('/rewards')}><Ionicons name="ribbon-outline" size={20} color="#0D0D0D"/><Text style={n.duoT}>Off Grid Club</Text><Text style={n.duoS}>Earn while you shop</Text></Pressable>
    <Pressable accessibilityRole="button" accessibilityLabel="Browse gift cards" style={n.duoCard} onPress={()=>go('/gift-cards')}><Ionicons name="gift-outline" size={20} color="#0D0D0D"/><Text style={n.duoT}>Gift cards</Text><Text style={n.duoS}>Send a little style</Text></Pressable>
   </View>
+  <FadeUp delay={120}><View style={n.promises}>
+   {[['cube-outline','Free shipping'],['refresh-outline','Easy returns'],['cash-outline','Pay on delivery']].map(([ic,t])=><View key={t} style={n.promise}><Ionicons name={ic as any} size={16} color="#0D0D0D"/><Text style={n.promiseT} numberOfLines={1}>{t}</Text></View>)}
+  </View></FadeUp>
+  </>}
+  {tab==='looks'&&<>
+  <Pressable accessibilityRole="button" accessibilityLabel="Build your look from the collection" onPress={()=>go('/shop-the-look')} style={[s.lookLink,{backgroundColor:colors.surface}]}><View style={{flex:1}}><Text style={[s.lookEyebrow,{color:colors.text}]}>STYLE GUIDE / 01</Text><Text style={[s.lookTitle,{color:colors.text}]}>BUILD YOUR LOOK.</Text><Text style={[s.lookCopy,{color:colors.muted}]}>Start with a piece. Make it your own.</Text></View><View style={[s.lookArrow,{backgroundColor:colors.primary}]}><Ionicons name="arrow-forward" size={20} color="#F4F5F6"/></View></Pressable>
   {recommended.length>0&&<View style={[s.section]}><View style={[s.row]}><Text style={[s.heading,{color:colors.text}]}>Curated for you</Text><Pressable accessibilityRole="button" accessibilityLabel="See all picks for you" hitSlop={8} onPress={()=>go('/for-you')}><Text style={[s.mini,{color:colors.text}]}>SEE ALL →</Text></Pressable></View><View style={[s.grid]}>{recommended.map(p=><ProductCard key={`recommended-${p.id}`} p={p}/>)}</View></View>}
   {recentlyViewed.length>0&&<View style={[s.section]}><View style={[s.row]}><Text style={[s.heading,{color:colors.text}]}>Recently viewed</Text><Text style={[s.mini,{color:colors.text}]}>PICK UP WHERE YOU LEFT OFF</Text></View><View style={[s.grid]}>{recentlyViewed.map(p=><ProductCard key={`recent-${p.id}`} p={p}/>)}</View></View>}
+  </>}
+  </FadeUp>
     <View style={s.news}><Text style={[s.mini,{color:'#59626A'}]}>STAY IN THE LOOP</Text><Text style={n.newsH}>Don't miss the drop.</Text><View style={s.newsRow}><TextInput value={email} onChangeText={t=>{setEmail(t);if(nl!=='idle')setNl('idle')}} placeholder="YOUR EMAIL" placeholderTextColor="#59626A" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} accessibilityLabel="Email address" style={s.newsInput} onSubmitEditing={subscribe}/><Pressable accessibilityRole="button" accessibilityLabel="Subscribe" onPress={subscribe} disabled={nl==='loading'} style={s.newsBtn}>{nl==='loading'?<ActivityIndicator color="#F4F6F7"/>:<Ionicons name="arrow-forward" size={18} color="#F4F6F7"/>}</Pressable></View>{nl==='ok'&&<Text style={s.newsMsg}>YOU'RE ON THE LIST.</Text>}{nl==='err'&&<Text style={s.newsMsg}>ENTER A VALID EMAIL AND TRY AGAIN.</Text>}</View>
  </ScrollScene>
 }
@@ -90,12 +104,21 @@ const s=StyleSheet.create({page:{backgroundColor:'#E9EBED'},duo:{height:250,bord
 const n=StyleSheet.create({
  top:{paddingHorizontal:22,paddingTop:54,paddingBottom:16,flexDirection:'row',alignItems:'center',gap:10},
  hello:{fontFamily:'DMSans-Regular',fontSize:12,marginBottom:2},
- iconBtn:{width:42,height:42,borderRadius:21,backgroundColor:'#F4F5F6',borderWidth:1,borderColor:'#D5D9DC',alignItems:'center',justifyContent:'center'},
+ iconBtn:{width:42,height:42,borderRadius:21,backgroundColor:'rgba(255,255,255,.58)',borderWidth:1,borderColor:'rgba(255,255,255,.9)',shadowColor:'#1B2A33',shadowOpacity:.08,shadowRadius:14,shadowOffset:{width:0,height:6},alignItems:'center',justifyContent:'center'},
  badge:{position:'absolute',top:-3,right:-3,minWidth:17,height:17,borderRadius:9,backgroundColor:'#0D0D0D',alignItems:'center',justifyContent:'center',paddingHorizontal:4},
  badgeText:{fontFamily:'SpaceGrotesk-Bold',fontSize:9,color:'#F4F5F6'},
- search:{marginHorizontal:22,marginBottom:20,borderRadius:26,height:52,paddingLeft:16,paddingRight:6,flexDirection:'row',alignItems:'center',gap:10,backgroundColor:'#F4F5F6',borderWidth:1,borderColor:'#D5D9DC'},
+ search:{marginHorizontal:22,marginBottom:20,borderRadius:26,height:52,paddingLeft:16,paddingRight:6,flexDirection:'row',alignItems:'center',gap:10,backgroundColor:'rgba(255,255,255,.58)',borderWidth:1,borderColor:'rgba(255,255,255,.9)',shadowColor:'#1B2A33',shadowOpacity:.08,shadowRadius:14,shadowOffset:{width:0,height:6}},
  searchText:{flex:1,fontFamily:'DMSans-Regular',fontSize:13,color:'#59626A'},
  searchTune:{width:40,height:40,borderRadius:20,backgroundColor:'#0D0D0D',alignItems:'center',justifyContent:'center'},
+ blobWrap:{position:'absolute',top:0,left:0,right:0,height:560,overflow:'hidden'},
+ chips:{paddingHorizontal:22,gap:8},
+ chip:{borderRadius:999,paddingVertical:10,paddingHorizontal:16,backgroundColor:'rgba(255,255,255,.58)',borderWidth:1,borderColor:'rgba(255,255,255,.9)',shadowColor:'#1B2A33',shadowOpacity:.08,shadowRadius:14,shadowOffset:{width:0,height:6}},
+ chipOn:{backgroundColor:'#0D0D0D',borderColor:'#0D0D0D'},
+ chipT:{fontFamily:'SpaceGrotesk-Bold',fontSize:10,letterSpacing:.8,color:'#0D0D0D'},
+ seg:{flexDirection:'row',marginHorizontal:22,marginBottom:16,padding:5,borderRadius:999,backgroundColor:'rgba(255,255,255,.58)',borderWidth:1,borderColor:'rgba(255,255,255,.9)',shadowColor:'#1B2A33',shadowOpacity:.08,shadowRadius:14,shadowOffset:{width:0,height:6}},
+ segBtn:{flex:1,height:42,borderRadius:999,alignItems:'center',justifyContent:'center'},
+ segOn:{backgroundColor:'#0D0D0D'},
+ segT:{fontFamily:'SpaceGrotesk-Bold',fontSize:11,letterSpacing:1,color:'#0D0D0D'},
  cats:{paddingHorizontal:22,gap:16},
  cat:{alignItems:'center',width:68},
  catCircle:{width:64,height:64,borderRadius:32,overflow:'hidden',backgroundColor:'#DDE0E3',alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:'#D5D9DC'},
@@ -109,23 +132,23 @@ const n=StyleSheet.create({
  heroCopy:{fontFamily:'DMSans-Regular',fontSize:12,color:'#454D52',marginTop:6},
  heroBtn:{alignSelf:'flex-start',marginTop:12,flexDirection:'row',alignItems:'center',gap:8,backgroundColor:'#0D0D0D',borderRadius:999,paddingVertical:11,paddingHorizontal:16},
  heroBtnText:{fontFamily:'SpaceGrotesk-Bold',fontSize:9,letterSpacing:1.1,color:'#F4F5F6'},
- offer:{marginHorizontal:22,marginBottom:12,backgroundColor:'#0D0D0D',borderRadius:24,padding:18,flexDirection:'row',alignItems:'center',gap:12},
+ offer:{marginHorizontal:22,marginBottom:12,backgroundColor:'rgba(13,13,13,.88)',borderWidth:1,borderColor:'rgba(255,255,255,.18)',borderRadius:24,padding:18,flexDirection:'row',alignItems:'center',gap:12},
  offerKicker:{fontFamily:'SpaceGrotesk-Bold',fontSize:8,letterSpacing:1.4,color:'#C6FF3D'},
  offerTitle:{fontFamily:'SpaceGrotesk-Bold',fontSize:18,letterSpacing:-.5,color:'#F4F5F6',marginTop:4},
  offerCopy:{fontFamily:'DMSans-Regular',fontSize:11,color:'#A9B0B5',marginTop:3},
  offerCode:{backgroundColor:'#C6FF3D',borderRadius:999,paddingVertical:10,paddingHorizontal:14},
  offerCodeText:{fontFamily:'SpaceGrotesk-Bold',fontSize:11,letterSpacing:1,color:'#0D0D0D'},
- bagCard:{marginHorizontal:22,marginBottom:14,padding:12,borderRadius:24,backgroundColor:'#F4F5F6',borderWidth:1,borderColor:'#D5D9DC',flexDirection:'row',alignItems:'center',gap:12},
+ bagCard:{marginHorizontal:22,marginBottom:14,padding:12,borderRadius:24,backgroundColor:'rgba(255,255,255,.58)',borderWidth:1,borderColor:'rgba(255,255,255,.9)',shadowColor:'#1B2A33',shadowOpacity:.08,shadowRadius:14,shadowOffset:{width:0,height:6},flexDirection:'row',alignItems:'center',gap:12},
  bagThumb:{width:48,height:58,borderRadius:14,overflow:'hidden',backgroundColor:'#DDE0E3'},
  bagTitle:{fontFamily:'SpaceGrotesk-Bold',fontSize:13,color:'#0D0D0D'},
  bagSub:{fontFamily:'DMSans-Regular',fontSize:11,color:'#59626A',marginTop:3},
  bagGo:{width:36,height:36,borderRadius:18,backgroundColor:'#C6FF3D',alignItems:'center',justifyContent:'center'},
  promises:{flexDirection:'row',gap:8,marginHorizontal:22,marginBottom:8},
- promise:{flex:1,backgroundColor:'#F4F5F6',borderRadius:999,paddingVertical:11,paddingHorizontal:8,borderWidth:1,borderColor:'#D5D9DC',flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6},
+ promise:{flex:1,backgroundColor:'rgba(255,255,255,.58)',borderWidth:1,borderColor:'rgba(255,255,255,.9)',shadowColor:'#1B2A33',shadowOpacity:.08,shadowRadius:14,shadowOffset:{width:0,height:6},borderRadius:999,paddingVertical:11,paddingHorizontal:8,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6},
  promiseT:{fontFamily:'SpaceGrotesk-Bold',fontSize:9,color:'#0D0D0D'},
  promiseS:{fontFamily:'DMSans-Regular',fontSize:9,color:'#59626A'},
  duo:{flexDirection:'row',gap:8,marginHorizontal:22,marginBottom:24},
- duoCard:{flex:1,backgroundColor:'#F4F5F6',borderRadius:20,padding:14,borderWidth:1,borderColor:'#D5D9DC',gap:3},
+ duoCard:{flex:1,backgroundColor:'rgba(255,255,255,.58)',borderWidth:1,borderColor:'rgba(255,255,255,.9)',shadowColor:'#1B2A33',shadowOpacity:.08,shadowRadius:14,shadowOffset:{width:0,height:6},borderRadius:20,padding:14,gap:3},
  duoT:{fontFamily:'SpaceGrotesk-Bold',fontSize:12,color:'#0D0D0D',marginTop:6},
  duoS:{fontFamily:'DMSans-Regular',fontSize:9,color:'#59626A'},
  newsH:{fontFamily:'SpaceGrotesk-Bold',fontSize:28,lineHeight:30,letterSpacing:-1,color:'#0D0D0D',marginTop:8,marginBottom:14},
