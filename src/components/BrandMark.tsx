@@ -21,10 +21,9 @@ export default function BrandMark({size=30,color='#111',depth=false}:{size?:numb
   <Text style={[s.the,{color,fontSize:Math.round(size*0.3),letterSpacing:size*0.2,marginLeft:size*0.08}]}>THE</Text>
   <Extruded size={size} color={color}/>
  </View>
- return <View accessible accessibilityRole="header" accessibilityLabel="The Off Grid" style={[s.wrap,{flexDirection:'row',alignItems:'center',gap:size*0.2}]}>
-  <Text allowFontScaling={false} style={[s.the,{color,fontSize:Math.round(size*0.42),letterSpacing:size*0.12}]}>THE</Text>
-  <Text numberOfLines={1} allowFontScaling={false} style={[s.word,{color,fontSize:size*0.9,lineHeight:Math.round(size*1.05),letterSpacing:-size*0.03,marginTop:0}]}>OFF</Text>
-  <View style={{backgroundColor:'#C6FF3D',borderRadius:size*0.32,paddingHorizontal:size*0.28,paddingVertical:size*0.06}}><Text numberOfLines={1} allowFontScaling={false} style={[s.word,{color:'#0D0D0D',fontSize:size*0.9,lineHeight:Math.round(size*1.05),letterSpacing:-size*0.03,marginTop:0}]}>GRID</Text></View>
+ return <View accessible accessibilityRole="header" accessibilityLabel="The Off Grid" style={s.wrap}>
+  <Text numberOfLines={1} allowFontScaling={false} style={[s.word,{color,fontSize:size*0.78,lineHeight:Math.round(size*1.0),letterSpacing:size*0.14,marginTop:0}]}>THE OFF GRID</Text>
+  <View style={{height:Math.max(2,size*0.09),backgroundColor:color,marginTop:size*0.1,width:'100%'}}/>
  </View>
 }
 const s=StyleSheet.create({
