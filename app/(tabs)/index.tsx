@@ -60,9 +60,9 @@ export default function Home(){ crumb('home:screen');
     <BrandMark size={26} color={colors.text}/>
    </View>
    <Pressable accessibilityRole="button" accessibilityLabel="Notifications" hitSlop={8} style={n.iconBtn} onPress={()=>go('/notifications')}><Ionicons name="notifications-outline" size={21} color="#0D0D0D"/></Pressable>
+   <Pressable accessibilityRole="button" accessibilityLabel="Search the collection" hitSlop={8} style={n.iconBtn} onPress={()=>go('/(tabs)/shop')}><Ionicons name="search" size={20} color="#0D0D0D"/></Pressable>
    <Pressable accessibilityRole="button" accessibilityLabel="Shopping bag" hitSlop={8} style={n.iconBtn} onPress={()=>go('/(tabs)/cart')}><Ionicons name="bag-outline" size={21} color="#0D0D0D"/>{cart.length>0&&<View style={n.badge}><Text style={n.badgeText}>{cart.length>9?'9+':cart.length}</Text></View>}</Pressable>
   </View>
-  <Pressable accessibilityRole="button" accessibilityLabel="Search the collection" style={n.search} onPress={()=>go('/(tabs)/shop')}><Ionicons name="search" size={18} color="#59626A"/><Text style={n.searchText}>Search tees, hoodies, jackets…</Text><View style={n.searchTune}><Ionicons name="options-outline" size={16} color="#F4F5F6"/></View></Pressable>
   <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={n.chips} style={{marginBottom:14}}>
    <Pressable accessibilityRole="button" accessibilityLabel="Shop everything" style={[n.chip,n.chipOn]} onPress={()=>go('/(tabs)/shop')}><Text style={[n.chipT,{color:'#C6FF3D'}]}>ALL</Text></Pressable>
    {QUICK_CATS.map(c=><Pressable key={c} accessibilityRole="button" accessibilityLabel={`Shop ${c.toLowerCase()}`} style={({pressed})=>[n.chip,pressed&&{transform:[{scale:.94}]}]} onPress={()=>go(`/(tabs)/shop?cat=${encodeURIComponent(c)}`)}><Text style={n.chipT}>{c}</Text></Pressable>)}
