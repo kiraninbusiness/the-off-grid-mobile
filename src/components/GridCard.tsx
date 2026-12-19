@@ -60,8 +60,8 @@ const s=StyleSheet.create({
  plus:{position:'absolute',right:8,width:44,height:44,backgroundColor:'rgba(255,255,255,.94)',alignItems:'center',justifyContent:'center'},
  sold:{position:'absolute',bottom:0,left:0,right:0,paddingVertical:9,backgroundColor:'rgba(17,17,17,.92)'},soldT:{fontFamily:'SpaceGrotesk-Bold',color:'#FFFFFF',fontSize:9,textAlign:'center',letterSpacing:1.2},
  info:{paddingHorizontal:12,paddingTop:11},
- name:{fontFamily:'DMSans-Regular',fontSize:13,letterSpacing:1,color:'#0D0D0D',textTransform:'uppercase'},
+ name:{fontFamily:'DMSans-Regular',fontSize:12,letterSpacing:1.1,color:'#0D0D0D',textTransform:'uppercase'},
  priceRow:{flexDirection:'row',alignItems:'baseline',gap:8,marginTop:5},
- price:{fontFamily:'SpaceGrotesk-Bold',fontSize:15,color:'#0D0D0D'},old:{fontFamily:'DMSans-Regular',fontSize:13,color:'#8A9096',textDecorationLine:'line-through'},
+ price:{fontFamily:'SpaceGrotesk-Bold',fontSize:14,color:'#0D0D0D'},old:{fontFamily:'DMSans-Regular',fontSize:13,color:'#8A9096',textDecorationLine:'line-through'},
  best:{fontFamily:'SpaceGrotesk-Bold',fontSize:13,color:'#0A7A2F',marginTop:4},
 });
