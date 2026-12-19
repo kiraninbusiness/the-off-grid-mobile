@@ -40,6 +40,7 @@ function GridCard({p,welcomePct=0}:{p:any,welcomePct?:number}){
   <Pressable accessibilityRole="button" accessibilityLabel={`${p.name||'Product'}, ${money(price)}`} onPress={open}>
    <View ref={mediaRef} collapsable={false} style={[s.media,{width:w,height:w*1.25}]}>
     <Image source={{uri}} style={StyleSheet.absoluteFill} contentFit="contain" transition={160} cachePolicy="memory-disk"/>
+    {(()=>{const q=Number(p.stock_quantity??p.inventory??p.stockCount??p.stock);const pct=hasOld&&Number(old)>Number(price)?Math.round((Number(old)-Number(price))/Number(old)*100):0;const label=ok===false?'':pct>0?`-${pct}%`:(Number.isFinite(q)&&q>0&&q<=3?`ONLY ${q} LEFT`:'');return label?<View style={[s.badge,pct>0?null:s.badgeLow]} pointerEvents="none"><Text style={[s.badgeT,pct>0?null:s.badgeTLow]}>{label}</Text></View>:null})()}
     {ok===false&&<View style={s.sold}><Text style={s.soldT}>SOLD OUT</Text></View>}
     {dots>1&&<View style={s.dots} pointerEvents="none">{Array.from({length:dots}).map((_,i)=><View key={i} style={[s.dot,i===0&&s.dotOn]}/>)}</View>}
    </View>
@@ -55,6 +56,7 @@ function GridCard({p,welcomePct=0}:{p:any,welcomePct?:number}){
 export default memo(GridCard);
 const s=StyleSheet.create({
  media:{backgroundColor:'#F2F3F4',overflow:'hidden'},
+ badge:{position:'absolute',top:8,left:8,backgroundColor:'#C6FF3D',paddingHorizontal:7,paddingVertical:4},badgeLow:{backgroundColor:'#0D0D0D'},badgeT:{fontFamily:'SpaceGrotesk-Bold',fontSize:9,letterSpacing:.8,color:'#0D0D0D'},badgeTLow:{color:'#FFFFFF'},
  dots:{position:'absolute',bottom:10,alignSelf:'center',flexDirection:'row',gap:5},
  dot:{width:6,height:6,backgroundColor:'rgba(255,255,255,.55)'},dotOn:{backgroundColor:'#FFFFFF'},
  plus:{position:'absolute',right:8,width:36,height:36,backgroundColor:'rgba(255,255,255,.94)',alignItems:'center',justifyContent:'center'},
