@@ -76,7 +76,7 @@ export default function Home(){ crumb('home:screen');
   <FadeUp delay={120}><View style={n.promises}>
    {[['cube-outline','Free shipping'],['refresh-outline','Easy returns'],['cash-outline','Pay on delivery']].map(([ic,t])=><View key={t} style={n.promise}><Ionicons name={ic as any} size={16} color="#0D0D0D"/><Text style={n.promiseT} numberOfLines={1}>{t}</Text></View>)}
   </View></FadeUp>
-  <View style={n.tilesRow}><Text style={n.tilesH}>Shop by category</Text><Pressable accessibilityRole="button" accessibilityLabel="See all categories" hitSlop={8} onPress={()=>go('/categories')}><Text style={s.mini}>SEE ALL →</Text></Pressable></View>
+  <View style={n.tilesRow}><Text style={n.tilesH}>Shop by category</Text><Pressable accessibilityRole="button" accessibilityLabel="See all categories" hitSlop={8} onPress={()=>go('/(tabs)/categories')}><Text style={s.mini}>SEE ALL →</Text></Pressable></View>
   <View style={n.tiles}>{catPics.slice(0,4).map(({c,img})=><Pressable key={c} accessibilityRole="button" accessibilityLabel={`Shop ${c.toLowerCase()}`} onPress={()=>go(`/(tabs)/shop?cat=${encodeURIComponent(c)}`)} style={({pressed})=>[n.tile,pressed&&{transform:[{scale:.97}]}]}>{!!img&&<Image source={{uri:img}} style={StyleSheet.absoluteFill} resizeMode="cover"/>}<View style={n.tileShade}/><Text style={n.tileT}>{c}</Text></Pressable>)}</View>
   <FadeUp delay={200}><View style={s.section}><View style={s.row}><View><Text style={[s.heading,{color:colors.text}]}>New arrivals</Text><Text style={[s.mini,{marginTop:3}]}>JUST LANDED</Text></View><Pressable accessibilityRole="button" accessibilityLabel="See all new arrivals" hitSlop={8} onPress={()=>go('/(tabs)/shop')}><Text style={[s.mini,{color:colors.text}]}>SEE ALL →</Text></Pressable></View>{loading&&!newArrivals.length?<ProductGridSkeleton count={4}/>:<View style={s.grid}>{newArrivals.slice(0,6).map((p:any)=><ProductCard key={`new-${p.id}`} p={p}/>)}</View>}</View></FadeUp>
   </>}
@@ -93,6 +93,7 @@ export default function Home(){ crumb('home:screen');
   </View></FadeUp>
   </>}
   {tab==='looks'&&<>
+  <Pressable accessibilityRole="button" accessibilityLabel="Open your style space" onPress={()=>go('/(tabs)/style')} style={n.styleCard}><View style={n.styleIc}><Ionicons name="sparkles" size={18} color="#0D0D0D"/></View><View style={{flex:1}}><Text style={n.bagTitle}>Your style space</Text><Text style={n.bagSub}>Get styled by The Off Grid</Text></View><Ionicons name="chevron-forward" size={18} color="#0D0D0D"/></Pressable>
   <Pressable accessibilityRole="button" accessibilityLabel="Build your look from the collection" onPress={()=>go('/shop-the-look')} style={[s.lookLink,{backgroundColor:colors.surface}]}><View style={{flex:1}}><Text style={[s.lookEyebrow,{color:colors.text}]}>STYLE GUIDE / 01</Text><Text style={[s.lookTitle,{color:colors.text}]}>BUILD YOUR LOOK.</Text><Text style={[s.lookCopy,{color:colors.muted}]}>Start with a piece. Make it your own.</Text></View><View style={[s.lookArrow,{backgroundColor:colors.primary}]}><Ionicons name="arrow-forward" size={20} color="#F4F5F6"/></View></Pressable>
   {recommended.length>0&&<View style={[s.section]}><View style={[s.row]}><Text style={[s.heading,{color:colors.text}]}>Curated for you</Text><Pressable accessibilityRole="button" accessibilityLabel="See all picks for you" hitSlop={8} onPress={()=>go('/for-you')}><Text style={[s.mini,{color:colors.text}]}>SEE ALL →</Text></Pressable></View><View style={[s.grid]}>{recommended.map(p=><ProductCard key={`recommended-${p.id}`} p={p}/>)}</View></View>}
   {recentlyViewed.length>0&&<View style={[s.section]}><View style={[s.row]}><Text style={[s.heading,{color:colors.text}]}>Recently viewed</Text><Text style={[s.mini,{color:colors.text}]}>PICK UP WHERE YOU LEFT OFF</Text></View><View style={[s.grid]}>{recentlyViewed.map(p=><ProductCard key={`recent-${p.id}`} p={p}/>)}</View></View>}
@@ -121,6 +122,8 @@ const n=StyleSheet.create({
  segBtn:{flex:1,height:42,borderRadius:999,alignItems:'center',justifyContent:'center'},
  segOn:{backgroundColor:'#0D0D0D'},
  segT:{fontFamily:'SpaceGrotesk-Bold',fontSize:11,letterSpacing:1,color:'#0D0D0D'},
+ styleCard:{marginHorizontal:22,marginBottom:14,padding:14,borderRadius:24,flexDirection:'row',alignItems:'center',gap:12,backgroundColor:'rgba(255,255,255,.58)',borderWidth:1,borderColor:'rgba(255,255,255,.9)'},
+ styleIc:{width:38,height:38,borderRadius:19,backgroundColor:'#C6FF3D',alignItems:'center',justifyContent:'center'},
  tilesRow:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginHorizontal:22,marginBottom:12},
  tilesH:{fontFamily:'SpaceGrotesk-Bold',fontSize:20,letterSpacing:-.6,color:'#0D0D0D'},
  tiles:{flexDirection:'row',flexWrap:'wrap',gap:10,marginHorizontal:22,marginBottom:26},

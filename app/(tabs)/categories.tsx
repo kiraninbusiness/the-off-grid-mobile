@@ -2,7 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {ScrollView,View,Text,StyleSheet,Pressable,Image} from 'react-native';
 import {useRouter} from 'expo-router';
 import {Ionicons} from '@expo/vector-icons';
-import {api,listFrom} from '../src/lib/api';
+import {api,listFrom} from '../../src/lib/api';
 
 const CATS=['T-SHIRTS','SHIRTS','HOODIES','JACKETS','BOTTOMS','FOOTWEAR','ACCESSORIES'];
 const keyOf=(c:string)=>c.replace(/[^A-Z]/g,'').slice(0,4);
@@ -19,13 +19,13 @@ export default function Categories(){
   <View style={s.go}><Ionicons name="arrow-forward" size={14} color="#0D0D0D"/></View>
  </Pressable>};
  return <ScrollView style={s.page} contentContainerStyle={{padding:22,paddingTop:58,paddingBottom:40}} showsVerticalScrollIndicator={false}>
-  <View style={s.top}><Pressable accessibilityRole="button" accessibilityLabel="Go back" hitSlop={10} onPress={()=>r.back()} style={s.back}><Ionicons name="arrow-back" size={20} color="#0D0D0D"/></Pressable><View><Text style={s.eyebrow}>THE OFF GRID</Text><Text style={s.title}>Categories</Text></View></View>
+  <View style={s.top}><View><Text style={s.eyebrow}>THE OFF GRID</Text><Text style={s.title}>Categories</Text></View></View>
   <View style={s.grid}>{tile(null,true)}{CATS.map(c=>tile(c))}</View>
  </ScrollView>
 }
 const s=StyleSheet.create({
  page:{flex:1,backgroundColor:'#E9EBED'},
- top:{flexDirection:'row',alignItems:'center',gap:14,marginBottom:20},
+ top:{marginBottom:20},
  back:{width:42,height:42,borderRadius:21,alignItems:'center',justifyContent:'center',backgroundColor:'rgba(255,255,255,.58)',borderWidth:1,borderColor:'rgba(255,255,255,.9)'},
  eyebrow:{fontFamily:'DMSans-Regular',fontSize:9,letterSpacing:1.5,color:'#59626A'},
  title:{fontFamily:'SpaceGrotesk-Bold',fontSize:30,letterSpacing:-1.2,color:'#0D0D0D'},
