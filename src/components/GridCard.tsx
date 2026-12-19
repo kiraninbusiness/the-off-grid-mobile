@@ -9,7 +9,7 @@ import {flyToBag} from '../lib/flyBus';
 
 const money=(v:any)=>`₹${Number(v||0).toLocaleString('en-IN')}`;
 const FALLBACK='https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80';
-const GAP=6;
+const GAP=8,PAD=10;
 function stockOk(p:any):boolean|null{
  const q=p.stock_quantity??p.inventory??p.stockCount??p.stock;
  if(typeof q==='number'&&Number.isFinite(q))return q>0;
@@ -20,7 +20,7 @@ function stockOk(p:any):boolean|null{
 // Edge-to-edge catalogue tile: tall photo with dots, "+" quick add, name, price, strike-through and an optional first-order price line.
 function GridCard({p,welcomePct=0}:{p:any,welcomePct?:number}){
  const r=useRouter();const {add}=useStore();const {width}=useWindowDimensions();
- const w=(width-GAP)/2;const mediaRef=useRef<View>(null);
+ const w=(width-GAP-PAD*2)/2;const mediaRef=useRef<View>(null);
  const imgs:string[]=(Array.isArray(p.images)?p.images:[]).filter(Boolean);
  const uri=p.image||imgs[0]||FALLBACK;
  const dots=Math.min(4,new Set([uri,...imgs]).size);
@@ -36,15 +36,15 @@ function GridCard({p,welcomePct=0}:{p:any,welcomePct?:number}){
   if(!ok)return;
   try{await add(p);tapSuccess();mediaRef.current?.measureInWindow((x,y,ww,h)=>{if(ww>0&&h>0)flyToBag({uri,x,y,w:ww,h})})}catch{open()}
  },[multi,ok,open,add,p,uri]);
- return <View style={{width:w,marginBottom:14,alignSelf:'flex-start'}}>
+ return <View style={{width:w,marginBottom:12,alignSelf:'flex-start'}}>
   <Pressable accessibilityRole="button" accessibilityLabel={`${p.name||'Product'}, ${money(price)}`} onPress={open}>
-   <View ref={mediaRef} collapsable={false} style={[s.media,{width:w,height:w*1.5}]}>
-    <Image source={{uri}} style={StyleSheet.absoluteFill} contentFit="cover" transition={160} cachePolicy="memory-disk"/>
+   <View ref={mediaRef} collapsable={false} style={[s.media,{width:w,height:w*1.25}]}>
+    <Image source={{uri}} style={StyleSheet.absoluteFill} contentFit="contain" transition={160} cachePolicy="memory-disk"/>
     {ok===false&&<View style={s.sold}><Text style={s.soldT}>SOLD OUT</Text></View>}
     {dots>1&&<View style={s.dots} pointerEvents="none">{Array.from({length:dots}).map((_,i)=><View key={i} style={[s.dot,i===0&&s.dotOn]}/>)}</View>}
    </View>
   </Pressable>
-  {ok!==false&&<Pressable accessibilityRole="button" accessibilityLabel={`${multi?'Choose options for':'Quick add'} ${p.name||'product'}`} hitSlop={6} onPress={quick} style={({pressed})=>[s.plus,{top:w*1.5-52},pressed&&{opacity:.7}]}><Ionicons name="add" size={26} color="#0D0D0D"/></Pressable>}
+  {ok!==false&&<Pressable accessibilityRole="button" accessibilityLabel={`${multi?'Choose options for':'Quick add'} ${p.name||'product'}`} hitSlop={6} onPress={quick} style={({pressed})=>[s.plus,{top:w*1.25-44},pressed&&{opacity:.7}]}><Ionicons name="add" size={22} color="#0D0D0D"/></Pressable>}
   <Pressable onPress={open} style={s.info}>
    <Text style={s.name} numberOfLines={1}>{p.name||'Untitled product'}</Text>
    <View style={s.priceRow}><Text style={s.price}>{money(price)}</Text>{hasOld&&<Text style={s.old}>{money(old)}</Text>}</View>
@@ -54,14 +54,14 @@ function GridCard({p,welcomePct=0}:{p:any,welcomePct?:number}){
 }
 export default memo(GridCard);
 const s=StyleSheet.create({
- media:{backgroundColor:'#DDE0E3',overflow:'hidden'},
+ media:{backgroundColor:'#F2F3F4',overflow:'hidden'},
  dots:{position:'absolute',bottom:10,alignSelf:'center',flexDirection:'row',gap:5},
  dot:{width:6,height:6,backgroundColor:'rgba(255,255,255,.55)'},dotOn:{backgroundColor:'#FFFFFF'},
- plus:{position:'absolute',right:8,width:42,height:42,backgroundColor:'rgba(255,255,255,.94)',alignItems:'center',justifyContent:'center'},
+ plus:{position:'absolute',right:8,width:36,height:36,backgroundColor:'rgba(255,255,255,.94)',alignItems:'center',justifyContent:'center'},
  sold:{position:'absolute',bottom:0,left:0,right:0,paddingVertical:9,backgroundColor:'rgba(17,17,17,.92)'},soldT:{fontFamily:'SpaceGrotesk-Bold',color:'#FFFFFF',fontSize:9,textAlign:'center',letterSpacing:1.2},
- info:{paddingHorizontal:6,paddingTop:12,height:92,overflow:'hidden'},
- name:{fontFamily:'DMSans-Regular',fontSize:14,letterSpacing:1.3,color:'#0D0D0D',textTransform:'uppercase'},
- priceRow:{flexDirection:'row',alignItems:'baseline',gap:8,marginTop:6,height:22},
- price:{fontFamily:'SpaceGrotesk-Bold',fontSize:16,color:'#0D0D0D'},old:{fontFamily:'DMSans-Regular',fontSize:14,color:'#8A9096',textDecorationLine:'line-through'},
- best:{fontFamily:'DMSans-Regular',fontSize:15,color:'#0A7A2F',marginTop:4,height:20},
+ info:{paddingHorizontal:6,paddingTop:12,height:78,overflow:'hidden'},
+ name:{fontFamily:'DMSans-Regular',fontSize:12,letterSpacing:1.1,color:'#0D0D0D',textTransform:'uppercase'},
+ priceRow:{flexDirection:'row',alignItems:'baseline',gap:8,marginTop:6,height:20},
+ price:{fontFamily:'SpaceGrotesk-Bold',fontSize:14,color:'#0D0D0D'},old:{fontFamily:'DMSans-Regular',fontSize:12,color:'#8A9096',textDecorationLine:'line-through'},
+ best:{fontFamily:'DMSans-Regular',fontSize:12.5,color:'#0A7A2F',marginTop:2,height:18},
 });
