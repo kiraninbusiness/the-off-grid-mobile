@@ -64,35 +64,22 @@ export default function Home(){ crumb('home:screen');
    <Pressable accessibilityRole="button" accessibilityLabel="Shopping bag" hitSlop={8} style={n.iconBtn} onPress={()=>go('/(tabs)/cart')}><Ionicons name="bag-outline" size={21} color="#0D0D0D"/>{cart.length>0&&<View style={n.badge}><Text style={n.badgeText}>{cart.length>9?'9+':cart.length}</Text></View>}</Pressable>
   </View>
   {cart.length>0&&<Pressable accessibilityRole="button" accessibilityLabel={`Your bag has ${cart.length} items. Open bag`} onPress={()=>go('/(tabs)/cart')} style={n.bagCard}><View style={n.bagThumb}>{!!cart[0]?.image&&<Image source={{uri:String(cart[0].image)}} style={{width:'100%',height:'100%'}} resizeMode="cover"/>}</View><View style={{flex:1}}><Text style={n.bagTitle}>Your bag is waiting</Text><Text style={n.bagSub} numberOfLines={1}>{cart.length} item{cart.length>1?'s':''} · {cart[0]?.name||'pick up where you left off'}</Text></View><View style={n.bagGo}><Ionicons name="arrow-forward" size={16} color="#0D0D0D"/></View></Pressable>}
-  <View style={n.seg}>{([['drops','DROPS'],['offers','OFFERS'],['looks','LOOKS']] as const).map(([k,t])=><Pressable key={k} accessibilityRole="tab" accessibilityState={{selected:tab===k}} accessibilityLabel={t} onPress={()=>setTab(k)} style={[n.segBtn,tab===k&&n.segOn]}><Text style={[n.segT,tab===k&&{color:'#C6FF3D'}]}>{t}</Text></Pressable>)}</View>
-  <FadeUp key={tab}>
-  {tab==='drops'&&<>
   <HeroCard slides={heroSlides}/>
   {offerStrip}
   <FadeUp delay={120}><View style={n.promises}>
    {[['cube-outline','Free shipping'],['refresh-outline','Easy returns'],['cash-outline','Pay on delivery']].map(([ic,t])=><View key={t} style={n.promise}><Ionicons name={ic as any} size={16} color="#0D0D0D"/><Text style={n.promiseT} numberOfLines={1}>{t}</Text></View>)}
   </View></FadeUp>
   <FadeUp delay={200}><View style={s.section}><View style={s.row}><View><Text style={[s.heading,{color:colors.text}]}>New arrivals</Text><Text style={[s.mini,{marginTop:3}]}>JUST LANDED</Text></View><Pressable accessibilityRole="button" accessibilityLabel="See all new arrivals" hitSlop={8} onPress={()=>go('/(tabs)/shop')}><Text style={[s.mini,{color:colors.text}]}>SEE ALL →</Text></Pressable></View>{loading&&!newArrivals.length?<ProductGridSkeleton count={4}/>:<View style={s.grid}>{newArrivals.slice(0,6).map((p:any)=><ProductCard key={`new-${p.id}`} p={p}/>)}</View>}</View></FadeUp>
-  </>}
-  {tab==='offers'&&<>
-  {offerStrip}
   <ProductShelf title="ON SALE" hint="BIGGEST SAVINGS" items={onSale} onSeeAll={()=>go('/(tabs)/shop')}/>
   <View style={n.duo}>
    <Pressable accessibilityRole="button" accessibilityLabel="Explore drops" style={n.duoCard} onPress={()=>go('/deals')}><Ionicons name="flash-outline" size={20} color="#0D0D0D"/><Text style={n.duoT}>Drops</Text><Text style={n.duoS}>Limited & first access</Text></Pressable>
    <Pressable accessibilityRole="button" accessibilityLabel="Open Off Grid Club rewards" style={n.duoCard} onPress={()=>go('/rewards')}><Ionicons name="ribbon-outline" size={20} color="#0D0D0D"/><Text style={n.duoT}>Off Grid Club</Text><Text style={n.duoS}>Earn while you shop</Text></Pressable>
    <Pressable accessibilityRole="button" accessibilityLabel="Browse gift cards" style={n.duoCard} onPress={()=>go('/gift-cards')}><Ionicons name="gift-outline" size={20} color="#0D0D0D"/><Text style={n.duoT}>Gift cards</Text><Text style={n.duoS}>Send a little style</Text></Pressable>
   </View>
-  <FadeUp delay={120}><View style={n.promises}>
-   {[['cube-outline','Free shipping'],['refresh-outline','Easy returns'],['cash-outline','Pay on delivery']].map(([ic,t])=><View key={t} style={n.promise}><Ionicons name={ic as any} size={16} color="#0D0D0D"/><Text style={n.promiseT} numberOfLines={1}>{t}</Text></View>)}
-  </View></FadeUp>
-  </>}
-  {tab==='looks'&&<>
   <Pressable accessibilityRole="button" accessibilityLabel="Open your style space" onPress={()=>go('/(tabs)/style')} style={n.styleCard}><View style={n.styleIc}><Ionicons name="sparkles" size={18} color="#0D0D0D"/></View><View style={{flex:1}}><Text style={n.bagTitle}>Your style space</Text><Text style={n.bagSub}>Get styled by The Off Grid</Text></View><Ionicons name="chevron-forward" size={18} color="#0D0D0D"/></Pressable>
   <Pressable accessibilityRole="button" accessibilityLabel="Build your look from the collection" onPress={()=>go('/shop-the-look')} style={[s.lookLink,{backgroundColor:colors.surface}]}><View style={{flex:1}}><Text style={[s.lookEyebrow,{color:colors.text}]}>STYLE GUIDE / 01</Text><Text style={[s.lookTitle,{color:colors.text}]}>BUILD YOUR LOOK.</Text><Text style={[s.lookCopy,{color:colors.muted}]}>Start with a piece. Make it your own.</Text></View><View style={[s.lookArrow,{backgroundColor:colors.primary}]}><Ionicons name="arrow-forward" size={20} color="#F4F5F6"/></View></Pressable>
   {recommended.length>0&&<View style={[s.section]}><View style={[s.row]}><Text style={[s.heading,{color:colors.text}]}>Curated for you</Text><Pressable accessibilityRole="button" accessibilityLabel="See all picks for you" hitSlop={8} onPress={()=>go('/for-you')}><Text style={[s.mini,{color:colors.text}]}>SEE ALL →</Text></Pressable></View><View style={[s.grid]}>{recommended.map(p=><ProductCard key={`recommended-${p.id}`} p={p}/>)}</View></View>}
   {recentlyViewed.length>0&&<View style={[s.section]}><View style={[s.row]}><Text style={[s.heading,{color:colors.text}]}>Recently viewed</Text><Text style={[s.mini,{color:colors.text}]}>PICK UP WHERE YOU LEFT OFF</Text></View><View style={[s.grid]}>{recentlyViewed.map(p=><ProductCard key={`recent-${p.id}`} p={p}/>)}</View></View>}
-  </>}
-  </FadeUp>
     <View style={s.news}><Text style={[s.mini,{color:'#59626A'}]}>STAY IN THE LOOP</Text><Text style={n.newsH}>Don't miss the drop.</Text><View style={s.newsRow}><TextInput value={email} onChangeText={t=>{setEmail(t);if(nl!=='idle')setNl('idle')}} placeholder="YOUR EMAIL" placeholderTextColor="#59626A" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} accessibilityLabel="Email address" style={s.newsInput} onSubmitEditing={subscribe}/><Pressable accessibilityRole="button" accessibilityLabel="Subscribe" onPress={subscribe} disabled={nl==='loading'} style={s.newsBtn}>{nl==='loading'?<ActivityIndicator color="#F4F6F7"/>:<Ionicons name="arrow-forward" size={18} color="#F4F6F7"/>}</Pressable></View>{nl==='ok'&&<Text style={s.newsMsg}>YOU'RE ON THE LIST.</Text>}{nl==='err'&&<Text style={s.newsMsg}>ENTER A VALID EMAIL AND TRY AGAIN.</Text>}</View>
  </ScrollScene>
 }
