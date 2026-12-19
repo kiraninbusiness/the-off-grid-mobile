@@ -6,8 +6,8 @@ import {FlyItem, onFly} from '../lib/flyBus';
 import {useReducedMotion} from './FX';
 
 // The product photo shrinks into a circle and arcs down to the Bag tab when something is added.
-const TABS = 6;      // home, shop, style, wishlist, bag, profile
-const BAG_TAB = 4;   // zero-based position of the Bag tab
+const TABS = 5;      // home, category, wishlist, bag, profile
+const BAG_TAB = 3;   // zero-based position of the Bag tab
 
 function Flyer({item, onDone}: {item: FlyItem; onDone: () => void}) {
   const {width, height} = useWindowDimensions();

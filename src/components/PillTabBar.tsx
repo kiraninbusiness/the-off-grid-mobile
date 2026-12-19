@@ -29,7 +29,7 @@ export default function PillTabBar({state,descriptors,navigation}:any){
   <View style={t.bar}>
    {state.routes.map((route:any,i:number)=>{
     const {options}=descriptors[route.key];const focused=state.index===i;
-    if(options.href===null||route.name==='style')return null;
+    if(options.href===null||route.name==='style'||route.name==='shop')return null;
     const press=()=>{const e=navigation.emit({type:'tabPress',target:route.key,canPreventDefault:true});if(!focused&&!e.defaultPrevented)navigation.navigate(route.name,route.params)};
     return <Tab key={route.key} name={route.name} focused={focused} badge={route.name==='cart'?cart.length:0} label={String(options.title||route.name)} onPress={press} onLongPress={()=>navigation.emit({type:'tabLongPress',target:route.key})}/>;
    })}
