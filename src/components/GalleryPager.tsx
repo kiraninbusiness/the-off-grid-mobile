@@ -4,8 +4,10 @@ import {Ionicons} from '@expo/vector-icons';
 import {Image} from 'expo-image';
 
 // Swipeable product photos with page dots. Tapping opens the full-screen view.
-export default function GalleryPager({images, active, onChange, onOpen, height = 520}: {images: string[]; active: string; onChange: (uri: string) => void; onOpen: () => void; height?: number}) {
-  const {width} = useWindowDimensions();
+export default function GalleryPager({images, active, onChange, onOpen, height: heightProp}: {images: string[]; active: string; onChange: (uri: string) => void; onOpen: () => void; height?: number}) {
+  const {width: win} = useWindowDimensions();
+  const width = win - 24; // the gallery card has 12px side margins
+  const height = heightProp ?? Math.round(width * 1.25);
   const ref = useRef<ScrollView>(null);
   const activeIndex = Math.max(0, images.indexOf(active));
   const [page, setPage] = useState(activeIndex);
@@ -29,7 +31,7 @@ export default function GalleryPager({images, active, onChange, onOpen, height =
       <ScrollView ref={ref} horizontal pagingEnabled showsHorizontalScrollIndicator={false} onMomentumScrollEnd={onEnd} scrollEventThrottle={16} decelerationRate="fast">
         {images.map((uri, i) => (
           <Pressable key={`${uri}-${i}`} onPress={onOpen} accessibilityRole="button" accessibilityLabel={`Product image ${i + 1} of ${images.length}. Open full screen`}>
-            <Image source={{uri}} style={{width, height}} contentFit="cover" transition={150} cachePolicy="memory-disk" />
+            <Image source={{uri}} style={{width, height}} contentFit="contain" transition={150} cachePolicy="memory-disk" />
           </Pressable>
         ))}
       </ScrollView>
