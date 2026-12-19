@@ -76,7 +76,7 @@ export default function Home(){ crumb('home:screen');
   <FadeUp delay={120}><View style={n.promises}>
    {[['cube-outline','Free shipping'],['refresh-outline','Easy returns'],['cash-outline','Pay on delivery']].map(([ic,t])=><View key={t} style={n.promise}><Ionicons name={ic as any} size={16} color="#0D0D0D"/><Text style={n.promiseT} numberOfLines={1}>{t}</Text></View>)}
   </View></FadeUp>
-  <Text style={n.tilesH}>Shop by category</Text>
+  <View style={n.tilesRow}><Text style={n.tilesH}>Shop by category</Text><Pressable accessibilityRole="button" accessibilityLabel="See all categories" hitSlop={8} onPress={()=>go('/categories')}><Text style={s.mini}>SEE ALL →</Text></Pressable></View>
   <View style={n.tiles}>{catPics.slice(0,4).map(({c,img})=><Pressable key={c} accessibilityRole="button" accessibilityLabel={`Shop ${c.toLowerCase()}`} onPress={()=>go(`/(tabs)/shop?cat=${encodeURIComponent(c)}`)} style={({pressed})=>[n.tile,pressed&&{transform:[{scale:.97}]}]}>{!!img&&<Image source={{uri:img}} style={StyleSheet.absoluteFill} resizeMode="cover"/>}<View style={n.tileShade}/><Text style={n.tileT}>{c}</Text></Pressable>)}</View>
   <FadeUp delay={200}><View style={s.section}><View style={s.row}><View><Text style={[s.heading,{color:colors.text}]}>New arrivals</Text><Text style={[s.mini,{marginTop:3}]}>JUST LANDED</Text></View><Pressable accessibilityRole="button" accessibilityLabel="See all new arrivals" hitSlop={8} onPress={()=>go('/(tabs)/shop')}><Text style={[s.mini,{color:colors.text}]}>SEE ALL →</Text></Pressable></View>{loading&&!newArrivals.length?<ProductGridSkeleton count={4}/>:<View style={s.grid}>{newArrivals.slice(0,6).map((p:any)=><ProductCard key={`new-${p.id}`} p={p}/>)}</View>}</View></FadeUp>
   </>}
@@ -121,7 +121,8 @@ const n=StyleSheet.create({
  segBtn:{flex:1,height:42,borderRadius:999,alignItems:'center',justifyContent:'center'},
  segOn:{backgroundColor:'#0D0D0D'},
  segT:{fontFamily:'SpaceGrotesk-Bold',fontSize:11,letterSpacing:1,color:'#0D0D0D'},
- tilesH:{marginHorizontal:22,marginBottom:12,fontFamily:'SpaceGrotesk-Bold',fontSize:20,letterSpacing:-.6,color:'#0D0D0D'},
+ tilesRow:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginHorizontal:22,marginBottom:12},
+ tilesH:{fontFamily:'SpaceGrotesk-Bold',fontSize:20,letterSpacing:-.6,color:'#0D0D0D'},
  tiles:{flexDirection:'row',flexWrap:'wrap',gap:10,marginHorizontal:22,marginBottom:26},
  tile:{width:'48%',flexGrow:1,height:150,borderRadius:24,overflow:'hidden',backgroundColor:'#C9CED2',justifyContent:'flex-end',padding:14},
  tileShade:{position:'absolute',top:0,left:0,right:0,bottom:0,backgroundColor:'rgba(13,13,13,.28)'},
