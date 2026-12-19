@@ -25,6 +25,7 @@ export default function PillTabBar({state,descriptors,navigation}:any){
  const {cart}=useStore();const insets=useSafeAreaInsets();
  const prev=useRef(state.index);
  useEffect(()=>{if(prev.current!==state.index){try{LayoutAnimation.configureNext(LayoutAnimation.create(180,'easeInEaseOut','opacity'))}catch{}prev.current=state.index}},[state.index]);
+ if(state.routes[state.index]?.name==='shop')return null;
  return <View pointerEvents="box-none" style={[t.wrap,{paddingBottom:Math.max(insets.bottom,10)}]}>
   <View style={t.bar}>
    {state.routes.map((route:any,i:number)=>{

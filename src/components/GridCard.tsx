@@ -36,15 +36,15 @@ function GridCard({p,welcomePct=0}:{p:any,welcomePct?:number}){
   if(!ok)return;
   try{await add(p);tapSuccess();mediaRef.current?.measureInWindow((x,y,ww,h)=>{if(ww>0&&h>0)flyToBag({uri,x,y,w:ww,h})})}catch{open()}
  },[multi,ok,open,add,p,uri]);
- return <View style={{width:w,marginBottom:16}}>
+ return <View style={{width:w,marginBottom:26}}>
   <Pressable accessibilityRole="button" accessibilityLabel={`${p.name||'Product'}, ${money(price)}`} onPress={open}>
-   <View ref={mediaRef} collapsable={false} style={[s.media,{width:w,height:w*1.38}]}>
+   <View ref={mediaRef} collapsable={false} style={[s.media,{width:w,height:w*1.5}]}>
     <Image source={{uri}} style={StyleSheet.absoluteFill} contentFit="cover" transition={160} cachePolicy="memory-disk"/>
     {ok===false&&<View style={s.sold}><Text style={s.soldT}>SOLD OUT</Text></View>}
     {dots>1&&<View style={s.dots} pointerEvents="none">{Array.from({length:dots}).map((_,i)=><View key={i} style={[s.dot,i===0&&s.dotOn]}/>)}</View>}
    </View>
   </Pressable>
-  {ok!==false&&<Pressable accessibilityRole="button" accessibilityLabel={`${multi?'Choose options for':'Quick add'} ${p.name||'product'}`} hitSlop={6} onPress={quick} style={({pressed})=>[s.plus,{top:w*1.38-46},pressed&&{opacity:.7}]}><Ionicons name="add" size={22} color="#0D0D0D"/></Pressable>}
+  {ok!==false&&<Pressable accessibilityRole="button" accessibilityLabel={`${multi?'Choose options for':'Quick add'} ${p.name||'product'}`} hitSlop={6} onPress={quick} style={({pressed})=>[s.plus,{top:w*1.5-52},pressed&&{opacity:.7}]}><Ionicons name="add" size={26} color="#0D0D0D"/></Pressable>}
   <Pressable onPress={open} style={s.info}>
    <Text style={s.name} numberOfLines={1}>{p.name||'Untitled product'}</Text>
    <View style={s.priceRow}><Text style={s.price}>{money(price)}</Text>{hasOld&&<Text style={s.old}>{money(old)}</Text>}</View>
@@ -57,11 +57,11 @@ const s=StyleSheet.create({
  media:{backgroundColor:'#DDE0E3',overflow:'hidden'},
  dots:{position:'absolute',bottom:10,alignSelf:'center',flexDirection:'row',gap:5},
  dot:{width:6,height:6,backgroundColor:'rgba(255,255,255,.55)'},dotOn:{backgroundColor:'#FFFFFF'},
- plus:{position:'absolute',right:8,width:38,height:38,backgroundColor:'rgba(255,255,255,.94)',alignItems:'center',justifyContent:'center'},
+ plus:{position:'absolute',right:8,width:42,height:42,backgroundColor:'rgba(255,255,255,.94)',alignItems:'center',justifyContent:'center'},
  sold:{position:'absolute',bottom:0,left:0,right:0,paddingVertical:9,backgroundColor:'rgba(17,17,17,.92)'},soldT:{fontFamily:'SpaceGrotesk-Bold',color:'#FFFFFF',fontSize:9,textAlign:'center',letterSpacing:1.2},
- info:{paddingHorizontal:10,paddingTop:8},
- name:{fontFamily:'DMSans-Regular',fontSize:11,letterSpacing:1,color:'#0D0D0D',textTransform:'uppercase'},
+ info:{paddingHorizontal:6,paddingTop:12},
+ name:{fontFamily:'DMSans-Regular',fontSize:14,letterSpacing:1.3,color:'#0D0D0D',textTransform:'uppercase'},
  priceRow:{flexDirection:'row',alignItems:'baseline',gap:8,marginTop:5},
- price:{fontFamily:'SpaceGrotesk-Bold',fontSize:13,color:'#0D0D0D'},old:{fontFamily:'DMSans-Regular',fontSize:11,color:'#8A9096',textDecorationLine:'line-through'},
- best:{fontFamily:'SpaceGrotesk-Bold',fontSize:11,color:'#0A7A2F',marginTop:4},
+ price:{fontFamily:'SpaceGrotesk-Bold',fontSize:16,color:'#0D0D0D'},old:{fontFamily:'DMSans-Regular',fontSize:14,color:'#8A9096',textDecorationLine:'line-through'},
+ best:{fontFamily:'DMSans-Regular',fontSize:15,color:'#0A7A2F',marginTop:4},
 });
