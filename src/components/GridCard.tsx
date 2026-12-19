@@ -36,7 +36,7 @@ function GridCard({p,welcomePct=0}:{p:any,welcomePct?:number}){
   if(!ok)return;
   try{await add(p);tapSuccess();mediaRef.current?.measureInWindow((x,y,ww,h)=>{if(ww>0&&h>0)flyToBag({uri,x,y,w:ww,h})})}catch{open()}
  },[multi,ok,open,add,p,uri]);
- return <View style={{width:w,marginBottom:26}}>
+ return <View style={{width:w,marginBottom:14,alignSelf:'flex-start'}}>
   <Pressable accessibilityRole="button" accessibilityLabel={`${p.name||'Product'}, ${money(price)}`} onPress={open}>
    <View ref={mediaRef} collapsable={false} style={[s.media,{width:w,height:w*1.5}]}>
     <Image source={{uri}} style={StyleSheet.absoluteFill} contentFit="cover" transition={160} cachePolicy="memory-disk"/>
@@ -48,7 +48,7 @@ function GridCard({p,welcomePct=0}:{p:any,welcomePct?:number}){
   <Pressable onPress={open} style={s.info}>
    <Text style={s.name} numberOfLines={1}>{p.name||'Untitled product'}</Text>
    <View style={s.priceRow}><Text style={s.price}>{money(price)}</Text>{hasOld&&<Text style={s.old}>{money(old)}</Text>}</View>
-   {best>0&&<Text style={s.best}>With WELCOME10 {money(best)}</Text>}
+   <Text style={s.best} numberOfLines={1}>{best>0?`With WELCOME10 ${money(best)}`:' '}</Text>
   </Pressable>
  </View>
 }
@@ -59,9 +59,9 @@ const s=StyleSheet.create({
  dot:{width:6,height:6,backgroundColor:'rgba(255,255,255,.55)'},dotOn:{backgroundColor:'#FFFFFF'},
  plus:{position:'absolute',right:8,width:42,height:42,backgroundColor:'rgba(255,255,255,.94)',alignItems:'center',justifyContent:'center'},
  sold:{position:'absolute',bottom:0,left:0,right:0,paddingVertical:9,backgroundColor:'rgba(17,17,17,.92)'},soldT:{fontFamily:'SpaceGrotesk-Bold',color:'#FFFFFF',fontSize:9,textAlign:'center',letterSpacing:1.2},
- info:{paddingHorizontal:6,paddingTop:12},
+ info:{paddingHorizontal:6,paddingTop:12,height:92,overflow:'hidden'},
  name:{fontFamily:'DMSans-Regular',fontSize:14,letterSpacing:1.3,color:'#0D0D0D',textTransform:'uppercase'},
- priceRow:{flexDirection:'row',alignItems:'baseline',gap:8,marginTop:5},
+ priceRow:{flexDirection:'row',alignItems:'baseline',gap:8,marginTop:6,height:22},
  price:{fontFamily:'SpaceGrotesk-Bold',fontSize:16,color:'#0D0D0D'},old:{fontFamily:'DMSans-Regular',fontSize:14,color:'#8A9096',textDecorationLine:'line-through'},
- best:{fontFamily:'DMSans-Regular',fontSize:15,color:'#0A7A2F',marginTop:4},
+ best:{fontFamily:'DMSans-Regular',fontSize:15,color:'#0A7A2F',marginTop:4,height:20},
 });
