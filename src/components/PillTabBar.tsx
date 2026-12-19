@@ -6,7 +6,7 @@ import {useStore} from '../store/store';
 
 const ACCENT='#C6FF3D';
 const ICONS:Record<string,string>={index:'home',shop:'search',style:'sparkles',categories:'grid',wishlist:'heart',cart:'bag',profile:'person'};
-const LABELS:Record<string,string>={index:'Home',shop:'Shop',style:'Style',categories:'Category',wishlist:'Saved',cart:'Bag',profile:'Account'};
+const LABELS:Record<string,string>={index:'Home',shop:'Shop',style:'Style',categories:'Category',wishlist:'Wishlist',cart:'Bag',profile:'Account'};
 
 function Tab({name,focused,onPress,onLongPress,badge,label}:{name:string,focused:boolean,onPress:()=>void,onLongPress:()=>void,badge:number,label:string}){
  const pop=useRef(new Animated.Value(1)).current;
