@@ -13,29 +13,28 @@ export default function Categories(){
  const pic=(c:string|null)=>{const hit=pool.find((p:any)=>!c||String(p.category||'').toUpperCase().replace(/[^A-Z]/g,'').startsWith(keyOf(c)));return hit?.image||hit?.images?.[0]||null};
  const count=(c:string)=>pool.filter((p:any)=>String(p.category||'').toUpperCase().replace(/[^A-Z]/g,'').startsWith(keyOf(c))).length;
  const go=(c:string|null)=>r.push((c?`/(tabs)/shop?cat=${encodeURIComponent(c)}`:'/(tabs)/shop') as any);
- const tile=(c:string|null,wide=false)=>{const img=pic(c);const n=c?count(c):pool.length;return <Pressable key={c||'all'} accessibilityRole="button" accessibilityLabel={c?`Shop ${c.toLowerCase()}`:'Shop everything'} onPress={()=>go(c)} style={({pressed})=>[s.tile,wide&&s.wide,pressed&&{transform:[{scale:.97}]}]}>
-  {!!img&&<Image source={{uri:img}} style={s.fill} resizeMode="cover"/>}<View style={s.shade}/>
-  <View style={s.cap}><Text style={s.name}>{c||'VIEW ALL'}</Text>{n>0&&<Text style={s.sub}>{n}+ pieces</Text>}</View>
-  <View style={s.go}><Ionicons name="arrow-forward" size={14} color="#0D0D0D"/></View>
- </Pressable>};
- return <ScrollView style={s.page} contentContainerStyle={{padding:22,paddingTop:58,paddingBottom:40}} showsVerticalScrollIndicator={false}>
-  <View style={s.top}><View><Text style={s.eyebrow}>THE OFF GRID</Text><Text style={s.title}>Categories</Text></View></View>
-  <View style={s.grid}>{tile(null,true)}{CATS.map(c=>tile(c))}</View>
+ const row=(c:string|null)=><Pressable key={c||'all'} accessibilityRole="button" accessibilityLabel={c?`Shop ${c.toLowerCase()}`:'Shop everything'} onPress={()=>go(c)} style={({pressed})=>[s.row,pressed&&{backgroundColor:'rgba(255,255,255,.6)'}]}>
+  <Text style={s.rowT}>{c||'SHOP ALL'}</Text><Ionicons name="chevron-forward" size={18} color="#0D0D0D"/>
+ </Pressable>;
+ const feat=[['NEW IN',pool[0],'/(tabs)/shop'],['ON SALE',pool[3],'/deals'],['LOOKS',pool[6],'/shop-the-look'],['CLUB',pool[9],'/rewards']] as const;
+ return <ScrollView style={s.page} contentContainerStyle={{paddingTop:58,paddingBottom:40}} showsVerticalScrollIndicator={false}>
+  <Pressable accessibilityRole="button" accessibilityLabel="Search the collection" onPress={()=>go(null)} style={s.search}><Ionicons name="search" size={20} color="#59626A"/><Text style={s.searchT}>Search "OVERSIZED TEES"</Text></Pressable>
+  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.featRow} style={{marginBottom:10}}>
+   {feat.map(([label,p,path])=>{const img=(p as any)?.image||(p as any)?.images?.[0];return <Pressable key={label} accessibilityRole="button" accessibilityLabel={label} onPress={()=>r.push(path as any)} style={({pressed})=>[s.feat,pressed&&{transform:[{scale:.96}]}]}>{!!img&&<Image source={{uri:img}} style={s.fill} resizeMode="cover"/>}<View style={s.shade}/><Text style={s.featT}>{label}</Text></Pressable>})}
+  </ScrollView>
+  <View style={s.list}>{row(null)}{CATS.map(c=>row(c))}</View>
  </ScrollView>
 }
 const s=StyleSheet.create({
  page:{flex:1,backgroundColor:'#E9EBED'},
- top:{marginBottom:20},
- back:{width:42,height:42,borderRadius:21,alignItems:'center',justifyContent:'center',backgroundColor:'rgba(255,255,255,.58)',borderWidth:1,borderColor:'rgba(255,255,255,.9)'},
- eyebrow:{fontFamily:'DMSans-Regular',fontSize:9,letterSpacing:1.5,color:'#59626A'},
- title:{fontFamily:'SpaceGrotesk-Bold',fontSize:30,letterSpacing:-1.2,color:'#0D0D0D'},
- grid:{flexDirection:'row',flexWrap:'wrap',gap:10},
- tile:{width:'48%',flexGrow:1,height:200,borderRadius:26,overflow:'hidden',backgroundColor:'#C9CED2',justifyContent:'flex-end'},
- wide:{width:'100%',height:150},
+ search:{marginHorizontal:22,height:52,borderRadius:26,flexDirection:'row',alignItems:'center',gap:10,paddingHorizontal:16,backgroundColor:'rgba(255,255,255,.58)',borderWidth:1,borderColor:'rgba(255,255,255,.9)',marginBottom:18},
+ searchT:{fontFamily:'DMSans-Regular',fontSize:13,color:'#59626A'},
+ featRow:{paddingHorizontal:22,gap:10},
+ feat:{width:132,height:170,borderRadius:22,overflow:'hidden',backgroundColor:'#C9CED2',justifyContent:'flex-end',padding:12},
  fill:{position:'absolute',top:0,left:0,right:0,bottom:0,width:'100%',height:'100%'},
- shade:{position:'absolute',top:0,left:0,right:0,bottom:0,backgroundColor:'rgba(13,13,13,.32)'},
- cap:{padding:16},
- name:{fontFamily:'SpaceGrotesk-Bold',fontSize:16,letterSpacing:.5,color:'#FFFFFF'},
- sub:{fontFamily:'DMSans-Regular',fontSize:11,color:'rgba(255,255,255,.85)',marginTop:3},
- go:{position:'absolute',top:12,right:12,width:30,height:30,borderRadius:15,backgroundColor:'#C6FF3D',alignItems:'center',justifyContent:'center'},
+ shade:{position:'absolute',top:0,left:0,right:0,bottom:0,backgroundColor:'rgba(13,13,13,.3)'},
+ featT:{fontFamily:'SpaceGrotesk-Bold',fontSize:14,letterSpacing:.6,color:'#FFFFFF'},
+ list:{marginTop:8,marginHorizontal:22},
+ row:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingVertical:20,paddingHorizontal:4,borderBottomWidth:1,borderBottomColor:'rgba(13,13,13,.08)',borderRadius:12},
+ rowT:{fontFamily:'SpaceGrotesk-Bold',fontSize:16,letterSpacing:.8,color:'#0D0D0D'},
 });
