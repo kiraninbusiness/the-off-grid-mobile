@@ -1,9 +1,15 @@
-import React,{useEffect,useState} from 'react';
-import {ScrollView,View,Text,StyleSheet,Pressable,Image} from 'react-native';
+import React,{useEffect,useRef,useState} from 'react';
+import {ScrollView,View,Text,StyleSheet,Pressable,Image,Animated,Easing} from 'react-native';
 import {useRouter} from 'expo-router';
 import {Ionicons} from '@expo/vector-icons';
 import {api,listFrom} from '../../src/lib/api';
 
+const HINTS=['OVERSIZED TEES','STRAIGHT FIT JEANS','BOMBER JACKETS','CARGO PANTS','GRAPHIC HOODIES','SNEAKERS','LINEN SHIRTS'];
+function RotatingHint(){
+ const [i,setI]=useState(0);const v=useRef(new Animated.Value(1)).current;
+ useEffect(()=>{const id=setInterval(()=>{Animated.timing(v,{toValue:0,duration:220,easing:Easing.in(Easing.quad),useNativeDriver:true}).start(()=>{setI(x=>(x+1)%HINTS.length);Animated.timing(v,{toValue:1,duration:260,easing:Easing.out(Easing.quad),useNativeDriver:true}).start()})},2400);return()=>clearInterval(id)},[v]);
+ return <View style={{flexDirection:'row',alignItems:'center',flex:1}}><Text style={s.searchT}>Search </Text><Animated.Text numberOfLines={1} style={[s.searchT,{flex:1,color:'#0D0D0D',opacity:v,transform:[{translateY:v.interpolate({inputRange:[0,1],outputRange:[8,0]})}]}]}>"{HINTS[i]}"</Animated.Text></View>
+}
 const CATS=['T-SHIRTS','SHIRTS','HOODIES','JACKETS','BOTTOMS','FOOTWEAR','ACCESSORIES'];
 const keyOf=(c:string)=>c.replace(/[^A-Z]/g,'').slice(0,4);
 export default function Categories(){
@@ -18,7 +24,7 @@ export default function Categories(){
  </Pressable>;
  const feat=[['NEW IN',pool[0],'/(tabs)/shop'],['ON SALE',pool[3],'/deals'],['LOOKS',pool[6],'/shop-the-look'],['CLUB',pool[9],'/rewards']] as const;
  return <ScrollView style={s.page} contentContainerStyle={{paddingTop:58,paddingBottom:40}} showsVerticalScrollIndicator={false}>
-  <Pressable accessibilityRole="button" accessibilityLabel="Search the collection" onPress={()=>go(null)} style={s.search}><Ionicons name="search" size={20} color="#59626A"/><Text style={s.searchT}>Search "OVERSIZED TEES"</Text></Pressable>
+  <Pressable accessibilityRole="button" accessibilityLabel="Search the collection" onPress={()=>go(null)} style={s.search}><Ionicons name="search" size={20} color="#59626A"/><RotatingHint/></Pressable>
   <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.featRow} style={{marginBottom:10}}>
    {feat.map(([label,p,path])=>{const img=(p as any)?.image||(p as any)?.images?.[0];return <Pressable key={label} accessibilityRole="button" accessibilityLabel={label} onPress={()=>r.push(path as any)} style={({pressed})=>[s.feat,pressed&&{transform:[{scale:.96}]}]}>{!!img&&<Image source={{uri:img}} style={s.fill} resizeMode="cover"/>}<View style={s.shade}/><Text style={s.featT}>{label}</Text></Pressable>})}
   </ScrollView>
