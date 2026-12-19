@@ -57,7 +57,7 @@ export default function Home(){ crumb('home:screen');
   <View style={n.top}>
    <View style={{flex:1}}>
     <Text style={[n.hello,{color:colors.muted}]}>{(()=>{const h=new Date().getHours();const g=h<5?'Late night':h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Good night';return firstName?`${g}, ${firstName}`:g})()}</Text>
-    <BrandMark size={26} color={colors.text}/>
+    <BrandMark size={21} color={colors.text}/>
    </View>
    <Pressable accessibilityRole="button" accessibilityLabel="Notifications" hitSlop={8} style={n.iconBtn} onPress={()=>go('/notifications')}><Ionicons name="notifications-outline" size={21} color="#0D0D0D"/></Pressable>
    <Pressable accessibilityRole="button" accessibilityLabel="Search the collection" hitSlop={8} style={n.iconBtn} onPress={()=>go('/(tabs)/shop')}><Ionicons name="search" size={20} color="#0D0D0D"/></Pressable>
