@@ -66,17 +66,17 @@ export default function HeroCard({slides}:{slides:HeroSlide[]}){
  </View>;
 }
 const h=StyleSheet.create({
- card:{marginHorizontal:22,height:440,borderRadius:32,overflow:'hidden',backgroundColor:'#DDE0E3',marginBottom:18},
- shade:{...StyleSheet.absoluteFill,backgroundColor:'rgba(0,0,0,.12)'},
+ card:{height:540,overflow:'hidden',backgroundColor:'#DDE0E3',marginBottom:18},
+ shade:{...StyleSheet.absoluteFill,backgroundColor:'rgba(0,0,0,.26)'},
  tag:{position:'absolute',top:26,left:16,backgroundColor:'rgba(244,245,246,.92)',borderRadius:999,paddingVertical:7,paddingHorizontal:12},
  tagText:{fontFamily:'SpaceGrotesk-Bold',fontSize:8,letterSpacing:1.2,color:'#0D0D0D'},
  bars:{position:'absolute',top:12,left:16,right:16,flexDirection:'row',gap:5},
  track:{flex:1,height:3,borderRadius:2,backgroundColor:'rgba(255,255,255,.45)',overflow:'hidden'},
  fill:{height:3,backgroundColor:'#C6FF3D'},
- panel:{position:'absolute',left:12,right:12,bottom:12,backgroundColor:'rgba(13,13,13,.86)',borderRadius:24,padding:18},
- title:{fontFamily:'SpaceGrotesk-Bold',fontSize:26,lineHeight:27,letterSpacing:-1,color:'#F4F5F6'},
- copy:{fontFamily:'DMSans-Regular',fontSize:12,color:'#C9CED2',marginTop:6},
- btn:{alignSelf:'flex-start',marginTop:12,flexDirection:'row',alignItems:'center',gap:10,backgroundColor:'#C6FF3D',borderRadius:999,paddingVertical:7,paddingLeft:16,paddingRight:7},
- btnText:{fontFamily:'SpaceGrotesk-Bold',fontSize:9,letterSpacing:1.1,color:'#0D0D0D'},
- arrow:{width:26,height:26,borderRadius:13,backgroundColor:'#F4F5F6',alignItems:'center',justifyContent:'center'},
+ panel:{position:'absolute',left:20,right:20,bottom:30,alignItems:'center'},
+ title:{fontFamily:'SpaceGrotesk-Bold',fontSize:30,lineHeight:32,letterSpacing:1,color:'#FFFFFF',textAlign:'center'},
+ copy:{fontFamily:'DMSans-Regular',fontSize:12,color:'#F0F2F3',marginTop:6,textAlign:'center'},
+ btn:{alignSelf:'center',marginTop:16,flexDirection:'row',alignItems:'center',paddingBottom:4,borderBottomWidth:2,borderBottomColor:'#FFFFFF'},
+ btnText:{fontFamily:'SpaceGrotesk-Bold',fontSize:11,letterSpacing:2,color:'#FFFFFF'},
+ arrow:{display:'none'},
 });
