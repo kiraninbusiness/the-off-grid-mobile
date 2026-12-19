@@ -1,15 +1,10 @@
-import React,{useEffect,useRef,useState} from 'react';
-import {ScrollView,View,Text,StyleSheet,Pressable,Image,Animated,Easing} from 'react-native';
+import React,{useEffect,useState} from 'react';
+import {ScrollView,View,Text,StyleSheet,Pressable,Image} from 'react-native';
 import {useRouter} from 'expo-router';
 import {Ionicons} from '@expo/vector-icons';
 import {api,listFrom} from '../../src/lib/api';
+import RotatingHint from '../../src/components/RotatingHint';
 
-const HINTS=['OVERSIZED TEES','STRAIGHT FIT JEANS','BOMBER JACKETS','CARGO PANTS','GRAPHIC HOODIES','SNEAKERS','LINEN SHIRTS'];
-function RotatingHint(){
- const [i,setI]=useState(0);const v=useRef(new Animated.Value(1)).current;
- useEffect(()=>{const id=setInterval(()=>{Animated.timing(v,{toValue:0,duration:220,easing:Easing.in(Easing.quad),useNativeDriver:true}).start(()=>{setI(x=>(x+1)%HINTS.length);Animated.timing(v,{toValue:1,duration:260,easing:Easing.out(Easing.quad),useNativeDriver:true}).start()})},2400);return()=>clearInterval(id)},[v]);
- return <View style={{flexDirection:'row',alignItems:'center',flex:1}}><Text style={s.searchT}>Search </Text><Animated.Text numberOfLines={1} style={[s.searchT,{flex:1,color:'#0D0D0D',opacity:v,transform:[{translateY:v.interpolate({inputRange:[0,1],outputRange:[8,0]})}]}]}>"{HINTS[i]}"</Animated.Text></View>
-}
 const CATS=['T-SHIRTS','SHIRTS','HOODIES','JACKETS','BOTTOMS','FOOTWEAR','ACCESSORIES'];
 const keyOf=(c:string)=>c.replace(/[^A-Z]/g,'').slice(0,4);
 export default function Categories(){
