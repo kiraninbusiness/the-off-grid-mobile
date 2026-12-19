@@ -19,7 +19,7 @@ export default function Categories(){
  </Pressable>;
  const feat=[['NEW IN',pool[0],'/(tabs)/shop'],['ON SALE',pool[3],'/deals'],['LOOKS',pool[6],'/shop-the-look'],['CLUB',pool[9],'/rewards']] as const;
  return <ScrollView style={s.page} contentContainerStyle={{paddingTop:58,paddingBottom:40}} showsVerticalScrollIndicator={false}>
-  <Pressable accessibilityRole="button" accessibilityLabel="Search the collection" onPress={()=>go(null)} style={s.search}><Ionicons name="search" size={20} color="#59626A"/><RotatingHint/></Pressable>
+  <Pressable accessibilityRole="button" accessibilityLabel="Search the collection" onPress={()=>r.push('/(tabs)/shop?search=1' as any)} style={s.search}><Ionicons name="search" size={20} color="#59626A"/><RotatingHint/></Pressable>
   <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.featRow} style={{marginBottom:10}}>
    {feat.map(([label,p,path])=>{const img=(p as any)?.image||(p as any)?.images?.[0];return <Pressable key={label} accessibilityRole="button" accessibilityLabel={label} onPress={()=>r.push(path as any)} style={({pressed})=>[s.feat,pressed&&{transform:[{scale:.96}]}]}>{!!img&&<Image source={{uri:img}} style={s.fill} resizeMode="cover"/>}<View style={s.shade}/><Text style={s.featT}>{label}</Text></Pressable>})}
   </ScrollView>
