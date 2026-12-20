@@ -39,7 +39,7 @@ export default function PillTabBar({state,descriptors,navigation}:any){
 }
 const t=StyleSheet.create({
  wrap:{alignItems:'center',paddingHorizontal:16,paddingTop:8,backgroundColor:'transparent'},
- bar:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',alignSelf:'stretch',backgroundColor:'#0D0D0D',borderRadius:34,padding:8,shadowColor:'#000',shadowOpacity:.28,shadowRadius:18,shadowOffset:{width:0,height:10},elevation:12},
+ bar:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',alignSelf:'stretch',backgroundColor:'#FFFFFF',borderWidth:1,borderColor:'rgba(13,13,13,.10)',borderRadius:34,padding:8,shadowColor:'#1B2A33',shadowOpacity:.16,shadowRadius:18,shadowOffset:{width:0,height:10},elevation:12},
  item:{height:46,minWidth:46,borderRadius:23,alignItems:'center',justifyContent:'center',paddingHorizontal:12},
  itemOn:{backgroundColor:ACCENT,paddingHorizontal:16},
  label:{fontFamily:'SpaceGrotesk-Bold',fontSize:12,color:'#0D0D0D'},
