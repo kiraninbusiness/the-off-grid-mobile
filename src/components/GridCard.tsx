@@ -58,7 +58,7 @@ const s=StyleSheet.create({
  media:{backgroundColor:'#F2F3F4',overflow:'hidden'},
  badge:{position:'absolute',top:8,left:8,backgroundColor:'#C6FF3D',paddingHorizontal:7,paddingVertical:4},badgeLow:{backgroundColor:'#0D0D0D'},badgeT:{fontFamily:'SpaceGrotesk-Bold',fontSize:9,letterSpacing:.8,color:'#0D0D0D'},badgeTLow:{color:'#FFFFFF'},
  dots:{position:'absolute',bottom:10,alignSelf:'center',flexDirection:'row',gap:5},
- dot:{width:6,height:6,backgroundColor:'rgba(255,255,255,.55)'},dotOn:{backgroundColor:'#FFFFFF'},
+ dot:{width:6,height:6,backgroundColor:'rgba(13,13,13,.22)'},dotOn:{backgroundColor:'#0D0D0D'},
  plus:{position:'absolute',right:8,width:36,height:36,backgroundColor:'rgba(255,255,255,.94)',alignItems:'center',justifyContent:'center'},
  sold:{position:'absolute',bottom:0,left:0,right:0,paddingVertical:9,backgroundColor:'rgba(17,17,17,.92)'},soldT:{fontFamily:'SpaceGrotesk-Bold',color:'#FFFFFF',fontSize:9,textAlign:'center',letterSpacing:1.2},
  info:{paddingHorizontal:6,paddingTop:12,height:78,overflow:'hidden'},
