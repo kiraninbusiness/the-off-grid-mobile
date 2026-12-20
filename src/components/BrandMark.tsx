@@ -21,9 +21,11 @@ export default function BrandMark({size=30,color='#111',depth=false}:{size?:numb
   <Text style={[s.the,{color,fontSize:Math.round(size*0.3),letterSpacing:size*0.2,marginLeft:size*0.08}]}>THE</Text>
   <Extruded size={size} color={color}/>
  </View>
- return <View accessible accessibilityRole="header" accessibilityLabel="The Off Grid" style={s.wrap}>
-  <Text numberOfLines={1} allowFontScaling={false} style={[s.word,{color,fontSize:size*0.78,lineHeight:Math.round(size*1.0),letterSpacing:size*0.14,marginTop:0}]}>THE OFF GRID</Text>
-  <View style={{height:Math.max(2,size*0.09),backgroundColor:color,marginTop:size*0.1,width:'100%'}}/>
+ // Same lockup as the website logo: small spaced THE over OFFGRID, GRID softened, with a light 3D shadow.
+ const fs=Math.round(size*1.05);
+ return <View accessible accessibilityRole="header" accessibilityLabel="The Off Grid" style={[s.wrap,{alignItems:'center'}]}>
+  <Text allowFontScaling={false} style={[s.the,{color,opacity:.6,fontSize:Math.max(7,Math.round(size*0.3)),letterSpacing:size*0.26,marginLeft:size*0.26,lineHeight:Math.round(size*0.4)}]}>THE</Text>
+  <Text numberOfLines={1} allowFontScaling={false} style={[s.word,{fontSize:fs,lineHeight:Math.round(fs*1.02),letterSpacing:-fs*0.03,marginTop:0,color,textShadowColor:'rgba(13,13,13,.28)',textShadowOffset:{width:1.5,height:2},textShadowRadius:1}]}>OFF<Text style={{opacity:.5}}>GRID</Text></Text>
  </View>
 }
 const s=StyleSheet.create({
