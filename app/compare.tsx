@@ -59,7 +59,7 @@ export default function Compare() {
               {items.map(p => (
                 <View key={p.id} style={[s.col, { width: colW }]}>
                   <Pressable accessibilityRole="button" accessibilityLabel={`Open ${p.name}`} onPress={() => router.push(`/product/${p.id}` as any)}>
-                    <Image source={{ uri: p.image || p.images?.[0] }} style={[s.img, { backgroundColor: colors.surface }]} contentFit="cover" />
+                    <Image source={{ uri: p.image || p.images?.[0] }} style={[s.img, { backgroundColor: colors.surface }]} contentFit="contain" />
                     <Text numberOfLines={2} style={[s.name, { color: colors.text }]}>{p.name}</Text>
                   </Pressable>
                   <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${p.name} from comparison`} onPress={() => remove(Number(p.id))}>

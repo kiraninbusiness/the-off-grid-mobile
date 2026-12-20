@@ -15,7 +15,7 @@ export default function SavedForLater({items, onMoveToBag, onRemove, busyKey}: {
         const busy = busyKey === key;
         return (
           <View key={key} style={s.row}>
-            {x.image ? <Image source={{uri: x.image}} style={s.img} resizeMode="cover" /> : <View style={[s.img, {backgroundColor: '#2A2A2A'}]} />}
+            {x.image ? <Image source={{uri: x.image}} style={s.img} resizeMode="contain" /> : <View style={[s.img, {backgroundColor: '#2A2A2A'}]} />}
             <View style={{flex: 1}}>
               <Text style={[s.name,{color:'#0D0D0D'}]} numberOfLines={2}>{x.name || 'Product'}</Text>
               <Text style={s.variant}>{[x.selected_size ? `Size ${x.selected_size}` : '', x.selected_color || ''].filter(Boolean).join('  ·  ') || ' '}</Text>

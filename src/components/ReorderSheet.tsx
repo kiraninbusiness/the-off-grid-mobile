@@ -42,7 +42,7 @@ export default function ReorderSheet({orderId,onClose}:{orderId:number|null,onCl
     <Text style={s.copy}>{addable?`${addable} item${addable===1?'':'s'} ready to add at today's prices${data.summary.skipped?` · ${data.summary.skipped} unavailable`:''}.`:'None of these items are available right now.'}</Text>
     <ScrollView style={{maxHeight:360}} showsVerticalScrollIndicator={false}>
      {data.lines.map((l:any)=>{const ok=l.available>0;const changed=ok&&l.current_price!=null&&l.current_price!==l.paid_price;return <View key={l.order_item_id} style={[s.line,!ok&&{opacity:.5}]}>
-      <View style={s.thumb}>{!!l.image&&<Image source={{uri:l.image}} style={{width:'100%',height:'100%'}} contentFit="cover"/>}</View>
+      <View style={s.thumb}>{!!l.image&&<Image source={{uri:l.image}} style={{width:'100%',height:'100%'}} contentFit="contain"/>}</View>
       <View style={{flex:1}}>
        <Text style={s.name} numberOfLines={2}>{l.name}</Text>
        <Text style={s.meta}>{[l.selected_size,l.selected_color].filter(Boolean).join(' · ')||'One size'} · Qty {ok?l.available:l.requested}{l.status==='reduced'?` of ${l.requested}`:''}</Text>
